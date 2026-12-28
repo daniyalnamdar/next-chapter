@@ -1,0 +1,191 @@
+{
+ "groups": [
+  {
+   "id": "basics",
+   "name": "Interview basics",
+   "items": [
+    {
+     "id": "bc-tell-me-about-yourself-software-engineer",
+     "kind": "concept",
+     "title": "Tell me about yourself",
+     "focus": "A short structure."
+    }
+   ]
+  },
+  {
+   "id": "sql-practice",
+   "name": "SQL live coding",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query=leetcode+sql+{q}"
+    }
+   ],
+   "items": [
+    {
+     "id": "lc-combine-two-tables",
+     "kind": "coding",
+     "title": "Combine Two Tables",
+     "difficulty": "Easy",
+     "leetcode": "combine-two-tables",
+     "language": "SQL"
+    }
+   ]
+  },
+  {
+   "id": "scripts",
+   "name": "Scripts",
+   "items": [
+    {
+     "id": "sc-count-errors",
+     "kind": "coding",
+     "title": "Count the errors in a log",
+     "difficulty": "Easy",
+     "language": "Bash",
+     "focus": "Print the number of lines with ERROR for each hour of a log file."
+    },
+    {
+     "id": "sc-merge-logs",
+     "kind": "coding",
+     "title": "Merge sorted logs",
+     "difficulty": "Medium",
+     "focus": "Merge three sorted log files into one stream."
+    }
+   ]
+  },
+  {
+   "id": "php",
+   "name": "PHP",
+   "technologies": [
+    "PHP"
+   ],
+   "watch": [
+    {
+     "label": "PHP videos",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "items": [
+    {
+     "id": "bc-types",
+     "kind": "concept",
+     "title": "PHP type system",
+     "focus": "Scalar and union types."
+    }
+   ]
+  },
+  {
+   "id": "cobol",
+   "name": "COBOL",
+   "technologies": [
+    "COBOL"
+   ],
+   "items": [
+    {
+     "id": "bc-copybooks",
+     "kind": "concept",
+     "title": "Copybooks",
+     "focus": "Shared record layouts."
+    }
+   ]
+  },
+  {
+   "id": "screens",
+   "name": "App screens",
+   "sections": [
+    "Requirements",
+    "Screens, states and errors",
+    "Data",
+    "Offline use",
+    "Architecture",
+    "Release"
+   ],
+   "items": [
+    {
+     "id": "sd-design-an-offline-list",
+     "kind": "design",
+     "title": "Design an offline list",
+     "focus": "Sync, conflicts and paging."
+    }
+   ]
+  }
+ ],
+ "tracks": [
+  {
+   "id": "general-craft",
+   "name": "Engineering craft",
+   "blurb": "Daily work.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "basics"
+   ]
+  },
+  {
+   "id": "backend-craft",
+   "name": "Backend craft",
+   "blurb": "Backend work.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "sql-practice",
+    "scripts",
+    "php"
+   ]
+  },
+  {
+   "id": "legacy",
+   "name": "Older systems",
+   "blurb": "Only for some.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "cobol"
+   ]
+  },
+  {
+   "id": "mobile-craft",
+   "name": "Mobile craft",
+   "blurb": "App work.",
+   "watch": [
+    {
+     "label": "App videos",
+     "url": "https://www.youtube.com/results?search_query=app+{q}"
+    }
+   ],
+   "groups": [
+    "screens",
+    "aws"
+   ]
+  }
+ ],
+ "roles": {
+  "general": [
+   "coding",
+   "design",
+   "general-craft"
+  ],
+  "backend": [
+   "coding",
+   "design",
+   "backend-craft",
+   "legacy"
+  ],
+  "mobile": [
+   "mobile-craft",
+   "coding"
+  ]
+ }
+}

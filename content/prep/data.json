@@ -1,0 +1,854 @@
+{
+ "roles": {
+  "data": [
+   "data-coding",
+   "data-design",
+   "data-craft"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "data-coding",
+   "name": "SQL and coding",
+   "blurb": "SQL problems, tasks from daily data work, and the coding patterns that data interviews use.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "sql-practice",
+    "da-sql-tasks",
+    "arrays-hashing",
+    "da-data-tasks",
+    "two-pointers",
+    "sliding-window",
+    "binary-search",
+    "heap",
+    "intervals-greedy"
+   ]
+  },
+  {
+   "id": "data-design",
+   "name": "Data and machine learning design",
+   "blurb": "Storage, modelling, pipelines and databases, then full design questions for pipelines and machine learning.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "da-platform",
+    "da-modelling",
+    "databases",
+    "da-pipelines",
+    "da-pipeline-designs",
+    "da-ml-designs"
+   ]
+  },
+  {
+   "id": "data-craft",
+   "name": "Data craft",
+   "blurb": "Interview basics, SQL, your tools, reporting, statistics and machine learning: the questions data interviews ask.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "interview-basics",
+    "sql",
+    "da-pandas",
+    "da-spark",
+    "da-airflow-dbt",
+    "da-bi",
+    "da-reporting",
+    "da-statistics",
+    "da-ml-basics"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "da-sql-tasks",
+   "name": "SQL tasks from daily work",
+   "items": [
+    {
+     "id": "da-sq-latest-row",
+     "kind": "coding",
+     "title": "Keep the latest row per customer",
+     "difficulty": "Easy",
+     "language": "SQL",
+     "focus": "Table customer_updates(id, customer_id, email, updated_at) holds one row for every change, with a unique id. Return one row per customer with customer_id, email and updated_at: the row with the newest updated_at, and when several share it, the one with the highest id. Order by customer_id. Read the table only once.",
+     "q": "SQL latest row per group ROW_NUMBER"
+    },
+    {
+     "id": "da-sq-monthly-revenue",
+     "kind": "coding",
+     "title": "Monthly revenue, running total and growth",
+     "difficulty": "Easy",
+     "language": "SQL",
+     "focus": "Table orders(id, ordered_at, amount, status). For every calendar month with at least one order whose status is paid, return the first day of the month, the revenue of the paid orders, the running total since the first month, and the growth over the previous month in the result as a percentage with one decimal. Growth is null in the first row and after a month with a revenue of 0. Order by month.",
+     "q": "SQL running total month over month growth"
+    },
+    {
+     "id": "da-sq-moving-average",
+     "kind": "coding",
+     "title": "Seven-day average with missing days",
+     "difficulty": "Medium",
+     "language": "SQL",
+     "focus": "Table calendar(day) has one row for every date, table sales(day, amount) has none, one or many rows for a date. For every date from 2026-01-01 to 2026-03-31 return the day, its total, 0 without sales, and the average of the daily totals of that day and the six days before, rounded to two decimals. Ignore sales outside these dates and show null as the average of the first six days, whose window is not complete. Order by day.",
+     "q": "SQL 7 day moving average missing dates"
+    },
+    {
+     "id": "da-sq-price-at-time",
+     "kind": "coding",
+     "title": "Join each order to the price of that moment",
+     "difficulty": "Medium",
+     "language": "SQL",
+     "focus": "Tables orders(id, product_id, ordered_at, quantity) and prices(product_id, valid_from, price), where a price holds from valid_from until the next valid_from of the same product, and no product has two prices with the same valid_from. Return for every order its id and its total: the quantity times the price that was valid at ordered_at. A price that starts exactly at ordered_at counts. An order without a valid price stays in the result with a null total. Every order appears once, ordered by id.",
+     "q": "SQL point in time join price history"
+    },
+    {
+     "id": "da-sq-sessions",
+     "kind": "coding",
+     "title": "Build sessions from raw events",
+     "difficulty": "Medium",
+     "language": "SQL",
+     "focus": "Table events(user_id, event_time) has one row per event. A session starts with the first event of a user and with every event that comes more than 30 minutes after the previous event of the same user; a gap of exactly 30 minutes stays in the session. Return user_id, the session number per user starting at 1, the time of the first and the last event, and the number of events. Order by user_id and session number.",
+     "q": "SQL sessionization gaps and islands"
+    },
+    {
+     "id": "da-sq-funnel",
+     "kind": "coding",
+     "title": "A sign-up funnel in the right order",
+     "difficulty": "Medium",
+     "language": "SQL",
+     "focus": "Table events(user_id, name, event_time), where name is visit, signup or purchase. A user reaches step 1 with any visit, step 2 with a signup later than their first visit, and step 3 with a purchase later than the first such signup and at most 168 hours after the first visit. Return three rows in this order: the step name, the number of users, each counted once, and their percentage of the step before with one decimal. The first row shows 100.0; in the other rows the percentage is null when the step before has 0 users, and 0.0 when only the step itself has none.",
+     "q": "SQL funnel analysis"
+    },
+    {
+     "id": "da-sq-retention",
+     "kind": "coding",
+     "title": "Weekly retention by cohort",
+     "difficulty": "Hard",
+     "language": "SQL",
+     "focus": "Table logins(user_id, login_date) can hold several rows for one user and day. The cohort of a user is the Monday of the week of their first login. Return one row per cohort, in order: the Monday, the number of users, and four columns, week 1 to week 4, with the percentage of the cohort that logged in at least once in that calendar week after the cohort week, with one decimal. A week whose Sunday is later than the latest login_date in the table shows null instead of a percentage.",
+     "q": "SQL cohort retention analysis"
+    },
+    {
+     "id": "da-sq-history",
+     "kind": "coding",
+     "title": "Update a history table with today's data",
+     "difficulty": "Hard",
+     "language": "SQL",
+     "focus": "Table customers_history(customer_id, city, valid_from, valid_to) keeps every version of a customer; the current one has a null valid_to. Table customers_today(customer_id, city) is a full copy of today. Write the statements that, for a load date D and in one transaction, close the current row of every customer whose city changed or who is gone by setting valid_to to D, and add a current row from D for every new, changed or returning customer. A null city is a value like any other, unchanged rows stay untouched, and a second run for the same D changes nothing.",
+     "q": "slowly changing dimension type 2 SQL"
+    }
+   ]
+  },
+  {
+   "id": "da-data-tasks",
+   "name": "Data transformation tasks",
+   "items": [
+    {
+     "id": "da-dt-flatten",
+     "kind": "coding",
+     "title": "Flatten nested JSON records",
+     "difficulty": "Easy",
+     "focus": "Write a function that takes a list of parsed JSON objects and the name of one top-level field that holds a list of objects, and returns flat rows. Join nested keys with a dot, such as address.city, and turn any other list into compact JSON text, without spaces between the parts, with keys in their original order and letters outside ASCII kept as they are. The named list gives one row per element, with its keys after the field name and a dot, and the other columns repeated; when it is empty or missing the record gives one row. All rows have the same columns, sorted by name, with null for a missing value. Never change the input.",
+     "q": "flatten nested JSON to rows"
+    },
+    {
+     "id": "da-dt-clean",
+     "kind": "coding",
+     "title": "Clean a messy customer file",
+     "difficulty": "Medium",
+     "focus": "Write a program that streams a CSV file with the columns name, email, country and signup_date into two files: clean rows, and rejected rows as they came with an extra column reason. Trim all values, write emails in lower case, turn country names into two-letter codes with a given table, ignoring case, and accept dates as YYYY-MM-DD or DD/MM/YYYY but write only the first form. The reason is the first that applies: email, when it does not have exactly one @ with text on both sides, country, when it is not in the table, date, when it does not exist, and duplicate, when an earlier clean row has the email. Quoted values may hold commas and line breaks.",
+     "q": "data cleaning CSV validation"
+    },
+    {
+     "id": "da-dt-hash-join",
+     "kind": "coding",
+     "title": "Join two datasets by hand",
+     "difficulty": "Medium",
+     "focus": "Write a function that joins two lists of records on one key column and takes the kind of join, inner or left. Use no data library, and let the time grow with the two lengths plus the size of the result, not with their product. Several matches give every combination, in the order of the left list and then of the right. A null key never matches, as in SQL. The key appears once, other columns with the same name get the endings _left and _right, and an unmatched row of a left join has null in the columns of the right side. The column names of both sides are parameters, so that an empty list works.",
+     "q": "hash join algorithm"
+    },
+    {
+     "id": "da-dt-upsert",
+     "kind": "coding",
+     "title": "Merge a late batch into a table",
+     "difficulty": "Medium",
+     "focus": "Write a function that takes a table and a batch, both lists of records with id, updated_at, deleted and other fields, where the table has one record per id. The result keeps for each id the record with the newest updated_at; on a tie the batch wins over the table and the later record of the batch over the earlier one. A record with deleted set to true stays in the result as a marker, so that an older change that arrives later cannot bring the row back. Return the new table sorted by id, and never change the inputs. Merging the same batch again gives the same table.",
+     "q": "upsert late arriving data idempotent"
+    },
+    {
+     "id": "da-dt-classification-metrics",
+     "kind": "coding",
+     "title": "Classification metrics from scratch",
+     "difficulty": "Medium",
+     "focus": "Write a function that takes a list of true labels, 0 or 1, a list of scores from 0 to 1 and a threshold, and returns the four counts of the confusion matrix, precision, recall, F1 and ROC AUC, without a machine learning library. A score equal to the threshold counts as positive, and a ratio with a denominator of 0 is 0. ROC AUC is the share of all pairs of a positive and a negative in which the positive has the higher score, where a tie counts as half; it is null when one class is missing. Compute it by sorting, not by comparing every pair, and raise an error when the lists are empty or differ in length.",
+     "q": "precision recall ROC AUC from scratch"
+    },
+    {
+     "id": "da-dt-kmeans",
+     "kind": "coding",
+     "title": "K-means from scratch",
+     "difficulty": "Medium",
+     "focus": "Write a function that takes a list of points with the same number of coordinates, the number of clusters k, a random seed and a maximum number of rounds, without a machine learning library. Start with k different points of the data, drawn with the seed. In each round give every point to the centre with the smallest squared distance, on a tie to the one with the lowest index, and move each centre to the mean of its points; a centre without points stays where it is. Stop when no point changes its cluster or after the last round. Return the centres, the cluster of each point and the sum of the squared distances, and raise an error when k is below 1 or above the number of different points.",
+     "q": "k-means from scratch"
+    },
+    {
+     "id": "da-dt-external-sort",
+     "kind": "coding",
+     "title": "Sort a file larger than memory",
+     "difficulty": "Hard",
+     "focus": "Write a program that sorts a text file of 50 GB by user_id and then by timestamp with at most 1 GB of memory. Each line holds user_id, timestamp and value, separated by commas, and the first two are whole numbers that compare as numbers. Sort pieces that fit in memory, write them to temporary files, and merge them with a heap, with at most 100 files open at once and in several rounds when there are more. Lines with equal keys keep their order. The result appears under its final name only when it is complete, and the temporary files are gone afterwards, also after an error.",
+     "q": "external merge sort"
+    }
+   ]
+  },
+  {
+   "id": "da-platform",
+   "name": "Storage and processing",
+   "items": [
+    {
+     "id": "da-pl-interview",
+     "kind": "concept",
+     "title": "How to run a data design interview",
+     "focus": "A repeatable order: who uses the data and how fresh it must be, sources and volume, the model and its grain, storage and processing, quality and operations, cost. What interviewers score at each step.",
+     "q": "data engineering system design interview"
+    },
+    {
+     "id": "da-pl-columnar",
+     "kind": "concept",
+     "title": "Row stores and column stores: OLTP and OLAP",
+     "focus": "Why an app database is slow at reports, how a column store reads less and compresses better, what it is bad at, and why the two kinds of work are kept apart.",
+     "q": "OLTP vs OLAP column store"
+    },
+    {
+     "id": "da-pl-lakehouse",
+     "kind": "concept",
+     "title": "Warehouse, lake and lakehouse",
+     "focus": "What each one stores and who uses it, storage and compute that scale and are paid for apart, open table formats such as Apache Iceberg and Delta Lake, and how to choose.",
+     "q": "data warehouse vs data lake vs lakehouse"
+    },
+    {
+     "id": "da-pl-file-formats",
+     "kind": "concept",
+     "title": "File formats: CSV, JSON, Avro and Parquet",
+     "focus": "Row versus column layout, types and schema inside the file, compression and splitting, reading only some columns, and which format fits each stage of a pipeline.",
+     "q": "Parquet vs Avro vs CSV vs JSON"
+    },
+    {
+     "id": "da-pl-partitions",
+     "kind": "concept",
+     "title": "Partitions, clustering and small files",
+     "focus": "Skipping data with partitions, sort order and statistics, a partition key with too many values, why thousands of small files are slow, compaction, and what a full scan costs.",
+     "q": "data partitioning clustering small files problem"
+    },
+    {
+     "id": "da-pl-distributed",
+     "kind": "concept",
+     "title": "Distributed processing: shuffles and skew",
+     "focus": "Splitting work over machines, steps that move data and steps that do not, sending a small table to every machine, one key that holds most of the rows, and when one machine is enough.",
+     "q": "distributed data processing shuffle skew"
+    },
+    {
+     "id": "da-pl-streaming",
+     "kind": "concept",
+     "title": "Batch and streaming: windows and late data",
+     "focus": "Batch, small batches and streams, event time versus processing time, tumbling, sliding and session windows, watermarks, correcting a result later, and when a daily batch is the right answer.",
+     "q": "stream processing windows watermarks event time"
+    }
+   ]
+  },
+  {
+   "id": "da-modelling",
+   "name": "Data modelling",
+   "items": [
+    {
+     "id": "da-mo-grain",
+     "kind": "concept",
+     "title": "Grain, facts and dimensions",
+     "focus": "Saying in one sentence what a row is, measures that can and cannot be added up, descriptive tables around them, dimensions that several facts share, and surrogate keys.",
+     "q": "dimensional modeling facts dimensions grain"
+    },
+    {
+     "id": "da-mo-star",
+     "kind": "concept",
+     "title": "Star schema, snowflake schema and wide tables",
+     "focus": "Why reports like few joins, normalised versus denormalised dimensions, one big table on a column store, where a data vault fits, and what each costs to change.",
+     "q": "star schema vs snowflake schema vs one big table"
+    },
+    {
+     "id": "da-mo-scd",
+     "kind": "concept",
+     "title": "Slowly changing dimensions",
+     "focus": "Overwriting a value, keeping every version with valid dates, keeping only the previous value, joining a fact to the version of its time, and when history is worth the work.",
+     "q": "slowly changing dimensions types"
+    },
+    {
+     "id": "da-mo-fact-types",
+     "kind": "concept",
+     "title": "Fact tables: transactions, snapshots and milestones",
+     "focus": "One row per event, one row per period, one row that fills up as an order moves on, tables without measures, and choosing the kind from the questions people ask.",
+     "q": "types of fact tables transaction snapshot accumulating"
+    },
+    {
+     "id": "da-mo-metrics",
+     "kind": "concept",
+     "title": "Metric definitions and the semantic layer",
+     "focus": "One definition of revenue or active user for every report, where it lives, who owns it, how it changes, and what goes wrong when each dashboard computes its own.",
+     "q": "semantic layer metrics layer"
+    }
+   ]
+  },
+  {
+   "id": "da-pipelines",
+   "name": "Data pipelines",
+   "items": [
+    {
+     "id": "da-pi-elt",
+     "kind": "concept",
+     "title": "ETL, ELT and the layers of a warehouse",
+     "focus": "Transforming before or after the load, keeping raw data as it came, cleaned and business layers on top, and being able to rebuild everything from the raw layer.",
+     "q": "ETL vs ELT data warehouse layers"
+    },
+    {
+     "id": "da-pi-loads",
+     "kind": "concept",
+     "title": "Full loads, incremental loads and change data capture",
+     "focus": "Reloading everything, loading rows by an update time and what that misses, reading the log of the database, deleted rows, and the first full copy.",
+     "q": "change data capture vs incremental load"
+    },
+    {
+     "id": "da-pi-idempotent",
+     "kind": "concept",
+     "title": "Idempotent jobs and backfills",
+     "focus": "Why a job must give the same result when it runs twice, replacing a whole partition, merging by key, avoiding the current time in the logic, and reloading a year without hurting today's run.",
+     "q": "idempotent data pipeline backfill"
+    },
+    {
+     "id": "da-pi-orchestration",
+     "kind": "concept",
+     "title": "Orchestration: dependencies, schedules and retries",
+     "focus": "A graph of tasks instead of a list of cron jobs, starting on time or on new data, retries and timeouts, alerts on a missed deadline, and keeping the logic out of the scheduler.",
+     "q": "data pipeline orchestration DAG"
+    },
+    {
+     "id": "da-pi-event-streams",
+     "kind": "concept",
+     "title": "Event streams: partitions, offsets and delivery guarantees",
+     "focus": "Topics, partitions and order, consumer groups, committing an offset before or after the work, at-least-once versus exactly-once, duplicates, replay, and what consumer lag tells you.",
+     "q": "Kafka partitions offsets exactly once"
+    },
+    {
+     "id": "da-pi-quality",
+     "kind": "concept",
+     "title": "Data quality: tests, freshness and lineage",
+     "focus": "Checks for keys, nulls, ranges, row counts and age of the data, stopping a run versus only warning, tracing a wrong number back to its source, and telling users about it.",
+     "q": "data quality tests freshness lineage"
+    },
+    {
+     "id": "da-pi-contracts",
+     "kind": "concept",
+     "title": "Data contracts and schema changes",
+     "focus": "Changes that readers survive and changes that break them, a schema registry, an agreement between the team that produces data and the teams that use it, and renaming a column step by step.",
+     "q": "data contracts schema evolution"
+    },
+    {
+     "id": "da-pi-personal-data",
+     "kind": "concept",
+     "title": "Personal data: access, masking and deletion",
+     "focus": "Finding personal data, collecting less of it, access by role, row and column, masking versus pseudonyms, retention, and deleting one person from tables, files and backups.",
+     "q": "data privacy GDPR data warehouse masking deletion"
+    }
+   ]
+  },
+  {
+   "id": "da-pipeline-designs",
+   "name": "Pipeline design questions",
+   "sections": [
+    "Users and requirements",
+    "Sources and volume",
+    "Data model",
+    "Ingestion and processing",
+    "Quality and operations",
+    "Serving and cost"
+   ],
+   "items": [
+    {
+     "id": "da-pd-shop-warehouse",
+     "kind": "design",
+     "title": "Design a sales warehouse for an online shop",
+     "focus": "Orders, returns, products and customers from several systems, the grain of each fact, history of prices and addresses, daily loads, late changes, currencies.",
+     "q": "design data warehouse e-commerce"
+    },
+    {
+     "id": "da-pd-database-copy",
+     "kind": "design",
+     "title": "Design a copy of the app database in the warehouse",
+     "focus": "First full copy, change data capture, order of changes, deletes, columns that appear or change type, delay, checking that both sides match, no load on the app.",
+     "q": "change data capture pipeline database to warehouse"
+    },
+    {
+     "id": "da-pd-clickstream",
+     "kind": "design",
+     "title": "Design a clickstream analytics pipeline",
+     "focus": "Event format, collection from web and apps, bots and duplicates, late events, sessions, consent, partitioning by day, cheap storage of raw events.",
+     "q": "design clickstream analytics pipeline"
+    },
+    {
+     "id": "da-pd-live-dashboard",
+     "kind": "design",
+     "title": "Design a live operations dashboard",
+     "focus": "How live it must be, a stream of orders, windows and late events, a store for fast aggregates, correction by a nightly batch, replay after a bug.",
+     "q": "design real time analytics dashboard"
+    },
+    {
+     "id": "da-pd-self-service",
+     "kind": "design",
+     "title": "Design a reporting platform for a whole company",
+     "focus": "Trusted datasets and shared metric definitions, access per department, certified and personal reports, finding data, slow queries, cost per team, retiring old reports.",
+     "q": "self service analytics platform design"
+    },
+    {
+     "id": "da-pd-experiments",
+     "kind": "design",
+     "title": "Design an experiment analysis platform",
+     "focus": "Stable assignment of users, exposure events, joining metrics to exposures, daily results, checks for broken experiments, many metrics, overlapping experiments, a clear decision page.",
+     "q": "design A/B testing platform"
+    }
+   ]
+  },
+  {
+   "id": "da-ml-designs",
+   "name": "Machine learning design questions",
+   "sections": [
+    "Goal and metrics",
+    "Data and labels",
+    "Features",
+    "Model and training",
+    "Serving",
+    "Evaluation and monitoring"
+   ],
+   "items": [
+    {
+     "id": "da-md-churn",
+     "kind": "design",
+     "title": "Design a churn prediction model",
+     "focus": "Defining churn and the moment of prediction, leakage from the future, a simple baseline, scores that a team can act on, a control group to measure the effect.",
+     "q": "churn prediction machine learning system design"
+    },
+    {
+     "id": "da-md-forecast",
+     "kind": "design",
+     "title": "Design a demand forecast for a chain of stores",
+     "focus": "Many products and stores, season, holidays and promotions, products without history, days without stock, tests that respect time, the cost of too much versus too little.",
+     "q": "demand forecasting machine learning system design"
+    },
+    {
+     "id": "da-md-fraud",
+     "kind": "design",
+     "title": "Design fraud detection for card payments",
+     "focus": "Very few positive cases, labels that arrive weeks later, features computed in milliseconds, a feature store that gives training and live scoring the same values, rules next to a model, manual review, the cost of a blocked customer, attackers who adapt.",
+     "q": "fraud detection machine learning system design"
+    },
+    {
+     "id": "da-md-recommendations",
+     "kind": "design",
+     "title": "Design product recommendations for an online shop",
+     "focus": "Picking candidates and then ranking them, clicks versus purchases as labels, new users and new products, batch or live scoring, variety, bias from what was shown before, an A/B test.",
+     "q": "recommendation system design interview"
+    },
+    {
+     "id": "da-md-document-assistant",
+     "kind": "design",
+     "title": "Design an assistant that answers from company documents",
+     "focus": "Splitting and indexing documents, combining keyword and vector search, access rights per user, answers with sources, saying that nothing was found, a test set of questions, instructions hidden in documents, cost.",
+     "q": "retrieval augmented generation system design"
+    }
+   ]
+  },
+  {
+   "id": "da-pandas",
+   "name": "Python and pandas",
+   "technologies": [
+    "Python",
+    "pandas",
+    "NumPy"
+   ],
+   "items": [
+    {
+     "id": "da-pa-vectorised",
+     "kind": "concept",
+     "title": "Vectorised work instead of loops",
+     "focus": "Why an operation on a whole column beats a loop or apply, NumPy arrays and broadcasting, conditions without if, and measuring before rewriting.",
+     "q": "pandas vectorization vs apply"
+    },
+    {
+     "id": "da-pa-selecting",
+     "kind": "concept",
+     "title": "Selecting, copying and changing data",
+     "focus": "Selecting by label and by position, boolean filters, how the index lines up two columns, chained assignment, and copy-on-write, the default since pandas 3.",
+     "q": "pandas loc iloc copy on write"
+    },
+    {
+     "id": "da-pa-groupby-merge",
+     "kind": "concept",
+     "title": "groupby, merge and reshape",
+     "focus": "Aggregate versus transform, joins that multiply rows and how to check for them, unmatched keys, long and wide tables, and groups that drop missing keys.",
+     "q": "pandas groupby merge pivot melt"
+    },
+    {
+     "id": "da-pa-types",
+     "kind": "concept",
+     "title": "Data types, missing values and memory",
+     "focus": "The kinds of missing value, whole numbers that turn into decimals, categories and nullable types, dates with time zones, and making a table several times smaller.",
+     "q": "pandas dtypes missing values memory"
+    },
+    {
+     "id": "da-pa-large-data",
+     "kind": "concept",
+     "title": "Data larger than memory",
+     "focus": "Reading in chunks or only some columns, generators, Parquet instead of CSV, engines such as DuckDB and Polars, and when a cluster is really needed.",
+     "q": "pandas large datasets DuckDB Polars"
+    }
+   ]
+  },
+  {
+   "id": "da-spark",
+   "name": "Spark",
+   "technologies": [
+    "Spark",
+    "Apache Spark",
+    "PySpark",
+    "Databricks"
+   ],
+   "items": [
+    {
+     "id": "da-sp-architecture",
+     "kind": "concept",
+     "title": "Driver, executors, stages and partitions",
+     "focus": "How a program becomes jobs, stages and tasks, where a shuffle cuts a stage, the number of partitions, repartition versus coalesce, and reading the Spark UI.",
+     "q": "Spark architecture driver executor stages"
+    },
+    {
+     "id": "da-sp-plans",
+     "kind": "concept",
+     "title": "Lazy evaluation and reading a query plan",
+     "focus": "Transformations versus actions, what the optimiser changes, filters pushed down to the files, reading the output of explain, and why a Python function on every row is slow.",
+     "q": "Spark lazy evaluation explain plan Catalyst"
+    },
+    {
+     "id": "da-sp-joins",
+     "kind": "concept",
+     "title": "Joins: broadcast, sort-merge and shuffle hash",
+     "focus": "What each strategy moves over the network, when Spark picks it, hints, the size limit of a broadcast, and joining two large tables on the same key again and again.",
+     "q": "Spark join strategies broadcast sort merge"
+    },
+    {
+     "id": "da-sp-skew",
+     "kind": "concept",
+     "title": "Skew, spills and out-of-memory errors",
+     "focus": "One slow task in a stage, adaptive query execution, salting a hot key, spilling to disk, memory of driver versus executor, and caching that helps or hurts.",
+     "q": "Spark data skew out of memory salting"
+    },
+    {
+     "id": "da-sp-streaming",
+     "kind": "concept",
+     "title": "Structured Streaming",
+     "focus": "A stream as a growing table, triggers, checkpoints, watermarks and state, output modes, restarting safely, and writing each batch once.",
+     "q": "Spark Structured Streaming"
+    }
+   ]
+  },
+  {
+   "id": "da-airflow-dbt",
+   "name": "Airflow and dbt",
+   "technologies": [
+    "Airflow",
+    "Apache Airflow",
+    "dbt",
+    "dbt Core",
+    "dbt Cloud"
+   ],
+   "items": [
+    {
+     "id": "da-ad-airflow-parts",
+     "kind": "concept",
+     "title": "Airflow: scheduler, executors and workers",
+     "focus": "How Airflow 3 is split: a DAG processor of its own reads the files, the scheduler starts the runs, executors decide where tasks run, and tasks reach the metadata database only through the API server, unlike Airflow 2, where the scheduler read the files and tasks used the database directly. Pools and limits, and why heavy work belongs in another system.",
+     "q": "Airflow 3 architecture scheduler executor API server"
+    },
+    {
+     "id": "da-ad-airflow-intervals",
+     "kind": "concept",
+     "title": "Airflow: logical date, catchup and backfills",
+     "focus": "In Airflow 3 a cron schedule uses CronTriggerTimetable by default, so the data interval of a run starts and ends at its logical date, and catchup is off; in Airflow 2 a run covered the interval that had just ended, and catchup was on. Taking dates from the run instead of the clock, backfills, tasks that can run twice, and sensors that wait without blocking a worker.",
+     "q": "Airflow 3 logical date catchup backfill CronTriggerTimetable"
+    },
+    {
+     "id": "da-ad-dbt-models",
+     "kind": "concept",
+     "title": "dbt: models, ref and materializations",
+     "focus": "How ref builds the graph and the environments, view, table, incremental and ephemeral models, staging and business layers, sources, and macros in moderation.",
+     "q": "dbt models ref materializations"
+    },
+    {
+     "id": "da-ad-dbt-incremental",
+     "kind": "concept",
+     "title": "dbt: incremental models and snapshots",
+     "focus": "Loading only new rows, a unique key and the merge strategies, looking back for late rows, when to refresh fully, and snapshots that keep the history of a source.",
+     "q": "dbt incremental models snapshots"
+    },
+    {
+     "id": "da-ad-dbt-tests",
+     "kind": "concept",
+     "title": "dbt: tests, docs and checks before a merge",
+     "focus": "Generic, singular and unit tests, freshness of sources, building only changed models and what depends on them, documentation next to the code, and tests that nobody reads.",
+     "q": "dbt tests slim CI"
+    }
+   ]
+  },
+  {
+   "id": "da-bi",
+   "name": "Power BI and Tableau",
+   "technologies": [
+    "Power BI",
+    "PowerBI",
+    "Microsoft Power BI",
+    "DAX",
+    "Tableau"
+   ],
+   "items": [
+    {
+     "id": "da-bi-connections",
+     "kind": "concept",
+     "title": "Imported data versus live queries",
+     "focus": "Import, DirectQuery and, with Microsoft Fabric, Direct Lake in Power BI, extracts and live connections in Tableau: speed, freshness, size limits, refresh schedules, and load on the source.",
+     "q": "Power BI import vs DirectQuery Tableau extract vs live"
+    },
+    {
+     "id": "da-bi-model",
+     "kind": "concept",
+     "title": "A star schema in a BI tool",
+     "focus": "Relationships and filter direction, many-to-many traps, a proper date table, and in Tableau relationships versus joins and blends.",
+     "q": "Power BI star schema relationships"
+    },
+    {
+     "id": "da-bi-calculations",
+     "kind": "concept",
+     "title": "Measures and context",
+     "focus": "Measures versus calculated columns, row and filter context and CALCULATE in DAX, and in Tableau level of detail expressions, table calculations and the order of filters.",
+     "q": "DAX filter context CALCULATE Tableau LOD"
+    },
+    {
+     "id": "da-bi-security",
+     "kind": "concept",
+     "title": "Row-level security, sharing and certified reports",
+     "focus": "Showing each person only their rows, testing a role, workspaces or projects for teams, certified sources versus private copies, and what an export can leak.",
+     "q": "row level security Power BI Tableau"
+    },
+    {
+     "id": "da-bi-performance",
+     "kind": "concept",
+     "title": "Speeding up a slow report",
+     "focus": "Finding the slow visual with the performance recording of the tool, fewer visuals and columns, columns with too many different values, pre-computed totals, and work moved back to the source.",
+     "q": "Power BI Tableau dashboard performance optimization"
+    }
+   ]
+  },
+  {
+   "id": "da-reporting",
+   "name": "Analysis and reporting",
+   "items": [
+    {
+     "id": "da-re-question",
+     "kind": "concept",
+     "title": "From a vague request to a clear question",
+     "focus": "Asking which decision depends on the answer, agreeing on definitions and period, stating assumptions, a rough answer first, and saying no to a report nobody needs.",
+     "q": "data analyst stakeholder requirements questions"
+    },
+    {
+     "id": "da-re-kpis",
+     "kind": "concept",
+     "title": "Choosing KPIs and guardrail metrics",
+     "focus": "One main metric and the drivers under it, leading versus lagging metrics, ratios and their denominators, guardrails against side effects, and metrics that are easy to game.",
+     "q": "product metrics KPI guardrail metrics"
+    },
+    {
+     "id": "da-re-retention",
+     "kind": "concept",
+     "title": "Funnels, cohorts and retention",
+     "focus": "What each view shows and hides, defining an active user, reading a retention curve, comparing cohorts of different age, and conversion that changes with the time window.",
+     "q": "funnel cohort retention analysis explained"
+    },
+    {
+     "id": "da-re-metric-drop",
+     "kind": "concept",
+     "title": "A key metric dropped: find the cause",
+     "focus": "Checking the data first, season and calendar, splitting by platform, country and version, separating a change in mix from a change in behaviour, recent releases, and telling what is known so far.",
+     "q": "metric drop root cause analysis interview"
+    },
+    {
+     "id": "da-re-charts",
+     "kind": "concept",
+     "title": "Charts and dashboards that people use",
+     "focus": "One question per dashboard, the right chart for a comparison, a trend, a share or a spread, axes that mislead, colour that everyone can read, and removing what nobody opens.",
+     "q": "dashboard design best practices data visualization"
+    },
+    {
+     "id": "da-re-presenting",
+     "kind": "concept",
+     "title": "Presenting a finding to non-technical people",
+     "focus": "The answer and its consequence first, one number to remember, how sure you are in plain words, what you recommend, and handling a result nobody wanted.",
+     "q": "presenting data insights to stakeholders"
+    }
+   ]
+  },
+  {
+   "id": "da-statistics",
+   "name": "Statistics and experiments",
+   "items": [
+    {
+     "id": "da-st-summaries",
+     "kind": "concept",
+     "title": "Averages, spread and skewed data",
+     "focus": "Mean, median and percentiles, variance and standard deviation, outliers, why revenue per user is hard to summarise, and the few distributions worth knowing.",
+     "q": "mean median variance skewed distribution"
+    },
+    {
+     "id": "da-st-probability",
+     "kind": "concept",
+     "title": "Conditional probability and Bayes' theorem",
+     "focus": "Independent and dependent events, why a positive result of a good test can still be wrong most of the time, base rates, expected value, and solving a puzzle aloud.",
+     "q": "conditional probability Bayes theorem"
+    },
+    {
+     "id": "da-st-sampling",
+     "kind": "concept",
+     "title": "Samples, standard error and confidence intervals",
+     "focus": "Biased samples, the central limit theorem, how the error shrinks with the sample size, what a 95% interval does and does not say, and the bootstrap.",
+     "q": "confidence interval standard error explained"
+    },
+    {
+     "id": "da-st-tests",
+     "kind": "concept",
+     "title": "Hypothesis tests and p-values",
+     "focus": "The null hypothesis, false positives and false negatives, tests for averages, proportions and categories, what a p-value is not, and significant versus important.",
+     "q": "hypothesis testing p-value explained"
+    },
+    {
+     "id": "da-st-power",
+     "kind": "concept",
+     "title": "Power, sample size and test duration",
+     "focus": "The smallest effect worth finding, how base rate, spread, significance level and power set the sample size, running whole weeks, and reducing noise with data from before the test.",
+     "q": "statistical power sample size A/B test"
+    },
+    {
+     "id": "da-st-ab-design",
+     "kind": "concept",
+     "title": "Designing an A/B test",
+     "focus": "Hypothesis and decision rule before the start, the unit of assignment, one main metric with guardrails, users who influence each other, and when a test is not possible.",
+     "q": "how to design an A/B test"
+    },
+    {
+     "id": "da-st-ab-traps",
+     "kind": "concept",
+     "title": "A/B test traps: peeking, broken splits and many metrics",
+     "focus": "Stopping early on a good day, groups that differ in size from the plan, a novelty effect, testing many metrics or segments, and a trend that flips once groups are combined.",
+     "q": "A/B testing pitfalls peeking sample ratio mismatch"
+    },
+    {
+     "id": "da-st-causality",
+     "kind": "concept",
+     "title": "Cause and effect without an experiment",
+     "focus": "Hidden common causes, comparing changes over time between two groups, matching similar users, a cut-off rule as a natural experiment, and the assumption behind each method.",
+     "q": "causal inference difference in differences"
+    }
+   ]
+  },
+  {
+   "id": "da-ml-basics",
+   "name": "Machine learning basics",
+   "items": [
+    {
+     "id": "da-ml-splits",
+     "kind": "concept",
+     "title": "Splits, cross-validation and leakage",
+     "focus": "Training, validation and test data, splitting by time or by user, folds, information from the future or from the test set that slips in, and signs of a result that is too good.",
+     "q": "data leakage train test split cross validation"
+    },
+    {
+     "id": "da-ml-overfitting",
+     "kind": "concept",
+     "title": "Overfitting, bias and variance",
+     "focus": "Reading training against validation error, simple versus flexible models, regularisation, early stopping, and when more data helps.",
+     "q": "bias variance tradeoff overfitting regularization"
+    },
+    {
+     "id": "da-ml-linear",
+     "kind": "concept",
+     "title": "Linear and logistic regression",
+     "focus": "What the model assumes, reading a coefficient, the loss each one minimises, related inputs, L1 versus L2 penalties, and why it is a good first model.",
+     "q": "linear regression logistic regression explained"
+    },
+    {
+     "id": "da-ml-trees",
+     "kind": "concept",
+     "title": "Trees, random forests and gradient boosting",
+     "focus": "How a tree splits, averaging many trees versus correcting errors step by step, the settings that matter, feature importance and its limits, and why boosting is strong on tables.",
+     "q": "random forest vs gradient boosting"
+    },
+    {
+     "id": "da-ml-metrics",
+     "kind": "concept",
+     "title": "Choosing a metric, a baseline and a threshold",
+     "focus": "Why accuracy misleads on rare cases, precision, recall, ROC and precision-recall curves, error measures for numbers, a simple baseline, and a threshold from the cost of each mistake.",
+     "q": "precision recall ROC AUC imbalanced data"
+    },
+    {
+     "id": "da-ml-features",
+     "kind": "concept",
+     "title": "Features: missing values, categories and scaling",
+     "focus": "Filling gaps and marking them, encoding categories with few or many values, which models need scaling, dates and text, and fitting every step on training data only.",
+     "q": "feature engineering encoding missing values scaling"
+    },
+    {
+     "id": "da-ml-clustering",
+     "kind": "concept",
+     "title": "Clustering and dimension reduction",
+     "focus": "K-means and density-based clustering, choosing the number of groups, scaling first, principal component analysis, and checking that groups mean something without labels.",
+     "q": "clustering k-means PCA explained"
+    },
+    {
+     "id": "da-ml-neural",
+     "kind": "concept",
+     "title": "Neural networks: how training works",
+     "focus": "Layers and activations, loss, gradient descent and backpropagation, learning rate and batch size, dropout and early stopping, and when a simpler model wins.",
+     "q": "neural network training backpropagation explained"
+    },
+    {
+     "id": "da-ml-language-models",
+     "kind": "concept",
+     "title": "Embeddings and language models",
+     "focus": "Text as vectors, similarity search, attention in plain words, prompting versus retrieval versus fine-tuning, invented answers, and evaluating output that has no single right answer.",
+     "q": "embeddings transformers RAG vs fine-tuning"
+    },
+    {
+     "id": "da-ml-production",
+     "kind": "concept",
+     "title": "Models in production: drift and retraining",
+     "focus": "The same features in training and serving, versions of data, code and model, a silent run before launch, changes in inputs versus changes in the outcome, labels that come late, and when to retrain.",
+     "q": "MLOps model monitoring data drift retraining"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1688 @@
+{
+ "intervals": [
+  1,
+  3,
+  7,
+  14,
+  30
+ ],
+ "languages": {
+  "coding": [
+   "Python",
+   "Java",
+   "JavaScript",
+   "TypeScript",
+   "C++",
+   "C#",
+   "C",
+   "Go",
+   "Golang",
+   "Kotlin",
+   "Swift",
+   "PHP",
+   "Ruby",
+   "Rust",
+   "Scala",
+   "Dart",
+   "R",
+   "Objective-C"
+  ],
+  "sql": [
+   "PostgreSQL",
+   "Postgres",
+   "MySQL",
+   "MariaDB",
+   "SQL Server",
+   "Oracle",
+   "SQLite",
+   "Snowflake",
+   "BigQuery"
+  ],
+  "frameworks": {
+   "React": "JavaScript",
+   "React.js": "JavaScript",
+   "ReactJS": "JavaScript",
+   "Vue.js": "JavaScript",
+   "Vue": "JavaScript",
+   "VueJS": "JavaScript",
+   "Vue 3": "JavaScript",
+   "Svelte": "JavaScript",
+   "SvelteKit": "JavaScript",
+   "jQuery": "JavaScript",
+   "Node.js": "JavaScript",
+   "Node": "JavaScript",
+   "NodeJS": "JavaScript",
+   "Express": "JavaScript",
+   "Express.js": "JavaScript",
+   "Fastify": "JavaScript",
+   "Angular": "TypeScript",
+   "Angular 2+": "TypeScript",
+   "NgRx": "TypeScript",
+   "Next.js": "TypeScript",
+   "NextJS": "TypeScript",
+   "Nuxt": "TypeScript",
+   "Nuxt.js": "TypeScript",
+   "NuxtJS": "TypeScript",
+   "NestJS": "TypeScript",
+   "Nest.js": "TypeScript",
+   "React Native": "TypeScript",
+   "ReactNative": "TypeScript",
+   "Expo": "TypeScript",
+   "Flutter": "Dart",
+   "SwiftUI": "Swift",
+   "UIKit": "Swift",
+   "Jetpack Compose": "Kotlin",
+   "Kotlin Multiplatform": "Kotlin",
+   "KMP": "Kotlin",
+   "Ktor": "Kotlin",
+   ".NET": "C#",
+   ".NET Core": "C#",
+   "ASP.NET": "C#",
+   "ASP.NET Core": "C#",
+   ".NET MAUI": "C#",
+   "Xamarin": "C#",
+   "Unity": "C#",
+   "Spring": "Java",
+   "Spring Boot": "Java",
+   "Hibernate": "Java",
+   "Quarkus": "Java",
+   "Laravel": "PHP",
+   "Symfony": "PHP",
+   "WordPress": "PHP",
+   "Ruby on Rails": "Ruby",
+   "Rails": "Ruby",
+   "Django": "Python",
+   "Flask": "Python",
+   "FastAPI": "Python",
+   "pandas": "Python",
+   "NumPy": "Python",
+   "scikit-learn": "Python",
+   "PyTorch": "Python",
+   "TensorFlow": "Python",
+   "PySpark": "Python",
+   "Airflow": "Python",
+   "Apache Airflow": "Python",
+   "tidyverse": "R",
+   "Shiny": "R"
+  },
+  "tools": {
+   "Xcode": "Swift",
+   "iOS": "Swift",
+   "Android Studio": "Kotlin",
+   "Gradle": "Kotlin",
+   "Android": "Kotlin",
+   "Android SDK": "Kotlin",
+   "Maven": "Java",
+   "Jest": "JavaScript",
+   "Vite": "JavaScript",
+   "webpack": "JavaScript",
+   "Cypress": "JavaScript",
+   "Storybook": "JavaScript",
+   "RStudio": "R"
+  },
+  "roles": {
+   "frontend": "JavaScript",
+   "fullstack": "JavaScript",
+   "mobile": "Kotlin"
+  }
+ },
+ "groups": [
+  {
+   "id": "arrays-hashing",
+   "name": "Arrays and hashing",
+   "items": [
+    {
+     "id": "lc-two-sum",
+     "kind": "coding",
+     "title": "Two Sum",
+     "difficulty": "Easy",
+     "leetcode": "two-sum"
+    },
+    {
+     "id": "lc-contains-duplicate",
+     "kind": "coding",
+     "title": "Contains Duplicate",
+     "difficulty": "Easy",
+     "leetcode": "contains-duplicate"
+    },
+    {
+     "id": "lc-valid-anagram",
+     "kind": "coding",
+     "title": "Valid Anagram",
+     "difficulty": "Easy",
+     "leetcode": "valid-anagram"
+    },
+    {
+     "id": "lc-group-anagrams",
+     "kind": "coding",
+     "title": "Group Anagrams",
+     "difficulty": "Medium",
+     "leetcode": "group-anagrams"
+    },
+    {
+     "id": "lc-top-k-frequent-elements",
+     "kind": "coding",
+     "title": "Top K Frequent Elements",
+     "difficulty": "Medium",
+     "leetcode": "top-k-frequent-elements"
+    },
+    {
+     "id": "lc-product-of-array-except-self",
+     "kind": "coding",
+     "title": "Product of Array Except Self",
+     "difficulty": "Medium",
+     "leetcode": "product-of-array-except-self"
+    },
+    {
+     "id": "lc-longest-consecutive-sequence",
+     "kind": "coding",
+     "title": "Longest Consecutive Sequence",
+     "difficulty": "Medium",
+     "leetcode": "longest-consecutive-sequence"
+    },
+    {
+     "id": "lc-valid-sudoku",
+     "kind": "coding",
+     "title": "Valid Sudoku",
+     "difficulty": "Medium",
+     "leetcode": "valid-sudoku"
+    }
+   ]
+  },
+  {
+   "id": "two-pointers",
+   "name": "Two pointers",
+   "items": [
+    {
+     "id": "lc-valid-palindrome",
+     "kind": "coding",
+     "title": "Valid Palindrome",
+     "difficulty": "Easy",
+     "leetcode": "valid-palindrome"
+    },
+    {
+     "id": "lc-two-sum-ii-input-array-is-sorted",
+     "kind": "coding",
+     "title": "Two Sum II - Input Array Is Sorted",
+     "difficulty": "Medium",
+     "leetcode": "two-sum-ii-input-array-is-sorted"
+    },
+    {
+     "id": "lc-3sum",
+     "kind": "coding",
+     "title": "3Sum",
+     "difficulty": "Medium",
+     "leetcode": "3sum"
+    },
+    {
+     "id": "lc-container-with-most-water",
+     "kind": "coding",
+     "title": "Container With Most Water",
+     "difficulty": "Medium",
+     "leetcode": "container-with-most-water"
+    },
+    {
+     "id": "lc-trapping-rain-water",
+     "kind": "coding",
+     "title": "Trapping Rain Water",
+     "difficulty": "Hard",
+     "leetcode": "trapping-rain-water"
+    }
+   ]
+  },
+  {
+   "id": "sliding-window",
+   "name": "Sliding window",
+   "items": [
+    {
+     "id": "lc-best-time-to-buy-and-sell-stock",
+     "kind": "coding",
+     "title": "Best Time to Buy and Sell Stock",
+     "difficulty": "Easy",
+     "leetcode": "best-time-to-buy-and-sell-stock"
+    },
+    {
+     "id": "lc-longest-substring-without-repeating-characters",
+     "kind": "coding",
+     "title": "Longest Substring Without Repeating Characters",
+     "difficulty": "Medium",
+     "leetcode": "longest-substring-without-repeating-characters"
+    },
+    {
+     "id": "lc-longest-repeating-character-replacement",
+     "kind": "coding",
+     "title": "Longest Repeating Character Replacement",
+     "difficulty": "Medium",
+     "leetcode": "longest-repeating-character-replacement"
+    },
+    {
+     "id": "lc-permutation-in-string",
+     "kind": "coding",
+     "title": "Permutation in String",
+     "difficulty": "Medium",
+     "leetcode": "permutation-in-string"
+    },
+    {
+     "id": "lc-minimum-window-substring",
+     "kind": "coding",
+     "title": "Minimum Window Substring",
+     "difficulty": "Hard",
+     "leetcode": "minimum-window-substring"
+    }
+   ]
+  },
+  {
+   "id": "stack",
+   "name": "Stack",
+   "items": [
+    {
+     "id": "lc-valid-parentheses",
+     "kind": "coding",
+     "title": "Valid Parentheses",
+     "difficulty": "Easy",
+     "leetcode": "valid-parentheses"
+    },
+    {
+     "id": "lc-min-stack",
+     "kind": "coding",
+     "title": "Min Stack",
+     "difficulty": "Medium",
+     "leetcode": "min-stack"
+    },
+    {
+     "id": "lc-evaluate-reverse-polish-notation",
+     "kind": "coding",
+     "title": "Evaluate Reverse Polish Notation",
+     "difficulty": "Medium",
+     "leetcode": "evaluate-reverse-polish-notation"
+    },
+    {
+     "id": "lc-daily-temperatures",
+     "kind": "coding",
+     "title": "Daily Temperatures",
+     "difficulty": "Medium",
+     "leetcode": "daily-temperatures"
+    }
+   ]
+  },
+  {
+   "id": "binary-search",
+   "name": "Binary search",
+   "items": [
+    {
+     "id": "lc-binary-search",
+     "kind": "coding",
+     "title": "Binary Search",
+     "difficulty": "Easy",
+     "leetcode": "binary-search"
+    },
+    {
+     "id": "lc-search-a-2d-matrix",
+     "kind": "coding",
+     "title": "Search a 2D Matrix",
+     "difficulty": "Medium",
+     "leetcode": "search-a-2d-matrix"
+    },
+    {
+     "id": "lc-koko-eating-bananas",
+     "kind": "coding",
+     "title": "Koko Eating Bananas",
+     "difficulty": "Medium",
+     "leetcode": "koko-eating-bananas"
+    },
+    {
+     "id": "lc-find-minimum-in-rotated-sorted-array",
+     "kind": "coding",
+     "title": "Find Minimum in Rotated Sorted Array",
+     "difficulty": "Medium",
+     "leetcode": "find-minimum-in-rotated-sorted-array"
+    },
+    {
+     "id": "lc-search-in-rotated-sorted-array",
+     "kind": "coding",
+     "title": "Search in Rotated Sorted Array",
+     "difficulty": "Medium",
+     "leetcode": "search-in-rotated-sorted-array"
+    }
+   ]
+  },
+  {
+   "id": "linked-list",
+   "name": "Linked lists",
+   "items": [
+    {
+     "id": "lc-reverse-linked-list",
+     "kind": "coding",
+     "title": "Reverse Linked List",
+     "difficulty": "Easy",
+     "leetcode": "reverse-linked-list"
+    },
+    {
+     "id": "lc-merge-two-sorted-lists",
+     "kind": "coding",
+     "title": "Merge Two Sorted Lists",
+     "difficulty": "Easy",
+     "leetcode": "merge-two-sorted-lists"
+    },
+    {
+     "id": "lc-linked-list-cycle",
+     "kind": "coding",
+     "title": "Linked List Cycle",
+     "difficulty": "Easy",
+     "leetcode": "linked-list-cycle"
+    },
+    {
+     "id": "lc-remove-nth-node-from-end-of-list",
+     "kind": "coding",
+     "title": "Remove Nth Node From End of List",
+     "difficulty": "Medium",
+     "leetcode": "remove-nth-node-from-end-of-list"
+    },
+    {
+     "id": "lc-reorder-list",
+     "kind": "coding",
+     "title": "Reorder List",
+     "difficulty": "Medium",
+     "leetcode": "reorder-list"
+    },
+    {
+     "id": "lc-lru-cache",
+     "kind": "coding",
+     "title": "LRU Cache",
+     "difficulty": "Medium",
+     "leetcode": "lru-cache"
+    }
+   ]
+  },
+  {
+   "id": "trees",
+   "name": "Trees",
+   "items": [
+    {
+     "id": "lc-invert-binary-tree",
+     "kind": "coding",
+     "title": "Invert Binary Tree",
+     "difficulty": "Easy",
+     "leetcode": "invert-binary-tree"
+    },
+    {
+     "id": "lc-maximum-depth-of-binary-tree",
+     "kind": "coding",
+     "title": "Maximum Depth of Binary Tree",
+     "difficulty": "Easy",
+     "leetcode": "maximum-depth-of-binary-tree"
+    },
+    {
+     "id": "lc-same-tree",
+     "kind": "coding",
+     "title": "Same Tree",
+     "difficulty": "Easy",
+     "leetcode": "same-tree"
+    },
+    {
+     "id": "lc-diameter-of-binary-tree",
+     "kind": "coding",
+     "title": "Diameter of Binary Tree",
+     "difficulty": "Easy",
+     "leetcode": "diameter-of-binary-tree"
+    },
+    {
+     "id": "lc-binary-tree-level-order-traversal",
+     "kind": "coding",
+     "title": "Binary Tree Level Order Traversal",
+     "difficulty": "Medium",
+     "leetcode": "binary-tree-level-order-traversal"
+    },
+    {
+     "id": "lc-validate-binary-search-tree",
+     "kind": "coding",
+     "title": "Validate Binary Search Tree",
+     "difficulty": "Medium",
+     "leetcode": "validate-binary-search-tree"
+    },
+    {
+     "id": "lc-lowest-common-ancestor-of-a-binary-search-tree",
+     "kind": "coding",
+     "title": "Lowest Common Ancestor of a Binary Search Tree",
+     "difficulty": "Medium",
+     "leetcode": "lowest-common-ancestor-of-a-binary-search-tree"
+    },
+    {
+     "id": "lc-kth-smallest-element-in-a-bst",
+     "kind": "coding",
+     "title": "Kth Smallest Element in a BST",
+     "difficulty": "Medium",
+     "leetcode": "kth-smallest-element-in-a-bst"
+    },
+    {
+     "id": "lc-implement-trie-prefix-tree",
+     "kind": "coding",
+     "title": "Implement Trie (Prefix Tree)",
+     "difficulty": "Medium",
+     "leetcode": "implement-trie-prefix-tree"
+    }
+   ]
+  },
+  {
+   "id": "heap",
+   "name": "Heaps and priority queues",
+   "items": [
+    {
+     "id": "lc-kth-largest-element-in-an-array",
+     "kind": "coding",
+     "title": "Kth Largest Element in an Array",
+     "difficulty": "Medium",
+     "leetcode": "kth-largest-element-in-an-array"
+    },
+    {
+     "id": "lc-k-closest-points-to-origin",
+     "kind": "coding",
+     "title": "K Closest Points to Origin",
+     "difficulty": "Medium",
+     "leetcode": "k-closest-points-to-origin"
+    },
+    {
+     "id": "lc-task-scheduler",
+     "kind": "coding",
+     "title": "Task Scheduler",
+     "difficulty": "Medium",
+     "leetcode": "task-scheduler"
+    },
+    {
+     "id": "lc-find-median-from-data-stream",
+     "kind": "coding",
+     "title": "Find Median from Data Stream",
+     "difficulty": "Hard",
+     "leetcode": "find-median-from-data-stream"
+    }
+   ]
+  },
+  {
+   "id": "backtracking",
+   "name": "Backtracking",
+   "items": [
+    {
+     "id": "lc-subsets",
+     "kind": "coding",
+     "title": "Subsets",
+     "difficulty": "Medium",
+     "leetcode": "subsets"
+    },
+    {
+     "id": "lc-permutations",
+     "kind": "coding",
+     "title": "Permutations",
+     "difficulty": "Medium",
+     "leetcode": "permutations"
+    },
+    {
+     "id": "lc-combination-sum",
+     "kind": "coding",
+     "title": "Combination Sum",
+     "difficulty": "Medium",
+     "leetcode": "combination-sum"
+    },
+    {
+     "id": "lc-generate-parentheses",
+     "kind": "coding",
+     "title": "Generate Parentheses",
+     "difficulty": "Medium",
+     "leetcode": "generate-parentheses"
+    },
+    {
+     "id": "lc-word-search",
+     "kind": "coding",
+     "title": "Word Search",
+     "difficulty": "Medium",
+     "leetcode": "word-search"
+    }
+   ]
+  },
+  {
+   "id": "graphs",
+   "name": "Graphs",
+   "items": [
+    {
+     "id": "lc-number-of-islands",
+     "kind": "coding",
+     "title": "Number of Islands",
+     "difficulty": "Medium",
+     "leetcode": "number-of-islands"
+    },
+    {
+     "id": "lc-max-area-of-island",
+     "kind": "coding",
+     "title": "Max Area of Island",
+     "difficulty": "Medium",
+     "leetcode": "max-area-of-island"
+    },
+    {
+     "id": "lc-clone-graph",
+     "kind": "coding",
+     "title": "Clone Graph",
+     "difficulty": "Medium",
+     "leetcode": "clone-graph"
+    },
+    {
+     "id": "lc-rotting-oranges",
+     "kind": "coding",
+     "title": "Rotting Oranges",
+     "difficulty": "Medium",
+     "leetcode": "rotting-oranges"
+    },
+    {
+     "id": "lc-course-schedule",
+     "kind": "coding",
+     "title": "Course Schedule",
+     "difficulty": "Medium",
+     "leetcode": "course-schedule"
+    },
+    {
+     "id": "lc-course-schedule-ii",
+     "kind": "coding",
+     "title": "Course Schedule II",
+     "difficulty": "Medium",
+     "leetcode": "course-schedule-ii"
+    },
+    {
+     "id": "lc-network-delay-time",
+     "kind": "coding",
+     "title": "Network Delay Time",
+     "difficulty": "Medium",
+     "leetcode": "network-delay-time"
+    }
+   ]
+  },
+  {
+   "id": "intervals-greedy",
+   "name": "Intervals and greedy",
+   "items": [
+    {
+     "id": "lc-merge-intervals",
+     "kind": "coding",
+     "title": "Merge Intervals",
+     "difficulty": "Medium",
+     "leetcode": "merge-intervals"
+    },
+    {
+     "id": "lc-insert-interval",
+     "kind": "coding",
+     "title": "Insert Interval",
+     "difficulty": "Medium",
+     "leetcode": "insert-interval"
+    },
+    {
+     "id": "lc-non-overlapping-intervals",
+     "kind": "coding",
+     "title": "Non-overlapping Intervals",
+     "difficulty": "Medium",
+     "leetcode": "non-overlapping-intervals"
+    },
+    {
+     "id": "lc-maximum-subarray",
+     "kind": "coding",
+     "title": "Maximum Subarray",
+     "difficulty": "Medium",
+     "leetcode": "maximum-subarray"
+    },
+    {
+     "id": "lc-jump-game",
+     "kind": "coding",
+     "title": "Jump Game",
+     "difficulty": "Medium",
+     "leetcode": "jump-game"
+    },
+    {
+     "id": "lc-gas-station",
+     "kind": "coding",
+     "title": "Gas Station",
+     "difficulty": "Medium",
+     "leetcode": "gas-station"
+    }
+   ]
+  },
+  {
+   "id": "dynamic-programming",
+   "name": "Dynamic programming",
+   "items": [
+    {
+     "id": "lc-climbing-stairs",
+     "kind": "coding",
+     "title": "Climbing Stairs",
+     "difficulty": "Easy",
+     "leetcode": "climbing-stairs"
+    },
+    {
+     "id": "lc-house-robber",
+     "kind": "coding",
+     "title": "House Robber",
+     "difficulty": "Medium",
+     "leetcode": "house-robber"
+    },
+    {
+     "id": "lc-coin-change",
+     "kind": "coding",
+     "title": "Coin Change",
+     "difficulty": "Medium",
+     "leetcode": "coin-change"
+    },
+    {
+     "id": "lc-longest-increasing-subsequence",
+     "kind": "coding",
+     "title": "Longest Increasing Subsequence",
+     "difficulty": "Medium",
+     "leetcode": "longest-increasing-subsequence"
+    },
+    {
+     "id": "lc-word-break",
+     "kind": "coding",
+     "title": "Word Break",
+     "difficulty": "Medium",
+     "leetcode": "word-break"
+    },
+    {
+     "id": "lc-maximum-product-subarray",
+     "kind": "coding",
+     "title": "Maximum Product Subarray",
+     "difficulty": "Medium",
+     "leetcode": "maximum-product-subarray"
+    },
+    {
+     "id": "lc-decode-ways",
+     "kind": "coding",
+     "title": "Decode Ways",
+     "difficulty": "Medium",
+     "leetcode": "decode-ways"
+    },
+    {
+     "id": "lc-unique-paths",
+     "kind": "coding",
+     "title": "Unique Paths",
+     "difficulty": "Medium",
+     "leetcode": "unique-paths"
+    },
+    {
+     "id": "lc-longest-common-subsequence",
+     "kind": "coding",
+     "title": "Longest Common Subsequence",
+     "difficulty": "Medium",
+     "leetcode": "longest-common-subsequence"
+    },
+    {
+     "id": "lc-edit-distance",
+     "kind": "coding",
+     "title": "Edit Distance",
+     "difficulty": "Medium",
+     "leetcode": "edit-distance"
+    }
+   ]
+  },
+  {
+   "id": "matrix-bits",
+   "name": "Matrices and bits",
+   "items": [
+    {
+     "id": "lc-rotate-image",
+     "kind": "coding",
+     "title": "Rotate Image",
+     "difficulty": "Medium",
+     "leetcode": "rotate-image"
+    },
+    {
+     "id": "lc-spiral-matrix",
+     "kind": "coding",
+     "title": "Spiral Matrix",
+     "difficulty": "Medium",
+     "leetcode": "spiral-matrix"
+    },
+    {
+     "id": "lc-set-matrix-zeroes",
+     "kind": "coding",
+     "title": "Set Matrix Zeroes",
+     "difficulty": "Medium",
+     "leetcode": "set-matrix-zeroes"
+    },
+    {
+     "id": "lc-single-number",
+     "kind": "coding",
+     "title": "Single Number",
+     "difficulty": "Easy",
+     "leetcode": "single-number"
+    },
+    {
+     "id": "lc-number-of-1-bits",
+     "kind": "coding",
+     "title": "Number of 1 Bits",
+     "difficulty": "Easy",
+     "leetcode": "number-of-1-bits"
+    },
+    {
+     "id": "lc-missing-number",
+     "kind": "coding",
+     "title": "Missing Number",
+     "difficulty": "Easy",
+     "leetcode": "missing-number"
+    }
+   ]
+  },
+  {
+   "id": "foundations",
+   "name": "Foundations",
+   "items": [
+    {
+     "id": "sd-system-design-interview-framework",
+     "kind": "concept",
+     "title": "How to run a system design interview",
+     "focus": "A repeatable order: requirements, scale estimate, API, data model, high-level design, deep dives. What interviewers score at each step.",
+     "q": "system design interview framework"
+    },
+    {
+     "id": "sd-back-of-the-envelope-estimation",
+     "kind": "concept",
+     "title": "Back-of-the-envelope estimation",
+     "focus": "Requests per second, storage and bandwidth from daily users. Useful round numbers and latency figures.",
+     "q": "back of the envelope estimation"
+    },
+    {
+     "id": "sd-horizontal-vs-vertical-scaling",
+     "kind": "concept",
+     "title": "Scaling: vertical, horizontal and stateless services",
+     "focus": "Scale up versus scale out, why app servers should hold no session state, where state goes instead.",
+     "q": "horizontal vs vertical scaling"
+    },
+    {
+     "id": "sd-load-balancing",
+     "kind": "concept",
+     "title": "Load balancing",
+     "focus": "Layer 4 versus layer 7, balancing algorithms, health checks, sticky sessions, TLS termination."
+    },
+    {
+     "id": "sd-caching",
+     "kind": "concept",
+     "title": "Caching",
+     "focus": "Cache-aside, write-through and write-behind, TTLs, invalidation, cache stampede, a shared cache versus an in-process cache."
+    },
+    {
+     "id": "sd-cdn",
+     "kind": "concept",
+     "title": "CDNs and media delivery",
+     "focus": "Edge caching, cache keys, purging, signed URLs for private files.",
+     "q": "CDN"
+    },
+    {
+     "id": "sd-message-queues",
+     "kind": "concept",
+     "title": "Message queues and async work",
+     "focus": "Why queues, at-least-once delivery, retries, dead-letter queues, idempotent consumers. RabbitMQ versus SQS versus Kafka.",
+     "q": "message queues"
+    },
+    {
+     "id": "sd-cap-theorem",
+     "kind": "concept",
+     "title": "CAP theorem and consistency models",
+     "focus": "What CAP really says, strong versus eventual consistency, read-your-writes, examples of each choice.",
+     "q": "CAP theorem"
+    },
+    {
+     "id": "sd-high-availability",
+     "kind": "concept",
+     "title": "Availability, redundancy and failover",
+     "focus": "The nines, single points of failure, health checks, active-passive and active-active, multi-zone setups.",
+     "q": "high availability"
+    },
+    {
+     "id": "sd-rate-limiting",
+     "kind": "concept",
+     "title": "Rate limiting and backpressure",
+     "focus": "Token bucket, leaky bucket, fixed and sliding windows, where to enforce limits, what to return to the client.",
+     "q": "rate limiting"
+    },
+    {
+     "id": "sd-api-design",
+     "kind": "concept",
+     "title": "API design",
+     "focus": "Resource naming, pagination, filtering, idempotency keys, versioning, error format.",
+     "q": "API design"
+    }
+   ]
+  },
+  {
+   "id": "databases",
+   "name": "Databases",
+   "items": [
+    {
+     "id": "sd-database-normalization",
+     "kind": "concept",
+     "title": "Relational modeling and normalization",
+     "focus": "Entities, keys, one-to-many and many-to-many, normal forms in practice, when to denormalize.",
+     "q": "database normalization"
+    },
+    {
+     "id": "sd-database-indexing",
+     "kind": "concept",
+     "title": "Indexes and reading EXPLAIN",
+     "focus": "B-tree indexes, composite index column order, covering indexes, when an index is not used, reading an EXPLAIN plan.",
+     "q": "database indexing"
+    },
+    {
+     "id": "sd-transaction-isolation-levels",
+     "kind": "concept",
+     "title": "Transactions, ACID and isolation levels",
+     "focus": "ACID in plain words, the four isolation levels, dirty, non-repeatable and phantom reads, MySQL and PostgreSQL defaults.",
+     "q": "transaction isolation levels"
+    },
+    {
+     "id": "sd-database-locking-mvcc",
+     "kind": "concept",
+     "title": "Locking, MVCC and deadlocks",
+     "focus": "Row and gap locks, optimistic versus pessimistic locking, how MVCC avoids read locks, finding and fixing deadlocks.",
+     "q": "database locking MVCC"
+    },
+    {
+     "id": "sd-database-replication",
+     "kind": "concept",
+     "title": "Replication and read replicas",
+     "focus": "Leader-follower replication, sync versus async, replication lag, read-your-writes, failover.",
+     "q": "database replication"
+    },
+    {
+     "id": "sd-database-sharding",
+     "kind": "concept",
+     "title": "Partitioning and sharding",
+     "focus": "Vertical versus horizontal partitioning, shard keys, hot shards, cross-shard queries, rebalancing.",
+     "q": "database sharding"
+    },
+    {
+     "id": "sd-consistent-hashing",
+     "kind": "concept",
+     "title": "Consistent hashing",
+     "focus": "The problem with modulo hashing, the hash ring, virtual nodes, where it is used."
+    },
+    {
+     "id": "sd-sql-vs-nosql",
+     "kind": "concept",
+     "title": "SQL vs NoSQL: choosing a database",
+     "focus": "Relational, key-value, document, wide-column, search and time-series stores, and how to choose by access pattern.",
+     "q": "SQL vs NoSQL"
+    },
+    {
+     "id": "sd-zero-downtime-database-migration",
+     "kind": "concept",
+     "title": "Zero-downtime schema migrations",
+     "focus": "Expand and contract, backfills, adding columns and indexes safely on large tables, rolling deploys.",
+     "q": "zero downtime database migration"
+    },
+    {
+     "id": "sd-elasticsearch",
+     "kind": "concept",
+     "title": "Full-text search engines",
+     "focus": "Inverted index, analyzers, relevance, keeping the search index in sync with the main database.",
+     "q": "full text search inverted index"
+    }
+   ]
+  },
+  {
+   "id": "architecture",
+   "name": "Architecture patterns",
+   "items": [
+    {
+     "id": "bc-solid",
+     "kind": "concept",
+     "title": "SOLID principles",
+     "focus": "Each principle with a short before-and-after example and the interview question behind it.",
+     "q": "SOLID principles"
+    },
+    {
+     "id": "bc-design-patterns",
+     "kind": "concept",
+     "title": "Design patterns you actually use",
+     "focus": "Strategy, factory, decorator, repository and observer, with where a framework itself uses them.",
+     "q": "design patterns"
+    },
+    {
+     "id": "sd-monolith-vs-microservices",
+     "kind": "concept",
+     "title": "Monolith, modular monolith and microservices",
+     "focus": "Trade-offs of each, when to split a service, what microservices cost in operations and data consistency.",
+     "q": "monolith vs microservices"
+    },
+    {
+     "id": "sd-hexagonal-architecture",
+     "kind": "concept",
+     "title": "Layered, hexagonal and clean architecture",
+     "focus": "Dependency direction, ports and adapters, keeping the domain free of framework code, a short example.",
+     "q": "hexagonal architecture"
+    },
+    {
+     "id": "sd-domain-driven-design",
+     "kind": "concept",
+     "title": "Domain-driven design essentials",
+     "focus": "Ubiquitous language, bounded contexts, entities, value objects, aggregates, domain events.",
+     "q": "domain driven design"
+    },
+    {
+     "id": "sd-event-driven-architecture",
+     "kind": "concept",
+     "title": "Event-driven architecture and pub/sub",
+     "focus": "Events versus commands, brokers, ordering, schema evolution, eventual consistency between services.",
+     "q": "event driven architecture"
+    },
+    {
+     "id": "sd-cqrs-event-sourcing",
+     "kind": "concept",
+     "title": "CQRS and event sourcing",
+     "focus": "Separate read and write models, projections, when event sourcing helps and when it hurts.",
+     "q": "CQRS event sourcing"
+    },
+    {
+     "id": "sd-saga-pattern",
+     "kind": "concept",
+     "title": "Sagas and distributed transactions",
+     "focus": "Why two-phase commit is rare, sagas with compensating actions, orchestration versus choreography.",
+     "q": "saga pattern"
+    },
+    {
+     "id": "sd-transactional-outbox-pattern",
+     "kind": "concept",
+     "title": "Transactional outbox and idempotent consumers",
+     "focus": "The dual-write problem, the outbox table, at-least-once delivery, idempotency keys and deduplication.",
+     "q": "transactional outbox pattern"
+    },
+    {
+     "id": "sd-api-gateway",
+     "kind": "concept",
+     "title": "API gateway and backend-for-frontend",
+     "focus": "Routing, auth, rate limits and aggregation at the edge, one gateway versus one per client.",
+     "q": "API gateway"
+    },
+    {
+     "id": "sd-circuit-breaker-pattern",
+     "kind": "concept",
+     "title": "Resilience: timeouts, retries, circuit breakers, bulkheads",
+     "focus": "Failure modes between services, retry with backoff and jitter, circuit breaker states, graceful degradation.",
+     "q": "circuit breaker pattern"
+    },
+    {
+     "id": "sd-strangler-fig-pattern",
+     "kind": "concept",
+     "title": "Strangler fig: migrating a legacy system",
+     "focus": "Replacing a system piece by piece behind a facade, routing, data migration, knowing when you are done.",
+     "q": "strangler fig pattern"
+    },
+    {
+     "id": "sd-multi-tenant-architecture",
+     "kind": "concept",
+     "title": "Multi-tenancy patterns",
+     "focus": "Shared tables with a tenant id, schema per tenant, database per tenant, isolation, noisy neighbours.",
+     "q": "multi tenant architecture"
+    }
+   ]
+  },
+  {
+   "id": "cloud",
+   "name": "Cloud and operations",
+   "items": [
+    {
+     "id": "sd-docker",
+     "kind": "concept",
+     "title": "Docker under the hood",
+     "focus": "Images and layers, build cache, multi-stage builds for a web app, containers versus virtual machines.",
+     "q": "Docker"
+    },
+    {
+     "id": "sd-kubernetes-explained",
+     "kind": "concept",
+     "title": "Kubernetes core objects",
+     "focus": "Pod, Deployment, Service, ConfigMap and Secret, and how a request reaches a pod: the Gateway API as the current choice, the older Ingress API, and that the ingress-nginx controller was retired in March 2026.",
+     "q": "Kubernetes explained"
+    },
+    {
+     "id": "sd-kubernetes-deployment",
+     "kind": "concept",
+     "title": "Kubernetes scaling and rollouts",
+     "focus": "Liveness and readiness probes, requests and limits, the horizontal pod autoscaler, rolling updates and rollbacks.",
+     "q": "Kubernetes deployment"
+    },
+    {
+     "id": "sd-ci-cd-deployment-strategies",
+     "kind": "concept",
+     "title": "CI/CD and deployment strategies",
+     "focus": "Pipeline stages, blue-green, canary, feature flags, database changes during a deploy.",
+     "q": "CI/CD deployment strategies"
+    },
+    {
+     "id": "sd-observability",
+     "kind": "concept",
+     "title": "Observability: logs, metrics, traces, SLOs",
+     "focus": "The three signals, what to alert on, SLIs and SLOs, error budgets, tracing a slow request.",
+     "q": "observability"
+    },
+    {
+     "id": "sd-oauth2-jwt",
+     "kind": "concept",
+     "title": "Security essentials: OAuth2, OIDC, JWT, secrets",
+     "focus": "Authentication versus authorization, OAuth2 flows, JWT pitfalls, storing secrets, least privilege.",
+     "q": "OAuth2 JWT"
+    }
+   ]
+  },
+  {
+   "id": "aws",
+   "name": "AWS",
+   "technologies": [
+    "AWS"
+   ],
+   "items": [
+    {
+     "id": "sd-aws-services-overview",
+     "kind": "concept",
+     "title": "AWS core services map",
+     "focus": "What EC2, S3, RDS, VPC, IAM, Route 53, CloudFront, SQS and Lambda are each for, and how a typical web app uses them together.",
+     "q": "AWS services overview"
+    },
+    {
+     "id": "sd-aws-vpc",
+     "kind": "concept",
+     "title": "Cloud networking: VPC, subnets, security groups, DNS",
+     "focus": "Public and private subnets, NAT, security groups versus network ACLs, how a request reaches a private app server.",
+     "q": "AWS VPC"
+    },
+    {
+     "id": "sd-s3-cloudfront",
+     "kind": "concept",
+     "title": "S3 and CloudFront for file and video delivery",
+     "focus": "Buckets, presigned uploads, signed URLs and cookies, cache behaviour, storage classes.",
+     "q": "S3 CloudFront"
+    },
+    {
+     "id": "sd-aws-rds-aurora",
+     "kind": "concept",
+     "title": "RDS and Aurora: Multi-AZ, replicas, backups",
+     "focus": "Managed databases, Multi-AZ failover versus read replicas, backups and point-in-time restore, connection limits.",
+     "q": "AWS RDS Aurora"
+    },
+    {
+     "id": "sd-aws-lambda-sqs-sns",
+     "kind": "concept",
+     "title": "Serverless and messaging on AWS",
+     "focus": "Lambda, SQS, SNS and EventBridge: when each fits, cold starts, fan-out, retries and dead-letter queues.",
+     "q": "AWS Lambda SQS SNS"
+    }
+   ]
+  },
+  {
+   "id": "classic-designs",
+   "name": "Classic design questions",
+   "items": [
+    {
+     "id": "sd-design-a-url-shortener",
+     "kind": "design",
+     "title": "Design a URL shortener",
+     "focus": "Key generation, redirects, storage choice, caching, analytics, abuse."
+    },
+    {
+     "id": "sd-design-a-rate-limiter",
+     "kind": "design",
+     "title": "Design a rate limiter",
+     "focus": "Algorithm choice, a shared counter for many servers, race conditions, limits per user and per IP."
+    },
+    {
+     "id": "sd-design-a-notification-system",
+     "kind": "design",
+     "title": "Design a notification system",
+     "focus": "Email, push and SMS channels, queues, retries, user preferences, deduplication, provider failures."
+    },
+    {
+     "id": "sd-design-a-news-feed",
+     "kind": "design",
+     "title": "Design a news feed",
+     "focus": "Fan-out on write versus on read, ranking, pagination, hot users."
+    },
+    {
+     "id": "sd-design-a-chat-system",
+     "kind": "design",
+     "title": "Design a chat system",
+     "focus": "WebSockets or server-sent events, delivery and read receipts, ordering, presence, message storage."
+    },
+    {
+     "id": "sd-design-video-streaming",
+     "kind": "design",
+     "title": "Design a file upload and video streaming service",
+     "focus": "Direct-to-storage uploads, transcoding jobs, adaptive streaming, CDN delivery, access control.",
+     "q": "design video streaming"
+    },
+    {
+     "id": "sd-design-payment-system",
+     "kind": "design",
+     "title": "Design an e-commerce checkout",
+     "focus": "Cart, inventory reservation, idempotent payments, order state machine, failure recovery.",
+     "q": "design payment system"
+    },
+    {
+     "id": "sd-design-job-scheduler",
+     "kind": "design",
+     "title": "Design a job scheduler",
+     "focus": "Delayed and recurring jobs, at-least-once execution, leader election, retries, visibility.",
+     "q": "design job scheduler"
+    },
+    {
+     "id": "sd-design-autocomplete",
+     "kind": "design",
+     "title": "Design search autocomplete",
+     "focus": "Tries versus precomputed top results, ranking, caching, update frequency.",
+     "q": "design autocomplete"
+    },
+    {
+     "id": "sd-design-ticketmaster",
+     "kind": "design",
+     "title": "Design a ticket booking system",
+     "focus": "Seat holds, preventing double booking, locking choices, a waiting room for spikes.",
+     "q": "design ticketmaster"
+    },
+    {
+     "id": "sd-design-multi-tenant-saas",
+     "kind": "design",
+     "title": "Design a multi-tenant product",
+     "focus": "Tenants, users and roles, keeping each tenant's data apart, tenant settings, real-time notifications, reporting, per-tenant limits.",
+     "q": "design multi tenant SaaS"
+    }
+   ]
+  },
+  {
+   "id": "interview-basics",
+   "name": "Interview basics",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "items": [
+    {
+     "id": "bc-tell-me-about-yourself-software-engineer",
+     "kind": "concept",
+     "title": "Tell me about yourself in 90 seconds",
+     "focus": "A present-past-future structure, what to include and leave out, how to practise it aloud.",
+     "q": "tell me about yourself software engineer"
+    },
+    {
+     "id": "bc-star-method-behavioral-interview",
+     "kind": "concept",
+     "title": "Behavioral answers with STAR",
+     "focus": "Situation, task, action, result. Choosing stories, keeping to two minutes, common follow-up questions.",
+     "q": "STAR method behavioral interview"
+    },
+    {
+     "id": "bc-questions-to-ask-interviewer-software-en",
+     "kind": "concept",
+     "title": "Questions to ask the interviewer",
+     "focus": "Good questions for a recruiter, a hiring manager and an engineer, and what each answer tells you.",
+     "q": "questions to ask interviewer software engineer"
+    }
+   ]
+  },
+  {
+   "id": "php",
+   "name": "PHP",
+   "technologies": [
+    "PHP"
+   ],
+   "watch": [
+    {
+     "label": "Program With Gio",
+     "url": "https://www.youtube.com/@ProgramWithGio/search?query={q}"
+    }
+   ],
+   "items": [
+    {
+     "id": "bc-types",
+     "kind": "concept",
+     "title": "PHP type system and strict types",
+     "focus": "Scalar, union, nullable and intersection types, strict_types, type juggling surprises, == versus ===.",
+     "q": "types"
+    },
+    {
+     "id": "bc-references",
+     "kind": "concept",
+     "title": "Values, references and copy-on-write",
+     "focus": "How arrays and objects are passed, references with &, copy-on-write, common bugs.",
+     "q": "references"
+    },
+    {
+     "id": "bc-php-8",
+     "kind": "concept",
+     "title": "PHP 8 features you should know",
+     "focus": "Enums, readonly, match, attributes, named arguments, constructor promotion, first-class callables, fibers.",
+     "q": "PHP 8"
+    },
+    {
+     "id": "bc-traits-interfaces-abstract",
+     "kind": "concept",
+     "title": "Interfaces, abstract classes and traits",
+     "focus": "When to use each, composition over inheritance, how traits resolve conflicts.",
+     "q": "traits interfaces abstract"
+    },
+    {
+     "id": "bc-late-static-binding",
+     "kind": "concept",
+     "title": "Static, self and late static binding",
+     "focus": "static versus self, when static state hurts tests, singletons.",
+     "q": "late static binding"
+    },
+    {
+     "id": "bc-generators",
+     "kind": "concept",
+     "title": "Generators and iterators",
+     "focus": "yield, memory savings on large data sets, Iterator and IteratorAggregate, real uses.",
+     "q": "generators"
+    },
+    {
+     "id": "bc-exceptions",
+     "kind": "concept",
+     "title": "Errors and exceptions",
+     "focus": "The Throwable tree, try, catch and finally, custom exceptions, where to catch and where not to.",
+     "q": "exceptions"
+    },
+    {
+     "id": "bc-composer-autoloading",
+     "kind": "concept",
+     "title": "Composer, autoloading and PSR standards",
+     "focus": "PSR-4 autoloading, composer.lock, semantic versioning, the PSRs worth knowing.",
+     "q": "composer autoloading"
+    },
+    {
+     "id": "bc-php-fpm-opcache",
+     "kind": "concept",
+     "title": "Request lifecycle: PHP-FPM, OPcache and JIT",
+     "focus": "How a request runs from Nginx to PHP-FPM, shared-nothing, what OPcache and JIT do, worker tuning.",
+     "q": "php-fpm opcache"
+    },
+    {
+     "id": "bc-php-performance-profiling",
+     "kind": "concept",
+     "title": "Profiling and memory in PHP",
+     "focus": "Finding slow code with a profiler, memory limits and leaks in long-running workers, garbage collection.",
+     "q": "php performance profiling"
+    },
+    {
+     "id": "bc-phpunit-mocking",
+     "kind": "concept",
+     "title": "PHPUnit, mocks, stubs and fakes",
+     "focus": "Test doubles and when each fits, over-mocking, data providers.",
+     "q": "PHPUnit mocking"
+    }
+   ]
+  },
+  {
+   "id": "symfony",
+   "name": "Symfony",
+   "technologies": [
+    "Symfony"
+   ],
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "items": [
+    {
+     "id": "bc-symfony-dependency-injection-container",
+     "kind": "concept",
+     "title": "Service container and dependency injection",
+     "focus": "Autowiring, autoconfiguration, service tags, compiler passes, why constructor injection.",
+     "q": "Symfony dependency injection container"
+    },
+    {
+     "id": "bc-symfony-httpkernel-events",
+     "kind": "concept",
+     "title": "HTTP kernel lifecycle and events",
+     "focus": "From Request to Response: the kernel events in order and what listeners and subscribers are for.",
+     "q": "Symfony HttpKernel events"
+    },
+    {
+     "id": "bc-symfony-security-voters",
+     "kind": "concept",
+     "title": "Security: firewalls, authenticators and voters",
+     "focus": "How a request is authenticated, custom authenticators, roles versus voters for permissions.",
+     "q": "Symfony security voters"
+    },
+    {
+     "id": "bc-doctrine-orm-unit-of-work",
+     "kind": "concept",
+     "title": "Doctrine ORM: unit of work, identity map, lazy loading",
+     "focus": "What flush really does, entity states, proxies, owning versus inverse side.",
+     "q": "Doctrine ORM unit of work"
+    },
+    {
+     "id": "bc-doctrine-n-1-performance",
+     "kind": "concept",
+     "title": "Doctrine performance: N+1, hydration, batch processing",
+     "focus": "Spotting N+1 queries, joins and fetch modes, partial and array hydration, processing large sets.",
+     "q": "Doctrine N+1 performance"
+    },
+    {
+     "id": "bc-symfony-messenger",
+     "kind": "concept",
+     "title": "Messenger: transports, retries and failures",
+     "focus": "Messages, handlers and buses, async transports, retry strategy, the failure transport, idempotent handlers.",
+     "q": "Symfony Messenger"
+    },
+    {
+     "id": "bc-api-platform",
+     "kind": "concept",
+     "title": "API Platform: resources, providers and processors",
+     "focus": "Operations, state providers and processors, serialization groups, filters, pagination, security rules.",
+     "q": "API Platform"
+    },
+    {
+     "id": "bc-symfony-validation-serializer",
+     "kind": "concept",
+     "title": "Forms, validation and the serializer",
+     "focus": "Constraints and groups, DTOs versus entities, normalizers, common validation mistakes.",
+     "q": "Symfony validation serializer"
+    },
+    {
+     "id": "bc-symfony-cache",
+     "kind": "concept",
+     "title": "Caching in Symfony: HTTP cache and cache pools",
+     "focus": "Cache-Control and ETags, reverse proxies, cache pools and tags, what not to cache.",
+     "q": "Symfony cache"
+    },
+    {
+     "id": "bc-symfony-testing",
+     "kind": "concept",
+     "title": "Testing Symfony apps",
+     "focus": "Unit, kernel and web tests, fixtures, test databases, mocking services.",
+     "q": "Symfony testing"
+    }
+   ]
+  },
+  {
+   "id": "sql",
+   "name": "SQL and data",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "items": [
+    {
+     "id": "bc-sql-joins-explained",
+     "kind": "concept",
+     "title": "Joins and set logic",
+     "focus": "Inner, left and cross joins, anti-joins, UNION, the mistakes that duplicate rows.",
+     "q": "SQL joins explained"
+    },
+    {
+     "id": "bc-sql-window-functions",
+     "kind": "concept",
+     "title": "GROUP BY, HAVING and window functions",
+     "focus": "Aggregates, HAVING versus WHERE, ROW_NUMBER, RANK, running totals, top-N per group.",
+     "q": "SQL window functions"
+    },
+    {
+     "id": "bc-sql-query-optimization",
+     "kind": "concept",
+     "title": "Query optimisation step by step",
+     "focus": "From slow query log to EXPLAIN to a fix: indexes, rewriting, avoiding SELECT *, measuring the result.",
+     "q": "SQL query optimization"
+    },
+    {
+     "id": "bc-keyset-pagination",
+     "kind": "concept",
+     "title": "Pagination: offset vs keyset",
+     "focus": "Why large offsets are slow, keyset pagination, stable ordering, API design for both.",
+     "q": "keyset pagination"
+    },
+    {
+     "id": "bc-mysql-vs-postgresql",
+     "kind": "concept",
+     "title": "MySQL vs PostgreSQL differences that matter",
+     "focus": "Default isolation, index types, JSON support, replication, what to say when asked which you prefer.",
+     "q": "MySQL vs PostgreSQL"
+    }
+   ]
+  },
+  {
+   "id": "sql-practice",
+   "name": "SQL live coding",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query=leetcode+sql+{q}"
+    }
+   ],
+   "items": [
+    {
+     "id": "lc-combine-two-tables",
+     "kind": "coding",
+     "title": "Combine Two Tables",
+     "difficulty": "Easy",
+     "leetcode": "combine-two-tables",
+     "language": "SQL"
+    },
+    {
+     "id": "lc-employees-earning-more-than-their-managers",
+     "kind": "coding",
+     "title": "Employees Earning More Than Their Managers",
+     "difficulty": "Easy",
+     "leetcode": "employees-earning-more-than-their-managers",
+     "language": "SQL"
+    },
+    {
+     "id": "lc-duplicate-emails",
+     "kind": "coding",
+     "title": "Duplicate Emails",
+     "difficulty": "Easy",
+     "leetcode": "duplicate-emails",
+     "language": "SQL"
+    },
+    {
+     "id": "lc-customers-who-never-order",
+     "kind": "coding",
+     "title": "Customers Who Never Order",
+     "difficulty": "Easy",
+     "leetcode": "customers-who-never-order",
+     "language": "SQL"
+    },
+    {
+     "id": "lc-rising-temperature",
+     "kind": "coding",
+     "title": "Rising Temperature",
+     "difficulty": "Easy",
+     "leetcode": "rising-temperature",
+     "language": "SQL"
+    },
+    {
+     "id": "lc-second-highest-salary",
+     "kind": "coding",
+     "title": "Second Highest Salary",
+     "difficulty": "Medium",
+     "leetcode": "second-highest-salary",
+     "language": "SQL"
+    },
+    {
+     "id": "lc-nth-highest-salary",
+     "kind": "coding",
+     "title": "Nth Highest Salary",
+     "difficulty": "Medium",
+     "leetcode": "nth-highest-salary",
+     "language": "SQL"
+    },
+    {
+     "id": "lc-rank-scores",
+     "kind": "coding",
+     "title": "Rank Scores",
+     "difficulty": "Medium",
+     "leetcode": "rank-scores",
+     "language": "SQL"
+    },
+    {
+     "id": "lc-consecutive-numbers",
+     "kind": "coding",
+     "title": "Consecutive Numbers",
+     "difficulty": "Medium",
+     "leetcode": "consecutive-numbers",
+     "language": "SQL"
+    },
+    {
+     "id": "lc-department-highest-salary",
+     "kind": "coding",
+     "title": "Department Highest Salary",
+     "difficulty": "Medium",
+     "leetcode": "department-highest-salary",
+     "language": "SQL"
+    },
+    {
+     "id": "lc-managers-with-at-least-5-direct-reports",
+     "kind": "coding",
+     "title": "Managers with at Least 5 Direct Reports",
+     "difficulty": "Medium",
+     "leetcode": "managers-with-at-least-5-direct-reports",
+     "language": "SQL"
+    },
+    {
+     "id": "lc-department-top-three-salaries",
+     "kind": "coding",
+     "title": "Department Top Three Salaries",
+     "difficulty": "Hard",
+     "leetcode": "department-top-three-salaries",
+     "language": "SQL"
+    }
+   ]
+  },
+  {
+   "id": "web",
+   "name": "Web and APIs",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "items": [
+    {
+     "id": "bc-http-explained",
+     "kind": "concept",
+     "title": "HTTP in depth: methods, status codes, caching headers",
+     "focus": "Safe and idempotent methods, the status codes that matter, Cache-Control, ETag, HTTP/2 and HTTP/3 in one line each.",
+     "q": "HTTP explained"
+    },
+    {
+     "id": "bc-session-vs-jwt",
+     "kind": "concept",
+     "title": "Sessions, JWT and OAuth2",
+     "focus": "Server sessions versus tokens, where to store tokens, refresh tokens, revocation.",
+     "q": "session vs JWT"
+    },
+    {
+     "id": "bc-web-security-xss-csrf",
+     "kind": "concept",
+     "title": "Web security: XSS, CSRF, SQL injection, CORS",
+     "focus": "How each attack works and the standard defence, with what a web framework gives you by default.",
+     "q": "web security XSS CSRF"
+    },
+    {
+     "id": "bc-websockets-vs-server-sent-events",
+     "kind": "concept",
+     "title": "Real-time: WebSockets and server-sent events",
+     "focus": "Polling, long polling, server-sent events and WebSockets, when each fits, scaling connections.",
+     "q": "websockets vs server sent events"
+    },
+    {
+     "id": "bc-rest-vs-graphql-vs-grpc",
+     "kind": "concept",
+     "title": "REST vs GraphQL vs gRPC",
+     "focus": "What each is good at, over-fetching, versioning, when to pick which.",
+     "q": "REST vs GraphQL vs gRPC"
+    }
+   ]
+  },
+  {
+   "id": "testing",
+   "name": "Testing and delivery",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "items": [
+    {
+     "id": "bc-testing-pyramid",
+     "kind": "concept",
+     "title": "Unit, integration and end-to-end tests",
+     "focus": "The test pyramid, what to test at each level, flaky tests, speed.",
+     "q": "testing pyramid"
+    },
+    {
+     "id": "bc-phpstan",
+     "kind": "concept",
+     "title": "Static analysis and code review",
+     "focus": "Static analysis tools and linters, coding standards, what a good review looks for.",
+     "q": "static analysis code review"
+    },
+    {
+     "id": "bc-refactoring-legacy-code",
+     "kind": "concept",
+     "title": "Refactoring legacy code safely",
+     "focus": "Characterization tests, small steps, seams, strangling old modules.",
+     "q": "refactoring legacy code"
+    }
+   ]
+  }
+ ],
+ "tracks": [
+  {
+   "id": "coding",
+   "name": "Coding patterns",
+   "blurb": "About 80 problems, grouped by the pattern that solves them.",
+   "watch": [
+    {
+     "label": "NeetCode",
+     "url": "https://www.youtube.com/@NeetCode/search?query={q}"
+    }
+   ],
+   "groups": [
+    "arrays-hashing",
+    "two-pointers",
+    "sliding-window",
+    "stack",
+    "binary-search",
+    "linked-list",
+    "trees",
+    "heap",
+    "backtracking",
+    "graphs",
+    "intervals-greedy",
+    "dynamic-programming",
+    "matrix-bits"
+   ]
+  },
+  {
+   "id": "design",
+   "name": "System design",
+   "blurb": "Foundations, databases, architecture and cloud, then full design questions.",
+   "watch": [
+    {
+     "label": "Hello Interview",
+     "url": "https://www.youtube.com/@hello_interview/search?query={q}"
+    },
+    {
+     "label": "ByteByteGo",
+     "url": "https://www.youtube.com/@ByteByteGo/search?query={q}"
+    }
+   ],
+   "groups": [
+    "foundations",
+    "databases",
+    "architecture",
+    "cloud",
+    "aws",
+    "classic-designs"
+   ]
+  }
+ ]
+}

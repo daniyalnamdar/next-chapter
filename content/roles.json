@@ -1,0 +1,44 @@
+[
+  {
+    "id": "backend",
+    "label": "Backend",
+    "summary": "Builds the servers, APIs and databases that an app runs on.",
+    "titles": ["Backend Developer", "Backend Engineer", "Software Engineer", "Software Developer", "API Developer", "Server-Side Engineer"],
+    "technologies": ["Java", "Python", "SQL", "PostgreSQL", "Docker", "Node.js", "C#", "MySQL", "AWS", ".NET", "Redis", "Spring Boot", "PHP", "Go", "Kubernetes", "MongoDB", "Kafka", "Django", "Laravel", "Ruby on Rails"]
+  },
+  {
+    "id": "frontend",
+    "label": "Frontend",
+    "summary": "Builds the part of a website or web app that people see and use.",
+    "titles": ["Frontend Developer", "Frontend Engineer", "Web Developer", "UI Developer", "UI Engineer", "JavaScript Developer"],
+    "technologies": ["JavaScript", "TypeScript", "HTML", "CSS", "React", "Angular", "Vue.js", "Next.js", "Tailwind CSS", "Sass", "Jest", "Vite", "webpack", "GraphQL", "Cypress", "Playwright", "Figma", "Svelte", "Nuxt", "Storybook"]
+  },
+  {
+    "id": "fullstack",
+    "label": "Full-stack",
+    "summary": "Builds both the screens of a web app and the server code behind them.",
+    "titles": ["Full Stack Developer", "Full Stack Engineer", "Software Engineer", "Web Developer", "Software Developer", "Product Engineer"],
+    "technologies": ["JavaScript", "TypeScript", "SQL", "React", "Node.js", "Python", "HTML", "CSS", "PostgreSQL", "Docker", "Java", "C#", "AWS", "Angular", "MySQL", ".NET", "Vue.js", "PHP", "Next.js", "MongoDB"]
+  },
+  {
+    "id": "devops",
+    "label": "DevOps / SRE",
+    "summary": "Automates how software is built, released and kept running.",
+    "titles": ["DevOps Engineer", "Site Reliability Engineer", "Platform Engineer", "Cloud Engineer", "Infrastructure Engineer", "Systems Engineer", "DevSecOps Engineer"],
+    "technologies": ["Kubernetes", "Docker", "AWS", "Terraform", "Linux", "Python", "Azure", "Bash", "Git", "Jenkins", "Ansible", "Google Cloud", "GitHub Actions", "GitLab CI/CD", "Prometheus", "Grafana", "Helm", "Argo CD", "Go", "Datadog"]
+  },
+  {
+    "id": "mobile",
+    "label": "Mobile",
+    "summary": "Builds apps for phones and tablets.",
+    "titles": ["Mobile Developer", "iOS Developer", "Android Developer", "Mobile Engineer", "iOS Engineer", "Android Engineer", "React Native Developer", "Flutter Developer"],
+    "technologies": ["Swift", "Kotlin", "React Native", "Flutter", "Java", "SwiftUI", "Jetpack Compose", "TypeScript", "Dart", "Firebase", "UIKit", "Xcode", "Android Studio", "Objective-C", "SQLite", "GraphQL", "Gradle", "fastlane", "Kotlin Multiplatform", ".NET MAUI"]
+  },
+  {
+    "id": "data",
+    "label": "Data",
+    "summary": "Turns raw data into pipelines, reports and models that people can use.",
+    "titles": ["Data Engineer", "Data Analyst", "Data Scientist", "Machine Learning Engineer", "Analytics Engineer", "BI Developer"],
+    "technologies": ["SQL", "Python", "AWS", "Power BI", "Spark", "Azure", "Tableau", "Snowflake", "Databricks", "Airflow", "dbt", "BigQuery", "PostgreSQL", "Kafka", "R", "pandas", "Docker", "scikit-learn", "PyTorch", "Google Cloud"]
+  }
+]

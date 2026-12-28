@@ -1,0 +1,28 @@
+{
+ "tracks": [
+  {
+   "id": "general-craft",
+   "name": "Engineering craft",
+   "blurb": "Interview basics, web, SQL and testing: what interviewers ask about daily work.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "interview-basics",
+    "web",
+    "sql",
+    "testing"
+   ]
+  }
+ ],
+ "roles": {
+  "general": [
+   "coding",
+   "design",
+   "general-craft"
+  ]
+ }
+}

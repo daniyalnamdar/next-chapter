@@ -1,0 +1,31 @@
+{
+ "tracks": [
+  {
+   "id": "backend-craft",
+   "name": "Backend craft",
+   "blurb": "Interview basics, SQL, web, testing and the technologies you use: the questions backend interviews ask.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "interview-basics",
+    "sql",
+    "sql-practice",
+    "web",
+    "testing",
+    "php",
+    "symfony"
+   ]
+  }
+ ],
+ "roles": {
+  "backend": [
+   "coding",
+   "design",
+   "backend-craft"
+  ]
+ }
+}

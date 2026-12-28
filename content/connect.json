@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "weekly_goal": 15,
+  "role_words": [
+    "engineer",
+    "developer",
+    "programmer",
+    "architect",
+    "tech lead",
+    "geliştirici",
+    "analyst",
+    "scientist",
+    "yazılım",
+    "entwickler",
+    "desarrollador"
+  ],
+  "skip_companies": [
+    "jobgether",
+    "careervalue",
+    "non renseigné",
+    "ai gig scout",
+    "20four7va",
+    "mercor",
+    "alignerr"
+  ],
+  "audiences": [
+    {
+      "id": "recruiter",
+      "label": "Recruiters",
+      "role": "Recruiter",
+      "terms": "(recruiter OR \"talent acquisition\" OR \"people partner\")"
+    },
+    {
+      "id": "manager",
+      "label": "Leads",
+      "role": "Lead",
+      "terms": "{manager_terms}"
+    },
+    {
+      "id": "engineer",
+      "label": "Peers",
+      "role": "Peer",
+      "terms": "{engineer_terms}"
+    }
+  ],
+  "audience_order": {
+    "applied": [
+      "recruiter",
+      "manager",
+      "engineer"
+    ],
+    "fit": [
+      "manager",
+      "recruiter",
+      "engineer"
+    ],
+    "stack": [
+      "engineer",
+      "manager",
+      "recruiter"
+    ]
+  },
+  "roles": {
+    "general": {
+      "about": "I work with {tech}.",
+      "about_plain": "",
+      "manager_terms": "(\"engineering manager\" OR \"head of engineering\" OR CTO OR \"tech lead\")"
+    },
+    "backend": {
+      "about": "I'm a backend engineer working with {tech}.",
+      "about_plain": "I'm a backend engineer.",
+      "manager_terms": "(\"engineering manager\" OR \"head of engineering\" OR \"backend lead\" OR \"CTO\")"
+    },
+    "frontend": {
+      "about": "I'm a frontend engineer working with {tech}.",
+      "about_plain": "I'm a frontend engineer.",
+      "manager_terms": "(\"engineering manager\" OR \"head of frontend\" OR \"frontend lead\" OR \"CTO\")"
+    },
+    "fullstack": {
+      "about": "I'm a full-stack engineer working with {tech}.",
+      "about_plain": "I'm a full-stack engineer.",
+      "manager_terms": "(\"engineering manager\" OR \"head of engineering\" OR \"full stack lead\" OR \"CTO\")"
+    },
+    "devops": {
+      "about": "I'm a DevOps engineer working with {tech}.",
+      "about_plain": "I'm a DevOps engineer.",
+      "manager_terms": "(\"infrastructure manager\" OR \"head of infrastructure\" OR \"head of platform\" OR \"DevOps lead\")"
+    },
+    "mobile": {
+      "about": "I'm a mobile engineer working with {tech}.",
+      "about_plain": "I'm a mobile engineer.",
+      "manager_terms": "(\"mobile engineering manager\" OR \"head of mobile\" OR \"mobile lead\" OR \"CTO\")"
+    },
+    "data": {
+      "about": "I'm a data specialist working with {tech}.",
+      "about_plain": "I'm a data specialist.",
+      "manager_terms": "(\"head of data\" OR \"data engineering manager\" OR \"analytics manager\" OR \"data science manager\")"
+    }
+  },
+  "location": {
+    "with_place": {
+      "default": "I'm based in {place}.",
+      "remote": "I'm based in {place} and looking for remote work.",
+      "sponsorship": "I'm based in {place}, open to relocating, and would need visa sponsorship."
+    },
+    "without_place": {
+      "default": "",
+      "remote": "I'm looking for remote work.",
+      "sponsorship": "I'm open to relocating and would need visa sponsorship."
+    }
+  },
+  "notes": {
+    "applied": {
+      "recruiter": "{hi} I applied for the {role} role at {company}. {about} I'd be glad to connect.",
+      "manager": "{hi} I applied for the {role} role on your team. {about} I'd be glad to connect.",
+      "engineer": "{hi} I applied for the {role} role at {company}. {about} I'd like to hear how your team works. Glad to connect."
+    },
+    "fit": {
+      "recruiter": "{hi} I saw the {role} role at {company} and plan to apply. {about} Glad to connect.",
+      "manager": "{hi} I saw the {role} role on your team and plan to apply. {about} Glad to connect.",
+      "engineer": "{hi} I saw the {role} role at {company}. {about} I'd like to hear how your team works before I apply. Glad to connect."
+    },
+    "stack": {
+      "recruiter": "{hi} {about} I follow the open roles at {company} and would like to stay in touch. Glad to connect.",
+      "manager": "{hi} {about} I'm interested in how the team at {company} works. Glad to connect.",
+      "engineer": "{hi} {about} I'm curious what the work at {company} is like. Glad to connect."
+    }
+  },
+  "messages": {
+    "applied": {
+      "recruiter": "{thanks} I applied for the {role} role at {company}. {about} {pitch} {location} Are you the right person to ask about this role, or could you point me to who is?",
+      "manager": "{thanks} I applied for the {role} role on your team. {about} {pitch} {location} Would you be open to a short chat about what the team needs?",
+      "engineer": "{thanks} I applied for the {role} role at {company} and I'd value an inside view. {about} {pitch} Could I ask you a few quick questions about how the team works?"
+    },
+    "fit": {
+      "recruiter": "{thanks} I'm about to apply for the {role} role at {company}. {about} {pitch} {location} Is the role still open, and are you the right person to ask about it?",
+      "manager": "{thanks} I'm about to apply for the {role} role on your team. {about} {pitch} {location} Would you be open to a short chat about what the team needs?",
+      "engineer": "{thanks} I'm about to apply for the {role} role at {company} and I'd value an inside view first. {about} {pitch} Could I ask you a few quick questions about how the team works?"
+    },
+    "stack": {
+      "recruiter": "{thanks} {about} {pitch} {location} I'd like to be on your radar for open roles at {company}. Is there one now that could be a good fit?",
+      "manager": "{thanks} {about} {pitch} I'm interested in how the team at {company} works. Would you be open to a short chat?",
+      "engineer": "{thanks} {about} {pitch} I'm curious what the work at {company} is like. Could I ask you a few quick questions about it?"
+    }
+  },
+  "follow_ups": {
+    "applied": "{hi} a quick follow-up on my message about the {role} role at {company}. I'm still very interested. If someone else is the better contact, could you point me to them?",
+    "fit": "{hi} a quick follow-up on my message about the {role} role at {company}. I'm still very interested. If someone else is the better contact, could you point me to them?",
+    "stack": "{hi} a quick follow-up on my message. I'm still interested in open roles at {company}. If someone else is the better contact, could you point me to them?"
+  },
+  "searches": [
+    {
+      "label": "Recruiters who hire for {tech}",
+      "kind": "people",
+      "terms": "(recruiter OR \"talent acquisition\") {tech_terms}"
+    },
+    {
+      "label": "Leads of {tech} teams",
+      "kind": "people",
+      "terms": "{manager_terms} {tech_terms}"
+    },
+    {
+      "label": "People who do your kind of work",
+      "kind": "people",
+      "terms": "{engineer_terms}"
+    },
+    {
+      "label": "Tech recruiters in {country}",
+      "kind": "people",
+      "terms": "(\"tech recruiter\" OR \"talent acquisition\") \"{country}\""
+    },
+    {
+      "label": "Posts from people hiring for {tech}",
+      "kind": "posts",
+      "terms": "hiring {tech_terms}"
+    }
+  ],
+  "companies": [
+    {
+      "name": "SensioLabs",
+      "technologies": [
+        "PHP",
+        "Symfony"
+      ],
+      "why": "The company that created Symfony"
+    },
+    {
+      "name": "Les-Tilleuls.coop",
+      "technologies": [
+        "PHP",
+        "Symfony",
+        "API Platform"
+      ],
+      "why": "Created API Platform"
+    },
+    {
+      "name": "Upsun",
+      "technologies": [
+        "PHP",
+        "Symfony"
+      ],
+      "why": "PHP cloud platform, formerly Platform.sh"
+    },
+    {
+      "name": "Docplanner",
+      "technologies": [
+        "PHP",
+        "Symfony"
+      ],
+      "why": "Its PHP teams build on Symfony, with RabbitMQ and Redis"
+    },
+    {
+      "name": "Shopware",
+      "technologies": [
+        "PHP",
+        "Symfony"
+      ],
+      "why": "E-commerce platform built on Symfony"
+    },
+    {
+      "name": "Sylius",
+      "technologies": [
+        "PHP",
+        "Symfony"
+      ],
+      "why": "E-commerce framework built on Symfony"
+    },
+    {
+      "name": "Akeneo",
+      "technologies": [
+        "PHP",
+        "Symfony"
+      ],
+      "why": "Product data platform built on Symfony"
+    },
+    {
+      "name": "Ibexa",
+      "technologies": [
+        "PHP",
+        "Symfony"
+      ],
+      "why": "Content platform built on Symfony"
+    },
+    {
+      "name": "Pimcore",
+      "technologies": [
+        "PHP",
+        "Symfony"
+      ],
+      "why": "Data and experience platform built on Symfony"
+    },
+    {
+      "name": "Spryker",
+      "technologies": [
+        "PHP"
+      ],
+      "why": "Commerce platform written in PHP"
+    },
+    {
+      "name": "Mollie",
+      "technologies": [
+        "PHP",
+        "Symfony"
+      ],
+      "why": "Payments company with a large PHP and Symfony codebase"
+    },
+    {
+      "name": "Automattic",
+      "technologies": [
+        "PHP",
+        "WordPress"
+      ],
+      "why": "WordPress.com: PHP at very large scale, a fully distributed team"
+    },
+    {
+      "name": "JetBrains",
+      "technologies": [
+        "PHP"
+      ],
+      "why": "Makers of PhpStorm"
+    },
+    {
+      "name": "Private Packagist",
+      "technologies": [
+        "PHP"
+      ],
+      "why": "The team behind Composer"
+    }
+  ]
+}

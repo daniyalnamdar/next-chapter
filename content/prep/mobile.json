@@ -1,0 +1,842 @@
+{
+ "roles": {
+  "mobile": [
+   "mobile-coding",
+   "mobile-design",
+   "mobile-craft"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "mobile-coding",
+   "name": "Mobile coding",
+   "blurb": "Building blocks and small screens of real apps, plus the problem patterns that mobile rounds use.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "mo-app-tasks",
+    "arrays-hashing",
+    "mo-ui-tasks",
+    "two-pointers",
+    "sliding-window",
+    "stack",
+    "binary-search",
+    "linked-list",
+    "trees",
+    "graphs",
+    "intervals-greedy"
+   ]
+  },
+  {
+   "id": "mobile-design",
+   "name": "Mobile system design",
+   "blurb": "How apps are built to last and to work offline, then full design questions about apps.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "mo-architecture",
+    "mo-designs"
+   ]
+  },
+  {
+   "id": "mobile-craft",
+   "name": "Mobile craft",
+   "blurb": "Interview basics, the app lifecycle, your platform, threads, data, web, performance, security and release.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "interview-basics",
+    "mo-platform",
+    "mo-ios",
+    "mo-android",
+    "mo-react-native",
+    "mo-flutter",
+    "mo-concurrency",
+    "mo-data",
+    "web",
+    "mo-performance",
+    "mo-security",
+    "testing",
+    "mo-delivery"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "mo-app-tasks",
+   "name": "Building blocks of an app",
+   "items": [
+    {
+     "id": "mo-relative-time",
+     "kind": "coding",
+     "title": "Relative timestamps",
+     "difficulty": "Easy",
+     "focus": "Write relativeTime(then, now) for two moments in milliseconds since 1970 in UTC. The result is \"Just now\" under 60 seconds, \"5 min ago\" under 60 minutes, \"3 h ago\" under 24 hours and \"2 d ago\" under 7 days, always rounded down. From 7 days on it is the UTC date as YYYY-MM-DD. A moment in the future gives \"Just now\". The function never reads the clock itself.",
+     "q": "relative time formatting mobile app"
+    },
+    {
+     "id": "mo-day-sections",
+     "kind": "coding",
+     "title": "Group messages by day",
+     "difficulty": "Easy",
+     "focus": "Write sections(messages, offsetMinutes) for messages in any order, each with an id, a text and a time in milliseconds since 1970 in UTC. offsetMinutes is added to UTC to get the local time. Return one section per local day that has messages, each with the day as YYYY-MM-DD and its messages. The newest day comes first, and the newest message comes first within a day. Messages with the same time are ordered by id.",
+     "q": "group list by date sections mobile"
+    },
+    {
+     "id": "mo-paged-loader",
+     "kind": "coding",
+     "title": "Paged list loader",
+     "difficulty": "Medium",
+     "focus": "Write a class that loads a list through fetchPage(cursor), which returns items and the next cursor, or no cursor on the last page. It exposes the items, without a second item of the same id, and one state: idle, loading, failed or finished. loadMore() does nothing while a page loads or after the last page. When a page fails, the items stay and the next loadMore() asks for the same page again. refresh() asks for the first page at any time and ignores every answer to an earlier request. The old items stay until the first page arrives and replaces them. When a refresh fails, the old items stay too, and the next loadMore() asks for the first page again and replaces the list with it.",
+     "q": "pagination state management mobile app"
+    },
+    {
+     "id": "mo-image-cache",
+     "kind": "coding",
+     "title": "Memory cache with a size limit",
+     "difficulty": "Medium",
+     "focus": "Write a cache with put(key, value, bytes), get(key) and remove(key), and a limit in bytes that the total size never passes. When space is needed, the entries that were not used for the longest time leave first, and both get and put count as use. A put for a known key replaces the old entry. An entry larger than the whole limit is not stored, and removes the old entry of that key. get and remove take constant time, and where the language has threads the cache is safe to use from several of them.",
+     "q": "image memory cache LRU size limit"
+    },
+    {
+     "id": "mo-deep-link-router",
+     "kind": "coding",
+     "title": "Deep link router",
+     "difficulty": "Medium",
+     "focus": "Write a router that is built from one allowed host and a list of patterns such as /orders/:id, each with a screen name. match(url) returns the screen name, the path parameters and the query parameters, all percent-decoded, or nothing. When a query key appears more than once, its last value counts. Only https links to the allowed host can match, and a slash at the end of the path is ignored. Patterns are compared segment by segment from the left, and a fixed segment wins over a parameter: /orders/new wins over /orders/:id in any order of the list.",
+     "q": "deep link routing mobile app"
+    },
+    {
+     "id": "mo-event-batcher",
+     "kind": "coding",
+     "title": "Batching analytics events",
+     "difficulty": "Medium",
+     "focus": "Write a class with track(event) and flush(), which gets a timer and send(batch) from outside. Events leave in the order they came, in batches of at most 20, and only one batch is on its way at a time. A batch leaves at once when 20 are waiting, otherwise 30 seconds after the first waiting event. When a batch fails, its events go back to the front of the queue, and nothing is sent until 30 seconds have passed or flush() is called, however many events are waiting. flush() sends one batch after another until nothing is waiting, and stops at the first failure. The class keeps at most 1,000 events, the batch on its way included, and drops the oldest waiting event first.",
+     "q": "analytics event batching mobile"
+    },
+    {
+     "id": "mo-sync-merge",
+     "kind": "coding",
+     "title": "Merge local and server records",
+     "difficulty": "Medium",
+     "focus": "Write merge(local, remote) for two lists of records with an id, a value, an updatedAt number and a deleted flag, where an id appears at most once per list. For each id the record with the higher updatedAt wins, and the server record wins a tie. Return three lists ordered by id: the winning records that are not deleted, the winning server records that the phone lacks or holds differently, and the winning local records that the server lacks or holds differently. Deleted records stay in the second and third list, so that the other side learns about them.",
+     "q": "offline sync last write wins tombstone"
+    },
+    {
+     "id": "mo-token-refresh",
+     "kind": "coding",
+     "title": "One token refresh for many requests",
+     "difficulty": "Hard",
+     "focus": "Write a client that gets three things from outside: a first token, send(request, token), which returns a response with a status, and refresh(), which returns a new token or fails. A request that gets status 401 waits for a refresh and is sent once more with the new token; a second 401 goes back to the caller. Requests that fail at the same time share one refresh, and a request that starts during a refresh waits for it. A 401 for a token that was already replaced starts no new refresh. When the refresh fails, every waiting request fails with that error.",
+     "q": "refresh token concurrent requests mobile"
+    },
+    {
+     "id": "mo-offline-queue",
+     "kind": "coding",
+     "title": "Offline write queue",
+     "difficulty": "Hard",
+     "focus": "Write a queue with enqueue(operation) and setOnline(online), which gets send(operation), a timer and a store with save(list) and load() from outside. send succeeds, fails for now, or fails for good. Operations are sent one at a time in the order they were added, and only while online. A failure for now is tried again after 1, 2, 4 seconds and so on, with at most 60 seconds between tries. A failure for good removes the operation and reports it. Each operation keeps one unique id over all tries, the list is saved after every change, and after a restart the queue goes on from the saved list.",
+     "q": "offline first queue sync retry mobile"
+    }
+   ]
+  },
+  {
+   "id": "mo-ui-tasks",
+   "name": "Small screens to build",
+   "items": [
+    {
+     "id": "mo-sign-in-screen",
+     "kind": "coding",
+     "title": "Sign-in form",
+     "difficulty": "Easy",
+     "focus": "With the UI toolkit of your platform, build a screen with an email field, a password field and a Sign in button on top of signIn(email, password). The call succeeds, or fails with \"wrong details\" or \"no connection\". The button works only when the email has text on both sides of an @ and the password has at least 8 characters. While the call runs, the fields and the button are disabled. A failure shows its own message, keeps both fields, and the message goes away with the next edit. Success shows \"Welcome\".",
+     "q": "login screen form validation mobile app"
+    },
+    {
+     "id": "mo-search-screen",
+     "kind": "coding",
+     "title": "Search screen with every state",
+     "difficulty": "Medium",
+     "focus": "With the UI toolkit of your platform, build a search screen on top of search(text), which returns a list of titles or fails. It searches 300 milliseconds after the last keystroke when the trimmed text has at least 2 characters, and never shows an answer to an older text. The screen shows exactly one of these: a hint while the text is too short, a progress sign, the list, \"No results\", or an error with a Retry button. The text and the results are still there after the device is rotated.",
+     "q": "search screen debounce mobile app"
+    },
+    {
+     "id": "mo-favourites",
+     "kind": "coding",
+     "title": "Favourites on two screens",
+     "difficulty": "Medium",
+     "focus": "With the UI toolkit of your platform, build a list screen with 50 items and a detail screen, both with a heart button for the same item. Both read from one source, so a change on one shows on the other without a reload. The heart changes at once and setFavourite(id, value) runs in the background, one call at a time per item. Taps during a call wait, and only the newest value is sent after it, so quick taps end in the state of the last tap on the screen and on the server. When a call fails while a newer value waits, the failure is ignored and the newer value is still sent. When a call fails and nothing waits, the heart goes back to the last value the server accepted and a short message shows.",
+     "q": "optimistic update shared state mobile app"
+    },
+    {
+     "id": "mo-countdown",
+     "kind": "coding",
+     "title": "Countdown that survives the background",
+     "difficulty": "Medium",
+     "focus": "With the UI toolkit of your platform, build a timer screen with a choice of 1, 5 or 10 minutes and the buttons Start, Pause and Reset. The time left is shown as mm:ss and updates every second. It is right to within one second after the app was in the background, after a rotation, and after the system ended the app and the user opened it again. At zero the screen shows \"Done\". A notification and changes to the clock of the device are out of scope.",
+     "q": "countdown timer app background state restoration"
+    },
+    {
+     "id": "mo-photo-grid",
+     "kind": "coding",
+     "title": "Photo grid with lazy loading",
+     "difficulty": "Hard",
+     "focus": "With the UI toolkit of your platform and no image library, build a grid of 1,000 square photos, three in a row, on top of loadImage(url, pixelSize), which returns a decoded image or fails and can be cancelled. A photo loads when its cell is about to appear and is cancelled when the cell leaves. A reused cell never shows the photo of another item. A grey square stands in while loading, and a failed photo shows a retry icon, and a tap on the icon loads that photo again. Decoded photos stay in a memory cache of at most 50 MB, and scrolling never waits for loading.",
+     "q": "lazy loading image grid mobile app"
+    }
+   ]
+  },
+  {
+   "id": "mo-architecture",
+   "name": "App architecture",
+   "items": [
+    {
+     "id": "mo-ui-patterns",
+     "kind": "concept",
+     "title": "From MVC to MVVM and MVI",
+     "focus": "What each pattern gives the screen to do, state that flows down and events that flow up, one-time events such as navigation, and choosing a pattern for the size of the app.",
+     "q": "mobile architecture MVVM MVI"
+    },
+    {
+     "id": "mo-layers",
+     "kind": "concept",
+     "title": "UI, domain and data layers",
+     "focus": "What belongs in each layer, repositories as the one source of truth, models per layer versus one shared model, and when a use case class earns its place.",
+     "q": "mobile clean architecture repository pattern"
+    },
+    {
+     "id": "mo-dependency-injection",
+     "kind": "concept",
+     "title": "Dependency injection in apps",
+     "focus": "Passing dependencies in versus reaching for singletons, scopes for the app, the session and the screen, a framework versus wiring by hand, and swapping in fakes for tests.",
+     "q": "dependency injection mobile app"
+    },
+    {
+     "id": "mo-navigation",
+     "kind": "concept",
+     "title": "Navigation and deep links",
+     "focus": "Back stacks and tabs, keeping navigation out of the screens, links that open a screen in the middle of the app, sign-in on the way there, and verified web links.",
+     "q": "mobile app navigation architecture deep links"
+    },
+    {
+     "id": "mo-modules",
+     "kind": "concept",
+     "title": "Modular apps and build times",
+     "focus": "Splitting by feature and by layer, which way dependencies point, public interfaces between modules, build speed, and ownership between teams.",
+     "q": "mobile app modularization"
+    },
+    {
+     "id": "mo-offline-first",
+     "kind": "concept",
+     "title": "Offline-first and sync",
+     "focus": "The local database as the source for the screen, a queue for writes, what to sync and when, conflicts with last write wins, versions or merging, and deleted records.",
+     "q": "offline first mobile architecture sync"
+    },
+    {
+     "id": "mo-client-api",
+     "kind": "concept",
+     "title": "APIs that suit mobile clients",
+     "focus": "Fewer and smaller answers, cursor pages, delta updates, idempotency keys for repeated writes, image sizes per screen, and support for app versions that are years old.",
+     "q": "API design for mobile clients"
+    },
+    {
+     "id": "mo-native-or-cross-platform",
+     "kind": "concept",
+     "title": "Native or cross-platform",
+     "focus": "Native apps, React Native, Flutter and Kotlin Multiplatform: what is shared, how each one draws the screen, access to new platform features, hiring, and moving step by step.",
+     "q": "native vs cross platform mobile development"
+    }
+   ]
+  },
+  {
+   "id": "mo-designs",
+   "name": "Mobile design questions",
+   "sections": [
+    "Requirements",
+    "Screens and architecture",
+    "API and networking",
+    "Local data and caching",
+    "Offline and failures",
+    "Performance and battery"
+   ],
+   "items": [
+    {
+     "id": "mo-design-interview",
+     "kind": "concept",
+     "title": "How to run a mobile design interview",
+     "focus": "A repeatable order: requirements, screens and architecture, API, local data, offline and failures, performance and battery. How the round differs from a backend design round and what interviewers score.",
+     "q": "mobile system design interview"
+    },
+    {
+     "id": "mo-design-image-loader",
+     "kind": "design",
+     "title": "Design an image loading library",
+     "focus": "A simple public API, memory and disk caches, shared requests for the same image, decoding at the shown size, cancelling, priorities, and thread use.",
+     "q": "mobile system design image loading library"
+    },
+    {
+     "id": "mo-design-photo-feed",
+     "kind": "design",
+     "title": "Design a photo feed app",
+     "focus": "Cursor pages, a cached feed on a cold start, smooth scrolling with large photos, optimistic likes, refreshing without a jump, and loading ahead with care for data use.",
+     "q": "mobile system design news feed"
+    },
+    {
+     "id": "mo-design-messaging",
+     "kind": "design",
+     "title": "Design a messaging app",
+     "focus": "A live connection while open and push while closed, message states, order and duplicates, history in a local database, attachments, and several devices.",
+     "q": "mobile system design chat app"
+    },
+    {
+     "id": "mo-design-notes",
+     "kind": "design",
+     "title": "Design an offline notes app",
+     "focus": "Edits without a connection, a sync protocol with change tokens, conflicts between two devices, deleted notes, search on the phone, and a first sync of many notes.",
+     "q": "offline first notes app system design"
+    },
+    {
+     "id": "mo-design-delivery-tracking",
+     "kind": "design",
+     "title": "Design live delivery tracking",
+     "focus": "Location of the courier in the background, how often to send it, battery, a map that moves smoothly between points, stale positions, and location permissions.",
+     "q": "live location tracking mobile system design"
+    },
+    {
+     "id": "mo-design-podcast-player",
+     "kind": "design",
+     "title": "Design a podcast player with downloads",
+     "focus": "Streaming and downloaded episodes, playback in the background, controls on the lock screen, downloads that resume, storage limits, and the position synced between devices.",
+     "q": "podcast app mobile system design"
+    },
+    {
+     "id": "mo-design-photo-backup",
+     "kind": "design",
+     "title": "Design a photo backup app",
+     "focus": "Finding new photos, uploads in parts that resume, limits on background work, Wi-Fi and charging rules, duplicates, progress, and photos deleted on one side.",
+     "q": "photo backup mobile system design upload"
+    }
+   ]
+  },
+  {
+   "id": "mo-platform",
+   "name": "Apps and the system",
+   "items": [
+    {
+     "id": "mo-app-lifecycle",
+     "kind": "concept",
+     "title": "App states and process death",
+     "focus": "Foreground, background and suspended, what the system may end and when, cold versus warm returns, and which work belongs in which moment.",
+     "q": "mobile app lifecycle process death"
+    },
+    {
+     "id": "mo-state-restoration",
+     "kind": "concept",
+     "title": "Saving and restoring screen state",
+     "focus": "What must survive a rotation, a switch to another app and a process that was ended. Screen state versus stored data, how much to save, and testing it.",
+     "q": "mobile app state restoration"
+    },
+    {
+     "id": "mo-background-work",
+     "kind": "concept",
+     "title": "Background work and its limits",
+     "focus": "Why the system limits it, short tasks to finish, scheduled work with conditions, uploads handled by the system, and long-running modes such as audio and location.",
+     "q": "mobile background tasks limits"
+    },
+    {
+     "id": "mo-push",
+     "kind": "concept",
+     "title": "Push notifications from server to screen",
+     "focus": "Device tokens and their changes, the path through APNs and FCM, visible versus silent messages, no promise of delivery, opening the right screen, and asking for permission.",
+     "q": "push notifications APNs FCM how it works"
+    },
+    {
+     "id": "mo-permissions",
+     "kind": "concept",
+     "title": "Permissions and privacy",
+     "focus": "Asking at the moment of need, refused and limited access, pickers that need no permission, what the stores want declared, and collecting less data.",
+     "q": "mobile app permissions best practices"
+    },
+    {
+     "id": "mo-layouts",
+     "kind": "concept",
+     "title": "Layouts for every screen",
+     "focus": "Density-independent units, safe areas, small phones to tablets and foldables, large text, dark mode, right-to-left languages, and text that grows in translation.",
+     "q": "adaptive layout mobile app"
+    },
+    {
+     "id": "mo-accessibility",
+     "kind": "concept",
+     "title": "Accessibility on mobile",
+     "focus": "VoiceOver and TalkBack, labels, roles and reading order, touch target size, text that scales, contrast and reduced motion, and how to test it.",
+     "q": "mobile accessibility VoiceOver TalkBack"
+    }
+   ]
+  },
+  {
+   "id": "mo-ios",
+   "name": "iOS: Swift, SwiftUI and UIKit",
+   "technologies": [
+    "Swift",
+    "SwiftUI",
+    "UIKit",
+    "Objective-C",
+    "Xcode",
+    "iOS"
+   ],
+   "items": [
+    {
+     "id": "mo-ios-optionals",
+     "kind": "concept",
+     "title": "Optionals, enums and error handling in Swift",
+     "focus": "Safe unwrapping, guard, enums with associated values and exhaustive switches, throws versus Result, and when a crash is the right answer.",
+     "q": "Swift optionals enums error handling"
+    },
+    {
+     "id": "mo-ios-value-types",
+     "kind": "concept",
+     "title": "Structs, classes and copy-on-write",
+     "focus": "Value versus reference types, identity, mutating functions, how arrays avoid copying, and how to choose between a struct, a class and an actor.",
+     "q": "Swift struct vs class copy on write"
+    },
+    {
+     "id": "mo-ios-arc",
+     "kind": "concept",
+     "title": "ARC, weak and unowned references",
+     "focus": "How reference counting works, retain cycles through closures and delegates, capture lists, weak versus unowned, and finding a leak with the memory graph.",
+     "q": "Swift ARC retain cycle weak unowned"
+    },
+    {
+     "id": "mo-ios-protocols",
+     "kind": "concept",
+     "title": "Protocols, generics, some and any",
+     "focus": "Protocols with default implementations, associated types, constraints, opaque versus existential types, and static versus dynamic dispatch.",
+     "q": "Swift protocols generics some any"
+    },
+    {
+     "id": "mo-ios-concurrency",
+     "kind": "concept",
+     "title": "From GCD to Swift concurrency",
+     "focus": "Serial and concurrent queues, async and await, tasks and task groups, actors and the main actor, Sendable, cancellation, and calling old callback code.",
+     "q": "Swift concurrency async await actors GCD"
+    },
+    {
+     "id": "mo-ios-swiftui",
+     "kind": "concept",
+     "title": "SwiftUI: state, identity and updates",
+     "focus": "Views as values, State, Binding, Observable and Environment, structural and explicit identity, what makes a body run again, and mixing SwiftUI with UIKit.",
+     "q": "SwiftUI state identity Observable"
+    },
+    {
+     "id": "mo-ios-uikit",
+     "kind": "concept",
+     "title": "UIKit: view controllers, Auto Layout and cells",
+     "focus": "The view controller lifecycle, constraints and intrinsic size, the responder chain, reusing cells, diffable data sources, and calling Objective-C from Swift and back through bridging headers and @objc.",
+     "q": "UIKit view controller lifecycle Auto Layout"
+    }
+   ]
+  },
+  {
+   "id": "mo-android",
+   "name": "Android: Kotlin and Jetpack Compose",
+   "technologies": [
+    "Kotlin",
+    "Jetpack Compose",
+    "Java",
+    "Android",
+    "Android SDK",
+    "Android Studio",
+    "Gradle",
+    "Kotlin Multiplatform",
+    "KMP"
+   ],
+   "items": [
+    {
+     "id": "mo-android-kotlin",
+     "kind": "concept",
+     "title": "Kotlin: null safety, data and sealed classes",
+     "focus": "Nullable types and values from Java, data classes and equality, sealed types with when, extension and scope functions, val versus immutable, and delegation with by.",
+     "q": "Kotlin null safety sealed class data class"
+    },
+    {
+     "id": "mo-android-lifecycle",
+     "kind": "concept",
+     "title": "Activities, intents, tasks and ViewModels",
+     "focus": "Lifecycle callbacks of activities and fragments, what a rotation destroys, ViewModel and SavedStateHandle, explicit and implicit intents, tasks and the back stack, and the launch modes.",
+     "q": "Android activity lifecycle intents launch modes"
+    },
+    {
+     "id": "mo-android-coroutines",
+     "kind": "concept",
+     "title": "Coroutines, scopes and dispatchers",
+     "focus": "Suspending versus blocking, viewModelScope and lifecycleScope, dispatchers, Job and SupervisorJob, exceptions, and cancellation that has to be cooperative.",
+     "q": "Kotlin coroutines Android"
+    },
+    {
+     "id": "mo-android-flow",
+     "kind": "concept",
+     "title": "Flow, StateFlow and SharedFlow",
+     "focus": "Cold versus hot flows, the usual operators, stateIn and sharing, collecting only while the screen is visible, one-time events, and how LiveData compares.",
+     "q": "Kotlin Flow StateFlow SharedFlow"
+    },
+    {
+     "id": "mo-android-compose",
+     "kind": "concept",
+     "title": "Jetpack Compose: state, recomposition and side effects",
+     "focus": "remember and rememberSaveable, state hoisting, stability and skipped recomposition, LaunchedEffect and DisposableEffect, keys in lazy lists, and mixing Compose with views.",
+     "q": "Jetpack Compose recomposition side effects"
+    },
+    {
+     "id": "mo-android-background",
+     "kind": "concept",
+     "title": "Services, WorkManager and broadcasts",
+     "focus": "Foreground services and their types, deferrable work with conditions, exact alarms, limits on background starts, Doze, and broadcast receivers.",
+     "q": "Android WorkManager foreground service"
+    },
+    {
+     "id": "mo-android-views",
+     "kind": "concept",
+     "title": "Views, RecyclerView and the drawing passes",
+     "focus": "Measure, layout and draw, touch events in nested views, view holders and recycling, DiffUtil, custom views, and moving a view-based app to Compose.",
+     "q": "Android RecyclerView custom view"
+    },
+    {
+     "id": "mo-android-build",
+     "kind": "concept",
+     "title": "Gradle builds and Kotlin Multiplatform",
+     "focus": "Modules, build types and product flavors, version catalogs, what slows a build down, and R8. Common and platform source sets, expect and actual versus interfaces, and how Swift sees shared code.",
+     "q": "Android Gradle build variants Kotlin Multiplatform"
+    }
+   ]
+  },
+  {
+   "id": "mo-react-native",
+   "name": "React Native",
+   "technologies": [
+    "React Native",
+    "ReactNative",
+    "Expo"
+   ],
+   "items": [
+    {
+     "id": "mo-rn-architecture",
+     "kind": "concept",
+     "title": "How React Native works: JSI, Fabric and Turbo Modules",
+     "focus": "The threads of an app, what the old bridge cost, direct calls through JSI, the Fabric renderer, Turbo Modules and code generation, and the Hermes engine.",
+     "q": "React Native new architecture JSI Fabric"
+    },
+    {
+     "id": "mo-rn-rendering",
+     "kind": "concept",
+     "title": "Hooks, renders and state in React Native",
+     "focus": "What renders a component again, effects and cleanup on screens that stay mounted, stale closures, memo and stable callbacks, and server data versus app state.",
+     "q": "React Native hooks re-render performance"
+    },
+    {
+     "id": "mo-rn-lists",
+     "kind": "concept",
+     "title": "Fast lists in React Native",
+     "focus": "FlatList versus ScrollView, keys and getItemLayout, window size, memoised rows, recycling lists, images in rows, and finding the slow thread.",
+     "q": "React Native FlatList performance"
+    },
+    {
+     "id": "mo-rn-animations",
+     "kind": "concept",
+     "title": "Animations and gestures",
+     "focus": "Why an animation driven by JavaScript stutters, the native driver, worklets on the UI thread with Reanimated, gesture handling, and layout animations.",
+     "q": "React Native Reanimated gestures"
+    },
+    {
+     "id": "mo-rn-native-expo",
+     "kind": "concept",
+     "title": "Native modules, Expo and updates over the air",
+     "focus": "Writing a native module, platform-specific files, Expo with development builds and config plugins, what an update over the air may change, and upgrading versions.",
+     "q": "React Native native modules Expo OTA updates"
+    }
+   ]
+  },
+  {
+   "id": "mo-flutter",
+   "name": "Flutter and Dart",
+   "technologies": [
+    "Flutter",
+    "Dart"
+   ],
+   "items": [
+    {
+     "id": "mo-flutter-trees",
+     "kind": "concept",
+     "title": "Widget, element and render trees",
+     "focus": "Immutable widgets and long-lived elements, how Flutter decides to update or replace, keys, StatelessWidget and StatefulWidget, and what BuildContext is.",
+     "q": "Flutter widget element render tree"
+    },
+    {
+     "id": "mo-flutter-state",
+     "kind": "concept",
+     "title": "State management in Flutter",
+     "focus": "setState and its reach, InheritedWidget as the base, Provider, Riverpod and BLoC, state for one screen versus the whole app, and how to choose.",
+     "q": "Flutter state management Riverpod BLoC"
+    },
+    {
+     "id": "mo-flutter-async",
+     "kind": "concept",
+     "title": "Dart futures, streams and isolates",
+     "focus": "The event loop of an isolate, futures versus streams, single-subscription and broadcast streams, async gaps and BuildContext, and heavy work in another isolate.",
+     "q": "Dart isolates streams futures"
+    },
+    {
+     "id": "mo-flutter-layout",
+     "kind": "concept",
+     "title": "Layout, rebuilds and smooth frames",
+     "focus": "Constraints go down and sizes come up, overflow and unbounded height errors, slivers, const widgets, small rebuilds, repaint boundaries, and the performance overlay.",
+     "q": "Flutter constraints layout performance"
+    },
+    {
+     "id": "mo-flutter-platform",
+     "kind": "concept",
+     "title": "Platform channels and plugins",
+     "focus": "Calling Swift and Kotlin code through channels, type-safe calls with Pigeon, calling C code through FFI, native views inside Flutter, and Flutter inside an existing app.",
+     "q": "Flutter platform channels Pigeon FFI"
+    }
+   ]
+  },
+  {
+   "id": "mo-concurrency",
+   "name": "Threads and memory",
+   "items": [
+    {
+     "id": "mo-main-thread",
+     "kind": "concept",
+     "title": "The main thread and the frame budget",
+     "focus": "Why only one thread changes the UI, 16 milliseconds per frame at 60 Hz and 8 at 120 Hz, what must leave the main thread, and coming back to it with a result.",
+     "q": "mobile main thread frame rate 60fps 120hz"
+    },
+    {
+     "id": "mo-async-cancellation",
+     "kind": "concept",
+     "title": "Async work and cancellation",
+     "focus": "Callbacks versus async functions, work tied to the life of a screen, parallel calls, timeouts, passing on errors, and cancelling when the user leaves.",
+     "q": "structured concurrency explained"
+    },
+    {
+     "id": "mo-thread-safety",
+     "kind": "concept",
+     "title": "Race conditions and thread safety",
+     "focus": "A data race versus a race in the logic, locks, serial queues and actors, state that cannot change, deadlocks, and finding such bugs with a sanitizer or a stress test.",
+     "q": "race condition thread safety mobile"
+    },
+    {
+     "id": "mo-streams",
+     "kind": "concept",
+     "title": "Streams of values and reactive code",
+     "focus": "Observers, cold and hot streams, map, filter, debounce and combine, a producer that is faster than its consumer, ending a subscription, and when a plain function is enough.",
+     "q": "reactive programming mobile hot vs cold streams"
+    },
+    {
+     "id": "mo-memory",
+     "kind": "concept",
+     "title": "Memory management and leaks",
+     "focus": "Reference counting versus garbage collection, screens kept alive by closures, listeners and timers, memory warnings, and proving a leak with a heap snapshot.",
+     "q": "mobile app memory leaks"
+    }
+   ]
+  },
+  {
+   "id": "mo-data",
+   "name": "Local data and networking",
+   "items": [
+    {
+     "id": "mo-storage-choice",
+     "kind": "concept",
+     "title": "Choosing local storage",
+     "focus": "Key-value settings, files, a database and the secure store: what fits where. Cache folders the system may clear, backups, and reading without blocking the screen.",
+     "q": "mobile app local storage options"
+    },
+    {
+     "id": "mo-sqlite",
+     "kind": "concept",
+     "title": "SQLite and the layers above it",
+     "focus": "What Room, Core Data and SwiftData add, indexes and transactions on a phone, one writer and many readers, observed queries that update the screen, and full-text search.",
+     "q": "SQLite mobile Room Core Data SwiftData"
+    },
+    {
+     "id": "mo-local-migrations",
+     "kind": "concept",
+     "title": "Migrating the database on the phone",
+     "focus": "Users who skip versions, step-by-step migrations, testing them with old database files, large tables at start-up, and a plan for a failed migration.",
+     "q": "Room Core Data database migration"
+    },
+    {
+     "id": "mo-networking-layer",
+     "kind": "concept",
+     "title": "A networking layer you can test",
+     "focus": "One client behind an interface, interceptors for headers and logs, decoding that survives unknown fields, typed errors for the screen, and fake answers in tests.",
+     "q": "mobile networking layer architecture"
+    },
+    {
+     "id": "mo-poor-networks",
+     "kind": "concept",
+     "title": "Timeouts, retries and poor networks",
+     "focus": "Slow is worse than offline, sensible timeouts, retries with backoff and jitter only for safe requests, a switch between Wi-Fi and mobile data, and what the user sees.",
+     "q": "mobile app poor network retry backoff"
+    }
+   ]
+  },
+  {
+   "id": "mo-performance",
+   "name": "Performance",
+   "items": [
+    {
+     "id": "mo-startup",
+     "kind": "concept",
+     "title": "App start time",
+     "focus": "Cold, warm and hot starts, what happens before the first frame, moving work out of the start, an honest first screen, and measuring on slow devices.",
+     "q": "mobile app startup time optimization"
+    },
+    {
+     "id": "mo-smooth-scrolling",
+     "kind": "concept",
+     "title": "Smooth scrolling and dropped frames",
+     "focus": "Reused rows, cheap row layouts, work moved off the main thread, stable keys and small updates, and reading a frame timeline.",
+     "q": "mobile app jank dropped frames scrolling"
+    },
+    {
+     "id": "mo-image-memory",
+     "kind": "concept",
+     "title": "Images without memory problems",
+     "focus": "File size versus decoded size, decoding at the shown size, memory and disk caches, formats, and placeholders without a layout jump.",
+     "q": "image downsampling memory mobile"
+    },
+    {
+     "id": "mo-battery-data",
+     "kind": "concept",
+     "title": "Battery and data use",
+     "focus": "What drains a battery: radio, location, wake-ups and screen. Grouping requests, choosing location accuracy, low-power and data-saver modes, and measuring it.",
+     "q": "mobile app battery optimization"
+    },
+    {
+     "id": "mo-hangs-profiling",
+     "kind": "concept",
+     "title": "Finding hangs and slow code with a profiler",
+     "focus": "Hangs and ANR reports, a method trace versus sampling, profiling a release build, reading a flame chart, and turning one finding into a fix with numbers.",
+     "q": "mobile app profiling ANR hang flame chart"
+    },
+    {
+     "id": "mo-app-size",
+     "kind": "concept",
+     "title": "App size",
+     "focus": "Download size versus installed size, what fills an app, splitting by device, unused code and resources, content on demand, and a size check in the build.",
+     "q": "reduce mobile app size"
+    }
+   ]
+  },
+  {
+   "id": "mo-security",
+   "name": "Security",
+   "items": [
+    {
+     "id": "mo-secure-storage",
+     "kind": "concept",
+     "title": "Keychain, Keystore and biometrics",
+     "focus": "What belongs in the secure store, keys that never leave the hardware, items readable only while the device is unlocked, a biometric check that unlocks a key versus one that only returns yes, and backups.",
+     "q": "iOS Keychain Android Keystore biometrics"
+    },
+    {
+     "id": "mo-oauth-pkce",
+     "kind": "concept",
+     "title": "Sign-in with OAuth and PKCE",
+     "focus": "Why an app cannot keep a client secret, the code flow with PKCE, the system browser versus a web view, redirect links, where tokens live, and signing out.",
+     "q": "OAuth PKCE mobile app"
+    },
+    {
+     "id": "mo-certificate-pinning",
+     "kind": "concept",
+     "title": "TLS and certificate pinning",
+     "focus": "What TLS already checks, how an interception proxy works, pinning a certificate versus a public key, backup pins and rotation, and when pinning does more harm than good.",
+     "q": "certificate pinning mobile"
+    },
+    {
+     "id": "mo-tampering",
+     "kind": "concept",
+     "title": "Secrets in the app and tampering",
+     "focus": "Anything in the app file can be read, API keys and what to move to the server, obfuscation and its limits, rooted devices, and integrity checks on the server.",
+     "q": "mobile app reverse engineering app integrity"
+    },
+    {
+     "id": "mo-links-web-views",
+     "kind": "concept",
+     "title": "Safe deep links and web views",
+     "focus": "Input from links is untrusted, custom schemes that another app can claim versus verified links, JavaScript bridges in web views, allowed addresses, and exported components.",
+     "q": "mobile deep link WebView security"
+    }
+   ]
+  },
+  {
+   "id": "mo-delivery",
+   "name": "Testing and release",
+   "items": [
+    {
+     "id": "mo-unit-tests",
+     "kind": "concept",
+     "title": "Testing screen logic without a device",
+     "focus": "View models tested through state and events, fakes instead of mocks, controlled time and threads, testing streams, and code that is hard to test as a design hint.",
+     "q": "unit testing view model"
+    },
+    {
+     "id": "mo-ui-tests",
+     "kind": "concept",
+     "title": "UI tests, screenshots and real devices",
+     "focus": "Which journeys deserve a UI test, finding elements in a stable way, screenshot tests, emulators versus real devices, choosing OS versions, and flaky tests.",
+     "q": "mobile UI testing screenshot testing"
+    },
+    {
+     "id": "mo-signing",
+     "kind": "concept",
+     "title": "Code signing and app packages",
+     "focus": "What a signature proves, certificates and provisioning profiles, upload and app signing keys, debug and release builds, and keeping keys out of the repository.",
+     "q": "iOS Android code signing"
+    },
+    {
+     "id": "mo-ci",
+     "kind": "concept",
+     "title": "CI and CD for apps with fastlane",
+     "focus": "Build, test and sign on a server, build numbers, caches and slow macOS machines, test builds for colleagues, store uploads, and secrets.",
+     "q": "mobile CI/CD fastlane"
+    },
+    {
+     "id": "mo-store-release",
+     "kind": "concept",
+     "title": "Store review and phased releases",
+     "focus": "Common reasons for a refusal, a release train, test tracks, phased rollout and stopping it, and why there is no quick way back for an installed app.",
+     "q": "app store review phased release staged rollout"
+    },
+    {
+     "id": "mo-release-health",
+     "kind": "concept",
+     "title": "Crash reports and release health",
+     "focus": "Readable crash reports with symbols and mapping files, crash-free users and sessions, hangs, grouping and priorities, breadcrumbs without personal data, and alerts.",
+     "q": "mobile crash reporting symbolication crash-free"
+    },
+    {
+     "id": "mo-old-versions",
+     "kind": "concept",
+     "title": "Old versions, feature flags and forced updates",
+     "focus": "Users who never update, API changes that old apps survive, remote flags with safe defaults, a minimum version check, and dropping an old OS version.",
+     "q": "mobile forced update feature flags"
+    }
+   ]
+  }
+ ]
+}

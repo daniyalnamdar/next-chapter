@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en" data-theme="{{ theme }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next Chapter · Today</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+  <script src="/static/prep.js" defer></script>
+  <script src="/static/connect.js" defer></script>
+  <script src="/static/report.js" defer></script>
+  <script src="/static/news.js" defer></script>
+  <script src="/static/settings.js" defer></script>
+  <script src="/static/workspace.js" defer></script>
+  <script src="/static/workflow.js" defer></script>
+  <script src="/static/board.js" defer></script>
+  <script src="/static/agenda.js" defer></script>
+  <script src="/static/job-description.js" defer></script>
+  <script src="/static/job-verdict.js" defer></script>
+  <script src="/static/jobs.js" defer></script>
+  <script src="/static/settings-panels.js" defer></script>
+  <script src="/static/preparations.js" defer></script>
+  <script src="/static/application-workflow.js" defer></script>
+</head>
+<body>
+<svg class="icon-sprite" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11.5h4.5v-6h4v6h4.5V9"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7"/><path d="M3 12.5h18"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4"/><path d="M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4.5h6a3 3 0 0 1 3 3V20a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 4.5h-6a3 3 0 0 0-3 3V20a2.5 2.5 0 0 1 2.5-2.5H21z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V11"/><path d="M10 20V5"/><path d="M16 20v-6"/><path d="M21 20H3"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7 9h10M7 12.5h10M7 16h6"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a6.5 6.5 0 0 0 10 10z"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M20.5 3.5V9H15"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2.5" width="8" height="4" rx="1"/><path d="M16 4.5h2a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M10 14 20 4"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 8.5v4M12 15.5h.01"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17h.01"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+
+<div class="nc" id="app-shell">
+  <aside class="side">
+    <a class="brand" href="#dashboard" aria-label="Next Chapter home"><span class="mark"><svg class="i"><use href="#i-arrow"/></svg></span><span class="word">next chapter<b>.</b></span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="nav-item" href="#dashboard" data-view="dashboard"><svg class="i"><use href="#i-home"/></svg><span class="lbl">Home</span></a>
+      <a class="nav-item" href="#jobs" data-view="jobs"><svg class="i"><use href="#i-target"/></svg><span class="lbl">Matches</span><span class="count hot" id="nav-jobs-count">0</span></a>
+      <a class="nav-item" href="#applications" data-view="applications"><svg class="i"><use href="#i-brief"/></svg><span class="lbl">Applications</span><span class="count" id="nav-count">0</span></a>
+      <a class="nav-item" href="#connect" data-view="connect"><svg class="i"><use href="#i-people"/></svg><span class="lbl">Connect</span></a>
+      <a class="nav-item" href="#prep" data-view="prep"><svg class="i"><use href="#i-book"/></svg><span class="lbl">Prep</span></a>
+      <a class="nav-item" href="#report" data-view="report"><svg class="i"><use href="#i-chart"/></svg><span class="lbl">Weekly report</span></a>
+      <a class="nav-item" href="#news" data-view="news"><svg class="i"><use href="#i-news"/></svg><span class="lbl">News</span></a>
+    </nav>
+    <div class="side-foot">
+      <a class="nav-item" href="#settings" data-view="settings"><svg class="i"><use href="#i-sliders"/></svg><span class="lbl">Settings</span></a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="Toggle dark mode" aria-pressed="{{ is_dark }}" title="Toggle theme"><svg class="i"><use href="#i-moon"/></svg><span id="theme-label" class="sr-only">{{ other_mode }}</span></button>
+      <span id="theme-status" role="status" class="sr-only"></span>
+      <div class="runline" id="runline"><span class="pulse"></span><span class="txt" id="runline-text">Loading run status</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <span id="breadcrumb" class="sr-only">Today</span>
+    <section id="view-setup" class="view" hidden>
+      <div class="head"><div><p class="set-eyebrow">Welcome to Next Chapter</p><h1>Set up your job search</h1><p class="sub">Five short steps. What you enter is saved on this computer, and an AI tool gets only what its task needs. You can change all of it later in Settings.</p></div></div>
+      <div class="seg set-tabs set-steps" id="setup-steps" role="tablist" aria-label="Set-up steps"></div>
+      <div id="setup-pane" role="tabpanel"></div>
+      <div class="set-nav"><button class="btn" id="setup-back" type="button">Back</button><button class="btn primary" id="setup-next" type="button">Save and continue</button><p id="setup-error" class="error" role="alert" hidden></p><span id="setup-hint" class="subtle" role="status"></span><button class="link" id="setup-skip" type="button">Skip for now</button></div>
+    </section>
+    <section id="view-dashboard" class="view" hidden>
+      <p id="setup-line" class="set-line-home" hidden></p>
+      <div class="head">
+        <div><h1>Today</h1><p class="sub"><time id="today"></time><span class="sep">·</span><span id="home-last-run">Loading last run</span></p></div>
+        <div class="actions"><button type="button" class="btn ghost" data-open-paste><svg class="i"><use href="#i-clip"/></svg>Paste a job</button><button type="button" class="btn primary" data-search-now><svg class="i"><use href="#i-refresh"/></svg>Run now</button></div>
+      </div>
+      <p id="daily-error" class="error" role="alert" hidden></p>
+      <div class="reading-band">
+        <article class="card reading-card quote-card"><div class="reading-label"><span>Today's encouragement</span><button class="icon-button" id="reading-refresh" type="button" aria-label="Refresh daily reading" title="Refresh reading"><svg class="i"><use href="#i-refresh"/></svg></button></div><blockquote id="daily-quote">Loading quote</blockquote><div class="reading-credit"><span id="quote-author">Quote author</span><span id="quote-dot" aria-hidden="true" hidden>·</span><a id="quote-source" href="https://zenquotes.io/" target="_blank" rel="noopener noreferrer" hidden>Inspirational quotes provided by ZenQuotes API</a><small id="quote-freshness"></small></div></article>
+        <article class="card reading-card poem-card" id="verse-card" hidden><div class="reading-label"><span>Verse for today</span><span class="fa-tag" lang="fa">شعر روز</span></div><blockquote id="daily-poem" lang="fa" dir="rtl"></blockquote><div class="reading-credit"><span id="poem-credit" lang="fa" dir="rtl"></span><a id="poem-author" class="ganjoor-link" target="_blank" rel="noopener noreferrer" hidden>Ganjoor</a><small id="poem-freshness"></small></div></article>
+      </div>
+      <div class="kpis" id="dashboard-metrics">
+        <article class="kpi hero"><span>Top matches</span><strong id="home-today-matches">0</strong><small id="home-queue-summary">Loading preparation status</small><small><a id="home-new-today" href="#jobs">New today</a></small><div class="mini" id="home-kpi-ring"></div></article>
+        <article class="kpi"><span>Due today</span><strong id="home-due-count">0</strong><small id="home-due-summary">Follow-ups, reply checks and interview packs</small></article>
+        <article class="kpi"><span>Applied this week</span><strong id="home-applied-count">0</strong><small id="home-week-range"></small></article>
+        <article class="kpi"><span>Active applications</span><strong id="home-active-count">0</strong><small id="home-tracked-count">of 0 tracked</small></article>
+      </div>
+      <div class="home-three">
+        <section class="card today-panel"><div class="card-h"><div><h2>Today calendar <span class="n" id="task-count">0 / 0 done</span></h2><p id="calendar-updated">No calendar sync recorded.</p></div><button class="icon-button" id="calendar-refresh" type="button" aria-label="Refresh calendar" title="Refresh calendar"><svg class="i"><use href="#i-refresh"/></svg></button></div><div class="calendar-connection"><span id="calendar-connection-status">Checking calendar connection</span><button class="btn sm" id="calendar-connect" type="button">Connect calendar</button></div><div class="progress-track task-progress" role="progressbar" aria-label="Today's tasks complete"><div id="task-progress"></div></div><p class="notice" id="calendar-warning" hidden></p><p class="error" id="task-error" role="alert" hidden></p><div id="today-tasks"></div></section>
+        <section class="card"><div class="card-h"><h2>Next up</h2><a class="link" href="#jobs">All matches <svg class="i"><use href="#i-arrow"/></svg></a></div><div class="rows" id="home-next-up"></div></section>
+        <section class="card"><div class="card-h"><h2>Due today <span class="n" id="home-due-heading-count">0</span></h2><a class="link" href="#applications">Applications <svg class="i"><use href="#i-arrow"/></svg></a></div><p id="application-due-error" class="error" role="alert" hidden></p><div class="due" id="application-due-list"></div><button class="btn sm ghost" id="refresh-application-due" type="button">Refresh due items</button></section>
+      </div>
+      <section class="card agenda-widget" aria-label="Week at a glance"><div class="card-h"><div><h2>Week at a glance</h2><p id="agenda-range" aria-live="polite"></p></div><div class="agenda-toolbar"><div class="agenda-controls"><button class="icon-button" id="agenda-prev" type="button" aria-label="Previous week"><svg class="i icon-left"><use href="#i-chev"/></svg></button><button class="btn sm ghost" id="agenda-current" type="button">This week</button><button class="icon-button" id="agenda-next" type="button" aria-label="Next week"><svg class="i"><use href="#i-chev"/></svg></button></div><div class="seg sm" role="group" aria-label="Calendar view"><button class="on" type="button" data-agenda-view="week" aria-pressed="true">Week</button><button type="button" data-agenda-view="month" aria-pressed="false">Month</button></div></div></div><p class="error" id="agenda-error" role="alert" hidden></p><div id="agenda-week-view" class="agenda-week-view"><div id="agenda-days" class="agenda-days" aria-label="Week schedule"></div></div><div id="agenda-month-view" class="agenda-month-view" hidden><div class="month-head"><h3 id="month-label"></h3><div><button class="btn sm ghost" id="month-prev" type="button" aria-label="Previous month"><svg class="i icon-left"><use href="#i-chev"/></svg></button><button class="btn sm ghost" id="month-next" type="button" aria-label="Next month"><svg class="i"><use href="#i-chev"/></svg></button></div></div><div class="month-weekdays" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div id="month-days"></div><div class="month-footer"><span>Circle = today · Fill = selected</span><button class="btn sm ghost" id="select-today" type="button">Today</button></div></div><p class="subtle agenda-footnote">Pick a day to see its tasks and notes. Saved calendar schedule · refresh to import Google Calendar changes.</p></section>
+      <section class="card sticky-widget home-notes" aria-labelledby="sticky-title"><div class="card-h"><div><p id="note-date" class="subtle"></p><h2 id="sticky-title">Notes</h2></div><svg class="i" aria-hidden="true"><use href="#i-clip"/></svg></div><form id="note-add-form" class="note-add-form"><label class="sr-only" for="note-add-text">New note</label><input id="note-add-text" maxlength="200000" placeholder="Add a note for this day" autocomplete="off" disabled><button id="note-add-button" class="btn sm" type="submit" aria-label="Add note" disabled>Add</button></form><div id="daily-note-items" class="daily-note-items" aria-label="Notes for selected date"></div><label class="journal-done"><input id="daily-note-done" type="checkbox" disabled> Reflection complete</label><div class="note-footer"><span id="daily-note-status" role="status">Loading notes</span></div></section>
+    </section>
+
+    <section id="view-jobs" class="view" hidden>
+      <div class="head"><div><h1>Matches</h1><p id="jobs-monitor-status" class="sub" role="status">Loading run status</p></div><div class="actions"><button type="button" class="btn ghost" id="jobs-linkedin-open"><svg class="i"><use href="#i-link"/></svg>LinkedIn searches</button><button type="button" class="btn ghost" data-open-paste><svg class="i"><use href="#i-clip"/></svg>Paste a job</button><button class="btn primary" id="jobs-search" type="button"><svg class="i"><use href="#i-refresh"/></svg>Run now</button></div></div>
+      <p id="jobs-error" class="error" role="alert" hidden></p>
+      <div id="jobs-evaluation-alert" class="alert" role="alert" hidden><svg class="i"><use href="#i-alert"/></svg><div><strong>AI evaluation failed</strong><p id="jobs-evaluation-message"></p></div><button type="button" class="btn sm" data-search-retry>Retry</button></div>
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Job inbox">
+          <button class="on" type="button" data-job-tab="new-today" aria-pressed="true"><span class="job-tab-long">New today</span><span class="job-tab-short">Today</span> <span class="tab-count" id="count-new-today">0</span></button>
+          <button type="button" data-job-tab="today" aria-pressed="false"><span class="job-tab-long">Top matches</span><span class="job-tab-short">Top</span> <span class="tab-count" id="count-today">0</span></button>
+          <button type="button" data-job-tab="week" aria-pressed="false"><span class="job-tab-long">This week</span><span class="job-tab-short">Week</span> <span class="tab-count" id="count-week">0</span></button>
+          <button type="button" data-job-tab="new" aria-pressed="false"><span class="job-tab-long">All new</span><span class="job-tab-short">All</span> <span class="tab-count" id="count-new">0</span></button>
+          <button type="button" data-job-tab="saved" aria-pressed="false">Saved <span class="tab-count" id="count-saved">0</span></button>
+          <button type="button" data-job-tab="applied" aria-pressed="false">Applied <span class="tab-count" id="count-applied">0</span></button>
+        </div>
+        <label class="search jobs-keyword"><svg class="i"><use href="#i-search"/></svg><span class="sr-only">Search jobs</span><input id="jobs-keyword" type="search" placeholder="Search role, company or skill"></label>
+        <button class="btn sm ghost" type="button" id="jobs-filters-toggle" aria-controls="jobs-more-filters" aria-expanded="false"><svg class="i"><use href="#i-filter"/></svg>Filters<span id="jobs-filter-badge" class="filter-badge" hidden>1</span></button>
+      </div>
+      <details class="card jobs-more-filters" id="jobs-more-filters"><summary class="sr-only">Job filters</summary><div class="jobs-filterbar">
+        <label id="jobs-age-label">Posted within <select id="jobs-age"><option value="0" selected>Eligibility window</option><option value="1">24 hours</option><option value="3">3 days</option><option value="7">7 days</option><option value="30">30 days maximum</option></select></label>
+        <label id="jobs-fit-label">Minimum fit <select id="jobs-min-score"><option value="0">Any</option><option value="50">50</option><option value="60" selected>60</option><option value="75">75</option></select></label>
+        <label>Source <select id="jobs-source"><option value="">All sources</option></select></label>
+        <label id="jobs-show-label">Show <select id="jobs-filter"><option value="inbox">Inbox</option><option value="review">Needs eligibility review</option><option value="ignored">Skipped</option></select></label>
+        <button class="btn sm" id="jobs-refresh" type="button">Reload</button>
+      </div></details>
+      <div id="jobs-summary" class="jobs-summary" role="group" aria-label="Filter by verdict" hidden></div>
+      <div class="list card">
+        <div class="list-h"><span title="Keys: Up/Down move · S save · X skip · O open"><span id="jobs-list-order">Highest fit first</span> <span class="key-hint" aria-hidden="true"><svg class="i"><use href="#i-dot"/></svg></span></span><div class="prepare-tools" id="jobs-prepare-today"><button id="jobs-prepared-count" class="btn sm ghost" type="button" aria-controls="jobs-prepare-progress" aria-expanded="false">Prepared 0/0</button><span class="progress"><i id="jobs-prepared-bar"></i></span><button id="jobs-prepare-all" class="btn sm ghost" type="button">Prepare all</button></div></div>
+        <p id="jobs-top-note" class="jobs-list-note subtle" hidden></p>
+        <p id="jobs-week-note" class="jobs-list-note subtle" hidden>Claude-ranked jobs your tracker found in the last 7 days, best first. Applied and skipped jobs are hidden.</p>
+        <ul id="jobs-prepare-progress" aria-live="polite" hidden></ul>
+        <div class="split" id="jobs-workspace"><div id="jobs-list" class="rows jobs-list" role="group" aria-label="Matching jobs"></div><article id="jobs-detail" class="detail job-detail" aria-label="Selected job"></article></div>
+        <div id="jobs-evaluation-empty" class="empty-state" hidden><div class="ico"><svg class="i"><use href="#i-alert"/></svg></div><h2>No top matches</h2><p id="jobs-evaluation-empty-reason">Claude couldn’t evaluate the jobs found in the latest run.</p><div class="actions"><button type="button" class="btn sm primary" data-search-retry>Retry</button><button type="button" class="btn sm" data-job-tab="new">Open All new</button></div></div>
+      </div>
+    </section>
+
+    <section id="view-applications" class="view" hidden>
+      <div class="head"><div><h1>Applications</h1></div><button class="btn primary" id="add-button" type="button">Add application</button></div>
+      <div id="application-pipeline">
+        <section class="card application-pipeline-card" aria-label="Application pipeline"><div class="card-h"><h2>Pipeline <span id="application-pipeline-total" class="n">0 tracked</span></h2><a class="link" href="#report">Weekly report <svg class="i"><use href="#i-arrow"/></svg></a></div><div class="bar" id="application-pipeline-bar"></div><div class="legend" id="application-pipeline-legend"></div></section>
+        <section class="kpis stats" aria-label="Application overview">
+          <article class="kpi stat"><span>Total applications</span><strong id="total-stat">—</strong><small>Tracked applications</small></article>
+          <article class="kpi stat"><span>In progress</span><strong id="active-stat">—</strong><small>Applied, screening or interviewing</small></article>
+          <article class="kpi stat"><span>Response rate</span><strong id="response-stat">—</strong><small>Screening, interview or offer</small></article>
+          <article class="kpi stat"><span>Offers received</span><strong id="offer-stat">—</strong><small>Offers</small></article>
+        </section>
+        <section class="card" aria-label="Applications list">
+          <div class="card-h"><div><h2>All applications <span id="result-count" class="n">0 applications</span></h2></div><button id="reload-button" class="btn sm ghost" type="button"><svg class="i"><use href="#i-refresh"/></svg>Refresh</button></div>
+          <div class="filterbar"><div class="tabs seg" role="group" aria-label="Filter by status"><button class="tab on" data-status="" aria-pressed="true">All</button><button class="tab" data-status="Applied" aria-pressed="false">Applied</button><button class="tab" data-status="Screening" aria-pressed="false">Screening</button><button class="tab" data-status="Interview" aria-pressed="false">Interview</button><button class="tab" data-status="Offer" aria-pressed="false">Offer</button><button class="tab" data-status="Rejected" aria-pressed="false">Rejected</button><button class="tab" data-status="No response" aria-pressed="false">No response</button></div><label class="search"><svg class="i"><use href="#i-search"/></svg><input type="search" id="search" aria-label="Search company, role, notes or rejection reason" placeholder="Search applications"></label></div>
+          <p class="error page-error" id="page-error" role="alert" hidden></p>
+          <div class="table-scroll"><table><thead><tr><th aria-sort="none"><button data-sort="company">Company &amp; role <span class="sort-indicator" aria-hidden="true"><svg class="i"><use href="#i-chev"/></svg></span></button></th><th aria-sort="descending"><button data-sort="date_applied">Date applied <span class="sort-indicator" aria-hidden="true"><svg class="i"><use href="#i-chev"/></svg></span></button></th><th aria-sort="none"><button data-sort="status">Status <span class="sort-indicator" aria-hidden="true"><svg class="i"><use href="#i-chev"/></svg></span></button></th><th aria-sort="none"><button data-sort="days_since_last_contact">Last contact <span class="sort-indicator" aria-hidden="true"><svg class="i"><use href="#i-chev"/></svg></span></button></th><th>Latest note</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody id="applications-body"></tbody></table></div>
+          <div class="empty-state" id="empty-state" hidden><h3>No applications yet</h3><p>Add an application to track it here.</p><button class="btn primary" id="empty-add" type="button">Add application</button></div>
+          <footer class="table-footer"><span id="showing">Loading applications</span></footer>
+        </section>
+      </div>
+    </section>
+
+    <section id="view-connect" class="view" hidden>
+      <header class="head">
+        <div><h1>Connect</h1><p class="sub">Open a search, invite one person on LinkedIn, then type their name here. Three a day is enough.</p></div>
+        <div id="connect-week" class="card connect-meter" role="img" hidden></div>
+      </header>
+      <p id="connect-loading" class="subtle" role="status" hidden>Loading Connect…</p>
+      <p id="connect-error" class="error page-error" role="alert" hidden></p>
+      <div id="connect-content" hidden>
+        <section id="connect-due" class="card" hidden>
+          <div class="card-h"><h2>To do today <span id="connect-due-count" class="pill plain warn"></span></h2><span class="subtle">Do these first.</span></div>
+          <div id="connect-due-rows"></div>
+        </section>
+        <div class="connect-panes">
+          <section class="card connect-pane" aria-labelledby="connect-reach-title">
+            <div class="card-h"><h2 id="connect-reach-title">Find people on LinkedIn</h2></div>
+            <div class="connect-tabs"><div id="connect-groups" class="seg" role="group" aria-label="Who to reach"></div></div>
+            <div id="connect-targets"></div>
+            <div id="connect-search-footer" class="connect-pane-foot"></div>
+            <div id="connect-standing" class="connect-standing"></div>
+          </section>
+          <section class="card connect-pane" aria-labelledby="connect-people-title">
+            <div class="card-h"><h2 id="connect-people-title">Your people</h2><button id="connect-add" class="btn ghost" type="button">Add a person</button></div>
+            <div id="connect-filters" class="connect-chips" role="group" aria-label="Filter contacts by stage" hidden></div>
+            <div id="connect-people-rows"></div>
+            <div id="connect-people-footer" class="connect-pane-foot" hidden></div>
+            <form id="connect-pitch-form" class="connect-pane-foot">
+              <label class="connect-form-choice" for="connect-pitch">Your pitch</label>
+              <input id="connect-pitch" class="connect-field" type="text" maxlength="200" autocomplete="off" aria-describedby="connect-pitch-help">
+              <span id="connect-pitch-help" class="subtle">One line about your work, for example a result you are proud of. The messages use it.</span>
+              <button id="connect-pitch-save" class="btn" type="submit">Save</button>
+              <p id="connect-pitch-error" class="error" role="alert" hidden></p>
+            </form>
+          </section>
+        </div>
+        <p class="connect-footnote">The tracker never looks people up on LinkedIn for you, never signs in and never sends an invite or a message: LinkedIn bans automated searches and messages. It prepares the search and the words, you click.</p>
+      </div>
+      <dialog id="connect-person-dialog" aria-labelledby="connect-dialog-title"></dialog>
+    </section>
+
+    <section id="view-prep" class="view" hidden>
+      <header id="prep-header" class="head">
+        <div><h1>Prep</h1><p class="sub" id="prep-subtitle"></p></div>
+        <div class="actions">
+          <span class="pill plain warn" id="prep-streak" hidden></span>
+          <div class="seg" id="prep-tabs" role="group" aria-label="Prep screens">
+            <button type="button" data-prep-tab="prep" aria-pressed="true">Today</button>
+            <button type="button" data-prep-tab="prep/learn" aria-pressed="false">Learn</button>
+            <button type="button" data-prep-tab="prep/notebook" aria-pressed="false">Notebook <span class="tab-count" id="prep-notebook-count"></span></button>
+          </div>
+          <button class="btn" id="log-gym" type="button">Log gym session</button>
+        </div>
+      </header>
+      <p id="prep-error" class="error" role="alert" hidden></p>
+      <div id="prep-content"></div>
+    </section>
+
+    <section id="view-report" class="view" hidden>
+      <header class="head">
+        <h1>Weekly report</h1>
+        <div class="week-controls">
+          <button class="btn sm ghost" id="previous-week" type="button" aria-label="Previous week"><svg class="i icon-left"><use href="#i-chev"/></svg></button>
+          <strong id="week-label"></strong>
+          <button class="btn sm ghost" id="next-week" type="button" aria-label="Next week"><svg class="i"><use href="#i-chev"/></svg></button>
+          <button class="btn sm" id="current-week" type="button">This week</button>
+          <label class="week-select">Weeks with data <select id="report-weeks" aria-label="Jump to a week with data"></select></label>
+          <button class="btn" id="report-refresh" type="button"><svg class="i"><use href="#i-refresh"/></svg>Refresh report</button>
+        </div>
+      </header>
+      <p id="report-error" class="error" role="alert" hidden></p>
+      <p id="report-restart" class="subtle" role="status" hidden>Restart the tracker to see the new weekly report.</p>
+      <div id="report-content" hidden>
+        <section class="card report-hero" id="report-hero" aria-label="Applications and weekly goals"></section>
+        <div class="report-tiles" id="report-tiles"></div>
+
+        <section aria-labelledby="job-review-title">
+          <div class="report-section-h">
+            <h2 id="job-review-title">Is it working?</h2>
+            <div class="seg" id="job-review-scope" role="group" aria-label="Which applications">
+              <button type="button" class="on" data-scope="all" aria-pressed="true">All time</button>
+              <button type="button" data-scope="week" aria-pressed="false">Past 7 days</button>
+            </div>
+          </div>
+          <div class="card">
+            <p id="job-review-error" class="error" role="alert" hidden></p>
+            <div id="job-review-results" hidden>
+              <p id="job-review-totals" class="report-answer" aria-live="polite"></p>
+              <div id="job-review-outcomes"></div>
+              <div class="report-where" id="job-review-where">
+                <div class="card-h">
+                  <h2>Where they went</h2>
+                  <div class="seg" id="job-review-group" role="group" aria-label="Group by">
+                    <button type="button" class="on" data-group="eligibility" aria-pressed="true">Eligibility</button>
+                    <button type="button" data-group="region" aria-pressed="false">Region</button>
+                    <button type="button" data-group="level" aria-pressed="false">Level</button>
+                    <button type="button" data-group="source" aria-pressed="false">Source</button>
+                    <button type="button" data-group="band" aria-pressed="false">Fit</button>
+                  </div>
+                </div>
+                <table aria-label="Application outcomes by group">
+                  <thead><tr><th scope="col">Group</th><th scope="col" class="report-num">Applied</th><th scope="col">How they stand</th><th scope="col" class="report-num">Replied</th></tr></thead>
+                  <tbody id="job-review-groups"></tbody>
+                </table>
+              </div>
+              <div class="report-rejections" id="job-review-rejections"><h3></h3><ul></ul></div>
+            </div>
+          </div>
+        </section>
+        <div id="job-review-proposals"></div>
+
+        <div class="report-grid">
+          <section class="card">
+            <div class="card-h"><h2>Your plan, day by day</h2><span class="subtle" id="weekly-completion"></span></div>
+            <div class="report-days" id="weekly-bars"></div>
+          </section>
+          <section class="card">
+            <div class="card-h"><h2>Practice</h2><a class="subtle" href="#prep">Open Prep</a></div>
+            <div class="report-dots" id="report-practice-days"></div>
+            <div class="report-facts" id="report-practice-facts"></div>
+          </section>
+        </div>
+        <p class="subtle report-note">Weeks run Monday to Sunday. A reply is an application that reached Screening, Interview or Offer.</p>
+      </div>
+    </section>
+
+    <section id="view-news" class="view" hidden>
+      <div class="head">
+        <div><h1>News</h1><p class="sub">What developers are reading today, what moved in your stack, and what to watch.</p></div>
+        <button class="btn" id="news-refresh" type="button"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg>Refresh</button>
+      </div>
+      <div class="news-bar">
+        <div class="seg" role="group" aria-label="News sections">
+          <button class="on" type="button" data-news-section="top" aria-pressed="true">Top stories <span>0</span></button>
+          <button type="button" data-news-section="stack" aria-pressed="false">Your stack <span>0</span></button>
+          <button type="button" data-news-section="watch" aria-pressed="false">Watch <span>0</span></button>
+        </div>
+        <span id="news-updated" class="subtle"></span>
+      </div>
+      <p id="news-status" class="subtle" role="status" hidden></p>
+      <div id="news-chips" class="news-chips" role="group" aria-label="Filter news" hidden></div>
+      <div id="news-list"></div>
+      <p id="news-channels" class="news-channels" hidden></p>
+      <p id="news-note" class="subtle news-note"></p>
+    </section>
+
+    <section id="view-settings" class="view" hidden>
+      <div class="head"><div><h1>Settings</h1><p class="sub">Everything the app knows about you. It is stored on this computer, and an AI tool gets only what its task needs.</p></div></div>
+      <nav class="settings-shortcuts" aria-label="Other views"><a class="btn sm" href="#report">Weekly report</a><a class="btn sm" href="#news">News</a></nav>
+      <div class="seg set-tabs" id="settings-tabs" role="tablist" aria-label="Settings"></div>
+      <div id="settings-pane" role="tabpanel"></div>
+      <div id="settings-search" role="tabpanel" aria-label="Job search" hidden>
+        <p class="set-lede">The search runs by itself once a day. These are its settings, in one place.</p>
+        <div class="settings-grid">
+          <div class="set-stack">
+            <section class="card"><div class="card-h"><h2>Daily run</h2></div><p class="subtle">Searches your sources, then ranks the strongest postings with the AI tool you picked for ranking.</p><label>Run time <input type="time" id="jobs-daily-time" value="07:00" required></label><label>Jobs to evaluate <input type="number" id="jobs-ai-limit" min="1" max="40" value="20" required></label><label class="checkbox-label"><input type="checkbox" id="jobs-auto-prepare" checked> Prepare top matches after evaluation</label><label>Top matches shortlist size <input type="number" id="jobs-today-limit" min="1" max="30" value="10" required></label><div class="settings-row"><button class="btn" id="jobs-monitor-toggle" type="button">Pause daily run</button></div><p id="jobs-settings-error" class="error" role="alert" hidden></p></section>
+            <section class="card"><div class="card-h"><h2>Notifications</h2></div><button class="btn" id="jobs-notifications" type="button">Enable desktop notifications</button><p id="jobs-notification-status" class="subtle" role="status"></p></section>
+            <section class="card" id="criteria-panel"><div class="card-h"><h2>Search criteria</h2><span class="subtle" id="criteria-custom"></span></div><div class="seg criteria-tabs" role="tablist" aria-label="Search criteria"><button type="button" role="tab" id="criteria-tab-summary" aria-controls="criteria-pane-summary" aria-selected="true" class="on">Summary</button><button type="button" role="tab" id="criteria-tab-json" aria-controls="criteria-pane-json" aria-selected="false">Every rule (JSON)</button></div><div id="criteria-pane-summary" class="criteria-pane" role="tabpanel" aria-labelledby="criteria-tab-summary"><ul id="criteria-summary" class="subtle"></ul><label class="checkbox-label"><input type="checkbox" id="criteria-interns"> Hide internship and trainee titles</label></div><div id="criteria-pane-json" class="criteria-pane" role="tabpanel" aria-labelledby="criteria-tab-json" hidden><p class="subtle">Edit role, stack, score and country rules. Saving validates the file and re-scores stored jobs without AI.</p><textarea id="criteria-json" rows="16" spellcheck="false" aria-label="Search criteria JSON"></textarea></div><div class="settings-row"><button class="btn" id="criteria-save" type="button">Save and re-score</button><button class="btn ghost" id="criteria-reload" type="button">Reload</button><button class="btn ghost" id="criteria-reset" type="button">Restore defaults</button></div><p id="criteria-message" class="subtle" role="status" hidden></p></section>
+            <section class="card" id="jobs-import-panel"><div class="card-h"><h2>Import jobs</h2></div><p>Paste a JSON object with a source name and jobs array. Each job needs title, company, URL, location, countries, work mode, date and description.</p><label for="jobs-import-json">Job data</label><textarea id="jobs-import-json" rows="5" placeholder='{"source":"Kariyer.net","jobs":[]}'></textarea><button class="btn" id="jobs-import-button" type="button">Import jobs</button><p id="jobs-import-error" class="error" role="alert" hidden></p></section>
+          </div>
+          <div class="set-stack" id="settings-search-side"><section class="card"><div class="card-h"><h2>Sources</h2></div><p id="jobs-sources-error" class="error" role="alert" hidden></p><div id="jobs-sources" class="jobs-sources"></div><div id="jobs-retired-group" hidden><h3>Retired sources</h3><div id="jobs-retired-sources" class="jobs-sources"></div></div><div id="jobs-evaluation-health"></div></section></div>
+        </div>
+      </div>
+    </section>
+    <p id="workspace-error" class="error" role="alert" hidden></p>
+  </main>
+</div>
+<nav class="mobile-nav" aria-label="Primary">
+  <a href="#dashboard" data-view="dashboard"><svg class="i"><use href="#i-home"/></svg><span>Home</span></a><a href="#jobs" data-view="jobs"><svg class="i"><use href="#i-target"/></svg><span>Matches</span></a><a href="#applications" data-view="applications"><svg class="i"><use href="#i-brief"/></svg><span>Applications</span></a><a href="#connect" data-view="connect"><svg class="i"><use href="#i-people"/></svg><span>Connect</span></a><a href="#prep" data-view="prep"><svg class="i"><use href="#i-book"/></svg><span>Prep</span></a><a href="#settings" class="mobile-settings" aria-label="Settings"><svg class="i"><use href="#i-sliders"/></svg></a>
+</nav>
+
+<dialog id="linkedin-dialog" aria-labelledby="linkedin-title"><div class="dialog-heading"><div><h2 id="linkedin-title">LinkedIn searches</h2><p class="subtle">Open one on LinkedIn. Found a job you like? Use "Paste a job".</p></div><button type="button" class="close-button" id="close-linkedin" aria-label="Close LinkedIn searches"><svg class="i"><use href="#i-close"/></svg></button></div><div id="jobs-linkedin-links" class="linkedin-list"></div></dialog>
+<dialog id="jobs-paste-dialog" aria-labelledby="jobs-paste-title"><div class="dialog-heading"><h2 id="jobs-paste-title">Paste a job</h2><button type="button" class="close-button" id="close-paste" aria-label="Close paste a job"><svg class="i"><use href="#i-close"/></svg></button></div><form id="jobs-manual-form" class="form-grid">
+  <label class="full">Job URL <input name="url" type="url" required maxlength="2048"></label><label class="full">Job description <textarea name="description" required rows="5" maxlength="60000" placeholder="Paste the description, with Title:, Company: and Location: if listed"></textarea></label><label>Title <input name="title" maxlength="300"></label><label>Company <input name="company" maxlength="300"></label><label>Location <input name="location" maxlength="300"></label><label>Work arrangement <select name="work_mode"><option value="">Unknown</option><option value="remote">Remote</option><option value="hybrid">Hybrid</option><option value="onsite">Onsite</option></select></label><label>Publication date, if known <input name="date" type="date"></label><button type="submit" class="btn primary">Add and evaluate</button><p id="jobs-manual-status" class="subtle full" role="status"></p>
+</form></dialog>
+<dialog id="interview-pack-dialog" aria-labelledby="interview-pack-title"><div class="dialog-heading"><h2 id="interview-pack-title">Interview prep</h2><button id="close-interview-packs" class="close-button" aria-label="Close interview prep"><svg class="i"><use href="#i-close"/></svg></button></div><p id="interview-pack-error" class="error" role="alert" hidden></p><label>Interview round <select id="interview-pack-round"></select></label><button id="generate-interview-pack" class="btn primary">Prepare interview</button><div id="interview-packs" aria-live="polite"></div></dialog>
+<dialog id="application-dialog" aria-labelledby="dialog-title"><form id="application-form">
+  <div class="dialog-heading"><h2 id="dialog-title">Add application</h2><button type="button" class="close-button" id="close-dialog" aria-label="Close dialog"><svg class="i"><use href="#i-close"/></svg></button></div><div class="form-grid">
+  <label>Company <span>*</span><input name="company" required maxlength="2048" placeholder="e.g. Linear" autocomplete="organization"></label><label>Role <span>*</span><input name="role" required maxlength="2048" placeholder="e.g. Software Engineer" autocomplete="organization-title"></label><label>Date applied <span>*</span><input name="date_applied" type="date" required></label><label>Status <select name="status"><option>Applied</option><option>Screening</option><option>Interview</option><option>Offer</option><option>Rejected</option><option>No response</option></select></label><label class="full">Job posting link <input name="job_url" type="url" maxlength="2048" placeholder="https://company.com/careers/…"></label><label class="full">Last contact date <input name="last_contact_date" type="date"><small>Leave blank if you haven’t heard back yet.</small></label><label class="full" hidden>Rejection stage <select name="rejection_stage"><option value="unknown">Unknown</option><option value="cv_screen">CV screen</option><option value="after_interview">After interview</option></select></label><label class="full" hidden>Rejection reason <textarea name="rejection_reason" rows="2" maxlength="20000"></textarea></label><label class="full">Last email / note <textarea name="note" rows="4" maxlength="20000" placeholder="Recruiter details or next steps"></textarea></label></div><p id="form-error" class="error" role="alert" hidden></p><div class="dialog-footer"><span>* Required fields</span><button type="button" class="btn ghost" id="cancel-dialog">Cancel</button><button class="btn primary" id="save-button" type="submit">Save application</button></div>
+</form></dialog>
+<dialog id="activity-dialog" aria-labelledby="activity-title"><form id="activity-form"><div class="dialog-heading"><h2 id="activity-title"></h2><button type="button" class="close-button" id="close-activity" aria-label="Close activity dialog"><svg class="i"><use href="#i-close"/></svg></button></div><div id="activity-fields" class="form-grid activity-fields"></div><p id="activity-error" class="error" role="alert" hidden></p><div class="dialog-footer"><button type="button" class="btn ghost" id="cancel-activity">Cancel</button><button type="submit" class="btn primary" id="save-activity">Save entry</button></div></form></dialog>
+<dialog id="calendar-dialog" aria-labelledby="calendar-dialog-title"><form id="calendar-form"><div class="dialog-heading"><h2 id="calendar-dialog-title">Connect Google Calendar</h2><button type="button" class="close-button" id="close-calendar" aria-label="Close calendar connection"><svg class="i"><use href="#i-close"/></svg></button></div><p class="connection-help">In Google Calendar, open <strong>Settings → your calendar → Integrate calendar</strong>. Copy the <strong>Secret address in iCal format</strong> and paste it below.</p><p class="connection-help">This is read-only access. Your private link is saved only on this computer. Checkoffs stay in this app; events are edited in Google Calendar.</p><div class="form-grid"><label class="full">Private Google Calendar feed URL<input id="calendar-url" name="url" type="password" required maxlength="4000" autocomplete="off" spellcheck="false" placeholder="https://calendar.google.com/calendar/ical/…/basic.ics"></label></div><p class="connection-help"><a href="https://support.google.com/calendar/answer/37648?hl=en" target="_blank" rel="noopener noreferrer">Google’s instructions</a> · Some work or school calendars do not expose private feed links.</p><p id="calendar-form-error" class="error" role="alert" hidden></p><div class="dialog-footer"><button type="button" class="btn ghost" id="cancel-calendar">Cancel</button><button type="submit" class="btn primary" id="save-calendar">Save &amp; sync calendar</button></div></form></dialog>
+<dialog id="preparation-dialog" aria-labelledby="preparation-title">
+  <section id="preparation-workspace" class="preparation-workspace">
+    <div class="dialog-heading"><div><p class="eyebrow">Application materials</p><h2 id="preparation-title">Your application materials</h2></div><button id="preparation-close" class="close-button" type="button" aria-label="Close preparation"><svg class="i"><use href="#i-close"/></svg></button></div>
+    <p class="subtle preparation-intro">Create materials from your verified profile and this job. Generation and factual checks use your Claude allowance; review drafts before applying.</p>
+    <p id="preparation-state" role="status"></p><p id="preparation-model" class="subtle" role="status"></p><p id="preparation-blockers" class="job-warning" hidden></p><button id="preparation-check-website" class="btn ghost" type="button" hidden>Check visa support: add the company's website</button>
+    <div class="preparation-kit"><button id="preparation-kit" type="button" class="btn primary">Prepare this job</button><p class="subtle" id="preparation-kit-note">Checks the company and drafts materials for this posting.</p></div>
+    <p id="preparation-error" class="error" role="alert" hidden></p><div id="preparation-tasks" aria-live="polite"></div>
+    <div class="preparation-section preparation-needs"><div id="preparation-packet"></div><div class="preparation-submit-actions"><button id="preparation-save-answers" class="btn" type="submit" form="preparation-answers-form" hidden>Save answers</button><a id="preparation-application" class="btn preparation-dialog-link" target="_blank" rel="noopener noreferrer">Open application</a></div></div>
+    <div class="preparation-section preparation-material-grid"><section class="preparation-output"><h3>Résumé</h3><p id="preparation-resume-status" class="subtle">Tailored to this role</p><p id="preparation-resume-fit" class="preparation-fit" hidden></p><div class="preparation-actions"><button id="preparation-resume" type="button" class="btn primary">Create résumé</button><div id="preparation-resume-latest" class="preparation-latest"></div></div><p id="preparation-resume-sent" class="subtle preparation-sent" hidden></p><div id="preparation-resume-text" class="preparation-material" hidden></div></section><section class="preparation-output"><h3>Cover letter</h3><p id="preparation-letter-status" class="subtle">Uses your saved résumé</p><div class="preparation-actions"><button id="preparation-letter" type="button" class="btn">Create cover letter</button><div id="preparation-letter-latest" class="preparation-latest"></div></div><p id="preparation-letter-sent" class="subtle preparation-sent" hidden></p><div id="preparation-letter-text" class="preparation-material" hidden></div></section></div>
+    <div id="preparation-overview" class="preparation-overview" hidden></div>
+    <div class="preparation-section">
+      <div class="seg preparation-tabs" role="tablist" aria-label="More about this job"><button type="button" role="tab" id="preparation-tab-answers" aria-controls="preparation-pane-answers" aria-selected="true" class="on">Form answers<span class="tab-count" id="preparation-answers-count"></span></button><button type="button" role="tab" id="preparation-tab-ask" aria-controls="preparation-pane-ask" aria-selected="false">Ask a question</button><button type="button" role="tab" id="preparation-tab-company" aria-controls="preparation-pane-company" aria-selected="false">Company facts</button><button type="button" role="tab" id="preparation-tab-outreach" aria-controls="preparation-pane-outreach" aria-selected="false">Outreach</button><button type="button" role="tab" id="preparation-tab-posting" aria-controls="preparation-pane-posting" aria-selected="false">Job details</button></div>
+      <div id="preparation-pane-answers" class="preparation-pane" role="tabpanel" aria-labelledby="preparation-tab-answers"></div>
+      <div id="preparation-pane-ask" class="preparation-pane" role="tabpanel" aria-labelledby="preparation-tab-ask" hidden><label>Question<textarea id="preparation-question" rows="3" maxlength="6000" placeholder="Paste the employer’s question"></textarea></label><div class="preparation-question-controls"><label>Maximum words<input id="preparation-words" type="number" min="25" max="500" value="150"></label><button id="preparation-answer" type="button" class="btn">Generate answer</button></div><p id="preparation-answer-status" class="subtle">Create a résumé first so answers use that exact version.</p><div id="preparation-answer-latest"></div><div id="preparation-answer-earlier" hidden></div></div>
+      <div id="preparation-pane-company" class="preparation-pane" role="tabpanel" aria-labelledby="preparation-tab-company" hidden></div>
+      <div id="preparation-pane-outreach" class="preparation-pane" role="tabpanel" aria-labelledby="preparation-tab-outreach" hidden></div>
+      <div id="preparation-pane-posting" class="preparation-pane" role="tabpanel" aria-labelledby="preparation-tab-posting" hidden><div><button id="preparation-replace" type="button" class="quiet sm" hidden>Replace the job description</button><div id="preparation-description-field" class="preparation-material" hidden><p id="preparation-description-why" class="subtle"></p><label>Full job description<textarea id="preparation-description" rows="8" maxlength="60000"></textarea></label></div></div><label>Job-specific facts or answers to clarification questions<textarea id="preparation-context" rows="4" maxlength="10000" placeholder="Only facts you confirm: referral, availability, language, work authorization, or other relevant details. These do not automatically update your global career profile."></textarea></label><label>Company domain<input id="preparation-company-domain" autocomplete="off" maxlength="253" placeholder="company.com"></label><button id="preparation-save" type="button" class="btn">Save context</button></div>
+    </div>
+  </section>
+</dialog>
+<div id="toast" role="status" class="toast" hidden></div>
+<div id="job-evaluation-announcement" class="sr-only" aria-live="polite"></div>
+</body>
+</html>

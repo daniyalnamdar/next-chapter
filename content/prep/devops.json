@@ -1,0 +1,836 @@
+{
+ "roles": {
+  "devops": [
+   "devops-coding",
+   "devops-design",
+   "devops-craft"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "devops-coding",
+   "name": "Scripting and coding",
+   "blurb": "Shell and automation tasks from daily work, plus the coding patterns that infrastructure interviews use.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "do-shell-tasks",
+    "arrays-hashing",
+    "do-automation-tasks",
+    "two-pointers",
+    "sliding-window",
+    "stack",
+    "binary-search",
+    "heap",
+    "intervals-greedy",
+    "graphs"
+   ]
+  },
+  {
+   "id": "devops-design",
+   "name": "Infrastructure design",
+   "blurb": "Foundations, cloud, platform patterns and reliability, then full infrastructure design questions.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "foundations",
+    "cloud",
+    "aws",
+    "do-azure",
+    "do-infrastructure",
+    "do-reliability",
+    "do-design-questions"
+   ]
+  },
+  {
+   "id": "devops-craft",
+   "name": "DevOps and SRE craft",
+   "blurb": "Interview basics, Linux, networking, delivery and incidents, with the tools you use: the questions DevOps and SRE interviews ask.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "interview-basics",
+    "do-linux",
+    "do-networking",
+    "do-kubernetes",
+    "do-terraform",
+    "do-delivery",
+    "do-operations",
+    "do-prometheus"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "do-shell-tasks",
+   "name": "Shell scripting tasks",
+   "items": [
+    {
+     "id": "do-sh-status-codes",
+     "kind": "coding",
+     "title": "Count status codes in an access log",
+     "difficulty": "Easy",
+     "language": "Bash",
+     "focus": "Write a script that takes the path of a web server access log in the combined log format, where the status code is the first field after the quoted request. Skip lines without a status code there. Print one line per status code: the count, one space, the code, sorted by count with the highest first and equal counts by code with the lowest first. A missing argument or an unreadable file gives an error on standard error and exit code 1; an empty file prints nothing and exits with 0. Read the log once as a stream, so that a file of several gigabytes works.",
+     "q": "bash awk access log status codes"
+    },
+    {
+     "id": "do-sh-disk-check",
+     "kind": "coding",
+     "title": "Warn when a disk is almost full",
+     "difficulty": "Easy",
+     "language": "Bash",
+     "focus": "Write a script that takes a limit in percent, 80 when no argument is given, and prints one line, such as WARNING /data 91%, for every file system at or above the limit, in the order that df reports them. Read the POSIX output of df, skip the devices tmpfs, devtmpfs and overlay, and handle mount points with spaces. Exit with 0 when nothing is over the limit, 1 when something is, and 2 when the argument is not a whole number from 1 to 100.",
+     "q": "bash script disk usage alert"
+    },
+    {
+     "id": "do-sh-old-files",
+     "kind": "coding",
+     "title": "Delete old files safely",
+     "difficulty": "Easy",
+     "language": "Bash",
+     "focus": "Write a script that takes a directory, a number of days and an optional third argument --delete. It finds the regular files at any depth that find matches with -mtime + the number of days, and prints their paths. Only with --delete does it also delete them, and then the last line is the word Deleted and the number of files. Never follow symbolic links, handle names with spaces and line breaks, and exit with 2, without touching anything, for a missing directory, a directory that resolves to /, or a number of days that is not a whole number.",
+     "q": "bash find delete old files safely"
+    },
+    {
+     "id": "do-sh-env-check",
+     "kind": "coding",
+     "title": "Check an environment file before a deploy",
+     "difficulty": "Medium",
+     "language": "Bash",
+     "focus": "Write a script that takes two files: a list of required variable names, one per line, and an environment file with NAME=value lines. In both, skip blank lines and lines that start with #. Print missing NAME for a required name that is absent, empty NAME for a required name with nothing after the equals sign, and duplicate NAME for any name defined more than once, where the last definition counts; print the lines sorted as text, byte by byte. Exit with 0 when nothing was printed, 1 when something was, 2 when a file cannot be read. Never print a value and never run the environment file as code.",
+     "q": "bash parse env file safely"
+    },
+    {
+     "id": "do-sh-wait-healthy",
+     "kind": "coding",
+     "title": "Wait until a service is healthy",
+     "difficulty": "Medium",
+     "language": "Bash",
+     "focus": "Write a script that takes a URL and a timeout in whole seconds, and requests the URL with curl until it answers with a status from 200 to 299. After a failed attempt wait 1, 2, 4 and then always 8 seconds. One request may take at most 5 seconds, and no request or wait runs past the timeout, counted from the start. Write one line per attempt to standard error with its number and status, 000 when there was no answer. Exit with 0 as soon as the service is healthy, 1 at the timeout, 2 for wrong arguments.",
+     "q": "bash wait for service health check curl retry"
+    },
+    {
+     "id": "do-sh-single-run",
+     "kind": "coding",
+     "title": "Run a job only once at a time",
+     "difficulty": "Medium",
+     "language": "Bash",
+     "focus": "Write a script that takes a lock file and a command with its arguments, and runs the command only when no other run holds the same lock file. When the lock is taken, print already running to standard error and exit with 75 at once, without waiting. Otherwise pass the arguments on unchanged and return the exit code of the command; fewer than two arguments exit with 2. The lock must be free again after a crash or a kill, so use flock on Linux, and explain why a file that only holds a process id has a race.",
+     "q": "bash flock prevent overlapping cron jobs"
+    },
+    {
+     "id": "do-sh-release",
+     "kind": "coding",
+     "title": "Switch releases with a symbolic link",
+     "difficulty": "Medium",
+     "language": "Bash",
+     "focus": "Write a script with two commands for the folder in the variable BASE. The command deploy takes a tar.gz archive, unpacks it into releases/ under the UTC time as YYYYMMDDHHMMSS, points the link current to it in one atomic step, and then deletes all but the five newest releases, never the one current points to. When unpacking fails, current stays as it was and the unfinished folder is removed. When a release of the same second already exists, deploy changes nothing and exits with 1. The command rollback points current to the release just before the present one by name, and exits with 1 when there is none.",
+     "q": "atomic symlink deployment bash rollback"
+    },
+    {
+     "id": "do-sh-run-all",
+     "kind": "coding",
+     "title": "Run a command on many hosts in parallel",
+     "difficulty": "Hard",
+     "language": "Bash",
+     "focus": "Write a script that takes a file with one host per line, a limit and a command, and runs the command over ssh on every host, at most that many at the same time. Use ssh in batch mode with a connection timeout of 10 seconds, and write the output and errors of each host to logs/HOST.log, with its name in place of HOST. When all are done, print one line per host in the order of the file: its name and OK, or its name, FAILED and the exit code. A failed host never stops the others; exit with 0 only when every host succeeded, otherwise with 1.",
+     "q": "bash run ssh commands in parallel"
+    }
+   ]
+  },
+  {
+   "id": "do-automation-tasks",
+   "name": "Automation tasks",
+   "items": [
+    {
+     "id": "do-au-error-rate",
+     "kind": "coding",
+     "title": "Error rate per minute from log lines",
+     "difficulty": "Easy",
+     "focus": "Write a function that takes log lines in time order, each with a UTC time, a status code and a duration in milliseconds, such as: 2026-03-01T10:15:42Z 200 123. Return one record per minute with the minute, written as 2026-03-01T10:15Z, the number of requests and the error rate, where an error is a status from 500 to 599 and the rate is rounded to four decimals. Minutes without lines between the first and the last appear with 0 requests and rate 0. Skip lines in any other format and return how many were skipped. Read the lines once and never hold them all in memory.",
+     "q": "parse log file error rate per minute"
+    },
+    {
+     "id": "do-au-config-merge",
+     "kind": "coding",
+     "title": "Merge layered configuration",
+     "difficulty": "Medium",
+     "focus": "Write a function that takes a list of nested maps, from the lowest to the highest priority, a map of environment variables and a prefix, and returns one merged map. Maps merge key by key at any depth, any other value, lists included, replaces the lower one, and null removes the key. After that, a variable such as APP__DB__PORT with the prefix APP sets db.port: split the name at double underscores, write the parts in lower case, keep the value as text, and create or replace whatever is not a map on the way. Apply the variables in the order of their names, sorted as text, so that APP__DB__PORT comes after APP__DB and replaces a plain value there. Ignore variables without the prefix and never change the inputs.",
+     "q": "deep merge configuration environment override"
+    },
+    {
+     "id": "do-au-retry",
+     "kind": "coding",
+     "title": "Retry with backoff and jitter",
+     "difficulty": "Medium",
+     "focus": "Write a function retry with these parameters: an operation, a check that says whether an error is temporary, the number of attempts, a base and a cap in seconds, a sleep function that takes seconds, and a random function that takes nothing and returns a number from 0 up to, but not including, 1. Raise an error before the first call when the number of attempts is below 1. Call the operation until it succeeds, at most that many times, and return its result. Before retry number n, counted from 1, sleep one random number times the smaller of two values: the cap, and the base times 2 to the power n minus 1. Raise an error that is not temporary at once, and the last error after the last attempt. A test must run without real waiting.",
+     "q": "exponential backoff with jitter"
+    },
+    {
+     "id": "do-au-desired-state",
+     "kind": "coding",
+     "title": "Compare desired and actual state",
+     "difficulty": "Medium",
+     "focus": "Write a function plan that takes the desired and the actual resources, both maps from a name to a map of attributes, and a set of protected names. Return four lists sorted by name: names to create, names to update with each changed attribute and its old and new value, names to delete, and names that would be deleted but are protected. A missing attribute is the same as one with the value null: an attribute with a value on one side only counts as changed, with null for the other side, and null on one side and missing on the other is no change. Never change the inputs. Applying the plan and planning again gives three empty lists and the same protected ones.",
+     "q": "desired state reconciliation loop"
+    },
+    {
+     "id": "do-au-start-order",
+     "kind": "coding",
+     "title": "Start services in the right order",
+     "difficulty": "Medium",
+     "focus": "Write a function that takes a map from each service to the list of services it depends on, and returns a list of waves. A wave holds every service whose dependencies are all in earlier waves and that is in no earlier wave itself, sorted by name. A dependency that is not a key of the map raises an error with its name, and a circle raises an error that shows one circle in order, such as a -> b -> a. Apart from the sorting it must run in linear time for 10,000 services with 50,000 dependencies, without deep recursion.",
+     "q": "topological sort dependency levels cycle detection"
+    },
+    {
+     "id": "do-au-health-checks",
+     "kind": "coding",
+     "title": "Check many endpoints at once",
+     "difficulty": "Medium",
+     "focus": "Write a function that takes a list of URLs, the number of checks that may run at the same time, a timeout in seconds, and a function that fetches one URL within the timeout and returns a status code or raises an error. Return one result per URL in the order of the input: the URL, up for a status from 200 to 399 and down for anything else or an error, and the duration in milliseconds. A slow or failing URL never stops the others, the limit is never passed, and a URL that is in the list twice is fetched once.",
+     "q": "concurrent health checks limit concurrency"
+    },
+    {
+     "id": "do-au-subnets",
+     "kind": "coding",
+     "title": "Split an address block into subnets",
+     "difficulty": "Hard",
+     "focus": "Write a function that takes an IPv4 block, such as 10.0.0.0/16, and a list of names with the number of hosts each one needs, at least 1. Return a map from each name to its subnet in the same notation. A subnet is the smallest power of two that holds the hosts plus the network and the broadcast address. Place the largest subnets first and equal sizes in the order of the input, each at the lowest free address. Raise an error that names the first subnet that does not fit. Do not use a ready-made IP address library.",
+     "q": "subnetting VLSM explained"
+    }
+   ]
+  },
+  {
+   "id": "do-azure",
+   "name": "Azure",
+   "technologies": [
+    "Azure",
+    "Microsoft Azure",
+    "AKS"
+   ],
+   "items": [
+    {
+     "id": "do-az-hierarchy",
+     "kind": "concept",
+     "title": "Management groups, subscriptions and resource groups",
+     "focus": "What each level is for, how role assignments and Azure Policy pass down, resource locks and tags, and how to split environments and teams over subscriptions."
+    },
+    {
+     "id": "do-az-identity",
+     "kind": "concept",
+     "title": "Microsoft Entra ID and managed identities",
+     "focus": "Users, groups and service principals, system-assigned and user-assigned managed identities, role assignments with a scope, federated credentials for pipelines, and reading secrets from Key Vault."
+    },
+    {
+     "id": "do-az-networking",
+     "kind": "concept",
+     "title": "Azure networking: from the front door to a private endpoint",
+     "focus": "Virtual networks, subnets and network security groups, hub-and-spoke peering, private endpoints versus service endpoints, and when to pick Load Balancer, Application Gateway, Front Door or Traffic Manager.",
+     "q": "Azure networking virtual network private endpoint"
+    },
+    {
+     "id": "do-az-compute",
+     "kind": "concept",
+     "title": "Compute on Azure: choosing a service",
+     "focus": "Virtual machine scale sets, App Service, Container Apps, AKS and Functions: what you still operate yourself in each, how each scales, and how to defend the choice.",
+     "q": "Azure compute services comparison"
+    },
+    {
+     "id": "do-az-redundancy",
+     "kind": "concept",
+     "title": "Zones, region pairs and data redundancy",
+     "focus": "Availability zones, zone-redundant services, locally, zone and geo-redundant storage, failover groups for Azure SQL, backups, and what is lost when a region fails over.",
+     "q": "Azure availability zones region pairs redundancy"
+    }
+   ]
+  },
+  {
+   "id": "do-infrastructure",
+   "name": "Cloud and platform patterns",
+   "items": [
+    {
+     "id": "do-in-compute",
+     "kind": "concept",
+     "title": "Choosing compute: virtual machines, containers or serverless",
+     "focus": "Control, start time, scaling, cost at low and high load, and operations work of each option, and which workloads belong where.",
+     "q": "virtual machines vs containers vs serverless"
+    },
+    {
+     "id": "do-in-accounts",
+     "kind": "concept",
+     "title": "Accounts, environments and guardrails",
+     "focus": "Why teams and environments get separate cloud accounts, central logging and billing, rules that prevent mistakes versus rules that detect them, and keeping staging close to production.",
+     "q": "cloud landing zone multi account"
+    },
+    {
+     "id": "do-in-networks",
+     "kind": "concept",
+     "title": "Cloud networks: subnets, peering, hubs and VPN",
+     "focus": "Public and private subnets, firewall rules, and how a request reaches a private server. Address plans without overlap, peering versus a central hub, VPN versus a dedicated line to an office or data centre, private endpoints, and control of outgoing traffic.",
+     "q": "cloud network design private subnets hub and spoke peering"
+    },
+    {
+     "id": "do-in-identity",
+     "kind": "concept",
+     "title": "Identity for people and workloads",
+     "focus": "Single sign-on and temporary admin access for people, roles instead of stored keys for workloads, federation from a pipeline to the cloud, and finding and removing unused rights.",
+     "q": "workload identity federation least privilege"
+    },
+    {
+     "id": "do-in-databases",
+     "kind": "concept",
+     "title": "Running databases in production",
+     "focus": "Managed versus self-hosted, failover and what clients see during it, connection pooling, point-in-time restore, version upgrades, and the signals to watch.",
+     "q": "running databases in production failover backups"
+    },
+    {
+     "id": "do-in-platform",
+     "kind": "concept",
+     "title": "Internal platforms and golden paths",
+     "focus": "What a platform team offers, self-service templates, the balance between standards and freedom, treating developers as customers, and measuring whether the platform helps.",
+     "q": "internal developer platform golden path"
+    },
+    {
+     "id": "do-in-cost",
+     "kind": "concept",
+     "title": "Cloud cost and right-sizing",
+     "focus": "Tags and cost per team or request, idle and oversized resources, reserved, on-demand and spot capacity, storage classes, data transfer charges, and cuts that would hurt reliability.",
+     "q": "FinOps cloud cost optimization"
+    }
+   ]
+  },
+  {
+   "id": "do-reliability",
+   "name": "Reliability engineering",
+   "items": [
+    {
+     "id": "do-re-sli",
+     "kind": "concept",
+     "title": "Choosing an SLI that users feel",
+     "focus": "Good events divided by valid events, indicators for a request service, a pipeline and a storage system, measuring at the edge or in the client, and picking a target and a time window.",
+     "q": "how to choose SLI SLO"
+    },
+    {
+     "id": "do-re-burn-rate",
+     "kind": "concept",
+     "title": "Burn rate alerts and the error budget policy",
+     "focus": "What a burn rate of 1 means, alerts that combine a long and a short window, a slow burn versus a fast burn, and what a team stops doing when the budget is gone.",
+     "q": "SLO burn rate alerting error budget policy"
+    },
+    {
+     "id": "do-re-availability-maths",
+     "kind": "concept",
+     "title": "Availability maths with dependencies",
+     "focus": "Services in series and in parallel, why a service is rarely better than its critical dependencies, turning a hard dependency into a soft one, and downtime per month for each target.",
+     "q": "availability calculation serial parallel dependencies"
+    },
+    {
+     "id": "do-re-capacity",
+     "kind": "concept",
+     "title": "Capacity planning and load tests",
+     "focus": "Finding the limit of one instance, headroom for a lost zone, growth and seasonal peaks, realistic load tests, and why latency climbs long before a resource is full.",
+     "q": "capacity planning load testing SRE"
+    },
+    {
+     "id": "do-re-cascading",
+     "kind": "concept",
+     "title": "Cascading failures and load shedding",
+     "focus": "How overload and retry storms spread, retry budgets, deadlines passed along a call chain, bounded queues, dropping less important work first, and restarting a system that cannot get up.",
+     "q": "cascading failures load shedding"
+    },
+    {
+     "id": "do-re-blast-radius",
+     "kind": "concept",
+     "title": "Blast radius: zones, cells and shuffle sharding",
+     "focus": "Limiting how many users one fault or one bad change can reach, independent cells, assigning customers to shards, and splitting accounts, clusters and deployments the same way.",
+     "q": "cell based architecture shuffle sharding"
+    },
+    {
+     "id": "do-re-disaster-recovery",
+     "kind": "concept",
+     "title": "Disaster recovery: RTO, RPO and restore tests",
+     "focus": "Recovery time and recovery point, backup and restore, pilot light, warm standby and active-active with their cost, backups an attacker cannot delete, and practising a restore and a failover.",
+     "q": "disaster recovery RTO RPO strategies"
+    }
+   ]
+  },
+  {
+   "id": "do-design-questions",
+   "name": "Infrastructure design questions",
+   "sections": [
+    "Requirements and SLOs",
+    "Capacity estimate",
+    "Architecture",
+    "Failure modes and recovery",
+    "Rollout and monitoring",
+    "Security and cost"
+   ],
+   "items": [
+    {
+     "id": "do-dq-web-hosting",
+     "kind": "design",
+     "title": "Design the hosting of a highly available web app",
+     "focus": "Three zones, traffic entry, stateless app servers, database failover, sessions and files, deploys without downtime, loss of one zone.",
+     "q": "highly available web application architecture"
+    },
+    {
+     "id": "do-dq-traffic-spike",
+     "kind": "design",
+     "title": "Design for a sudden traffic spike",
+     "focus": "A ticket sale with fifty times the normal load within a minute: capacity warmed up in advance, limits of autoscaling, caching, a waiting room, protecting the database, scaling down.",
+     "q": "design for traffic spikes autoscaling"
+    },
+    {
+     "id": "do-dq-logging",
+     "kind": "design",
+     "title": "Design a central logging platform",
+     "focus": "Collection from every host and container, buffering, parsing, index or object storage, retention, personal data in logs, one noisy service, cost.",
+     "q": "design centralized logging system"
+    },
+    {
+     "id": "do-dq-metrics",
+     "kind": "design",
+     "title": "Design a metrics and alerting system",
+     "focus": "Pull or push, time-series storage, cardinality limits, downsampling, alert evaluation, notification routing, monitoring the monitoring itself.",
+     "q": "design metrics monitoring and alerting system"
+    },
+    {
+     "id": "do-dq-ci-cd",
+     "kind": "design",
+     "title": "Design a CI/CD platform for 100 teams",
+     "focus": "Isolated build runners, a shared cache, an artifact store, pipeline templates, secrets without stored keys, queue time at peak hours, deploy permissions and an audit trail.",
+     "q": "design CI/CD platform"
+    },
+    {
+     "id": "do-dq-kubernetes-platform",
+     "kind": "design",
+     "title": "Design a shared Kubernetes platform",
+     "focus": "One cluster or many, tenant isolation, quotas, a shared entry point, network policy, delivery from Git, upgrades without downtime, onboarding a new team.",
+     "q": "multi tenant Kubernetes platform design"
+    },
+    {
+     "id": "do-dq-secrets",
+     "kind": "design",
+     "title": "Design a secrets management service",
+     "focus": "Storage with envelope encryption, proving who is asking, short-lived credentials, rotation, caching when the service is down, audit log, access in an emergency.",
+     "q": "design secrets management system"
+    },
+    {
+     "id": "do-dq-second-region",
+     "kind": "design",
+     "title": "Design failover to a second region",
+     "focus": "Recovery targets, data replication and its lag, moving traffic, deciding when to fail over, avoiding two writers, returning to the first region, regular practice.",
+     "q": "multi region failover architecture"
+    },
+    {
+     "id": "do-dq-cloud-migration",
+     "kind": "design",
+     "title": "Design a move from a data centre to the cloud",
+     "focus": "Inventory and dependencies, rehost or rebuild for each system, a network link between both sides, database replication and cutover, waves, a way back, running cost.",
+     "q": "data center to cloud migration strategy"
+    }
+   ]
+  },
+  {
+   "id": "do-linux",
+   "name": "Linux",
+   "items": [
+    {
+     "id": "do-li-processes",
+     "kind": "concept",
+     "title": "Processes, threads and signals",
+     "focus": "How a process starts with fork and exec, process states, zombies and orphans, SIGTERM versus SIGKILL, exit codes, and why the first process of a container must handle signals.",
+     "q": "Linux processes signals zombie"
+    },
+    {
+     "id": "do-li-permissions",
+     "kind": "concept",
+     "title": "Permissions, sudo and capabilities",
+     "focus": "Owner, group and other, the setuid and sticky bits, umask, sudo rules, Linux capabilities instead of full root, and what SELinux and AppArmor add.",
+     "q": "Linux permissions sudo capabilities"
+    },
+    {
+     "id": "do-li-filesystems",
+     "kind": "concept",
+     "title": "Filesystems, inodes and open files",
+     "focus": "Inodes, hard and symbolic links, a disk that is full while space seems free, deleted files that a process keeps open, file descriptor limits, and mount options.",
+     "q": "Linux inodes file descriptors disk full"
+    },
+    {
+     "id": "do-li-memory",
+     "kind": "concept",
+     "title": "Memory, page cache and the OOM killer",
+     "focus": "Virtual versus resident memory, what free and available mean, the page cache, swap, how the kernel picks a process to kill, and the same limit inside a container.",
+     "q": "Linux memory page cache OOM killer"
+    },
+    {
+     "id": "do-li-cpu",
+     "kind": "concept",
+     "title": "CPU use and load average",
+     "focus": "User, system, waiting and steal time, what the load average counts on Linux, comparing it with the number of cores, and throttling under a CPU limit.",
+     "q": "Linux load average explained"
+    },
+    {
+     "id": "do-li-systemd",
+     "kind": "concept",
+     "title": "Boot, systemd and logs",
+     "focus": "From firmware and boot loader to the kernel and systemd, unit files and dependencies, restart rules, timers instead of cron, and reading the journal after a failed start.",
+     "q": "Linux boot process systemd journalctl"
+    },
+    {
+     "id": "do-li-namespaces",
+     "kind": "concept",
+     "title": "Namespaces and cgroups",
+     "focus": "How Linux builds a container out of process, network, mount and user namespaces, CPU and memory limits with cgroups, and what a container does not isolate.",
+     "q": "Linux namespaces cgroups containers"
+    },
+    {
+     "id": "do-li-slow-server",
+     "kind": "concept",
+     "title": "Finding out why a server is slow",
+     "focus": "A fixed order from uptime, top, vmstat, iostat and ss to strace, checking utilisation, saturation and errors of CPU, memory, disk and network, and naming the bottleneck before changing anything.",
+     "q": "Linux performance troubleshooting"
+    }
+   ]
+  },
+  {
+   "id": "do-networking",
+   "name": "Networking",
+   "items": [
+    {
+     "id": "do-ne-open-url",
+     "kind": "concept",
+     "title": "What happens when you open a URL",
+     "focus": "DNS lookup, TCP connection, TLS handshake, the HTTP request through load balancer and proxy to the app and back, and where each step can fail or be cached."
+    },
+    {
+     "id": "do-ne-subnets",
+     "kind": "concept",
+     "title": "Subnets, routing and NAT",
+     "focus": "CIDR sizes in your head, private ranges, the default gateway, the most specific route wins, address translation for outgoing traffic, and trouble with packet size.",
+     "q": "subnetting routing NAT explained"
+    },
+    {
+     "id": "do-ne-tcp",
+     "kind": "concept",
+     "title": "TCP: handshake, states and resets",
+     "focus": "The handshake and the close, TIME_WAIT and CLOSE_WAIT, retransmission, a full accept queue, running out of ports, keepalive, and when UDP fits better.",
+     "q": "TCP connection states TIME_WAIT CLOSE_WAIT"
+    },
+    {
+     "id": "do-ne-dns",
+     "kind": "concept",
+     "title": "DNS in depth",
+     "focus": "Recursive and authoritative servers, the record types, TTL and negative caching, moving a service to a new address without downtime, and DNS problems inside containers.",
+     "q": "DNS explained in depth"
+    },
+    {
+     "id": "do-ne-tls",
+     "kind": "concept",
+     "title": "TLS and certificates",
+     "focus": "What the handshake agrees on, the chain of trust, server name indication, automatic renewal with ACME, mutual TLS between services, and finding an expired or incomplete chain.",
+     "q": "TLS handshake certificates explained"
+    },
+    {
+     "id": "do-ne-gateway-errors",
+     "kind": "concept",
+     "title": "Reverse proxies and 502, 503 and 504 errors",
+     "focus": "What each error says about the server behind the proxy, timeouts that must fit together along the chain, reused connections that were just closed, client address headers, and draining connections on a deploy.",
+     "q": "502 503 504 reverse proxy troubleshooting"
+    },
+    {
+     "id": "do-ne-debugging",
+     "kind": "concept",
+     "title": "Debugging a network path",
+     "focus": "Refused versus timed out, going layer by layer with dig, curl, ss, traceroute and tcpdump, checking both ends, and telling a firewall from a dead service.",
+     "q": "network troubleshooting dig curl tcpdump"
+    }
+   ]
+  },
+  {
+   "id": "do-kubernetes",
+   "name": "Kubernetes in depth",
+   "technologies": [
+    "Kubernetes",
+    "K8s",
+    "Helm",
+    "Argo CD",
+    "OpenShift",
+    "EKS",
+    "AKS",
+    "GKE"
+   ],
+   "items": [
+    {
+     "id": "do-ku-control-plane",
+     "kind": "concept",
+     "title": "Control plane and reconciliation",
+     "focus": "The API server, etcd, the scheduler, controllers and the kubelet, the path of one kubectl apply, and what keeps running while the control plane is down.",
+     "q": "Kubernetes control plane architecture"
+    },
+    {
+     "id": "do-ku-scheduling",
+     "kind": "concept",
+     "title": "Scheduling: requests, affinity and taints",
+     "focus": "How the scheduler filters and scores nodes, quality of service classes, node and pod affinity, spreading over zones, taints and tolerations, and priority with preemption.",
+     "q": "Kubernetes scheduling affinity taints"
+    },
+    {
+     "id": "do-ku-networking",
+     "kind": "concept",
+     "title": "Cluster networking and network policies",
+     "focus": "Pod addresses and the network plugin, how a Service reaches its pods, cluster DNS, Ingress versus the Gateway API now that the ingress-nginx controller is retired, default-deny policies, and when a service mesh is worth its cost.",
+     "q": "Kubernetes networking explained CNI network policy"
+    },
+    {
+     "id": "do-ku-storage",
+     "kind": "concept",
+     "title": "StatefulSets and persistent volumes",
+     "focus": "Stable names and ordered starts, claims, volumes and storage classes, access modes, volumes tied to one zone, and when a managed database is the better answer.",
+     "q": "Kubernetes StatefulSet persistent volume"
+    },
+    {
+     "id": "do-ku-security",
+     "kind": "concept",
+     "title": "RBAC, service accounts and pod security",
+     "focus": "Roles and bindings, tokens of service accounts, running without root, the Pod Security Standards, admission policies, and why a Secret is only encoded unless encryption is set up.",
+     "q": "Kubernetes RBAC pod security"
+    },
+    {
+     "id": "do-ku-debugging",
+     "kind": "concept",
+     "title": "Debugging a pod that does not start",
+     "focus": "Pending, ImagePullBackOff, CrashLoopBackOff, OOMKilled and failing probes, in the order describe, events, logs of the previous container and an ephemeral debug container.",
+     "q": "Kubernetes troubleshooting CrashLoopBackOff"
+    },
+    {
+     "id": "do-ku-packaging",
+     "kind": "concept",
+     "title": "Helm, Kustomize and operators",
+     "focus": "Charts, values and releases, overlays without templates, custom resources and the controllers behind them, and choosing between the three.",
+     "q": "Helm vs Kustomize Kubernetes operators"
+    },
+    {
+     "id": "do-ku-upgrades",
+     "kind": "concept",
+     "title": "Cluster upgrades and disruption budgets",
+     "focus": "The order of control plane and nodes, allowed version differences, removed API versions, draining nodes, pod disruption budgets that block a drain, and replacing node pools.",
+     "q": "Kubernetes cluster upgrade pod disruption budget"
+    }
+   ]
+  },
+  {
+   "id": "do-terraform",
+   "name": "Terraform",
+   "technologies": [
+    "Terraform",
+    "OpenTofu"
+   ],
+   "items": [
+    {
+     "id": "do-te-plan",
+     "kind": "concept",
+     "title": "Plan, apply and the resource graph",
+     "focus": "Configuration, state and the real world, how providers and dependencies set the order, reading a plan, values known only after apply, and changes that force a replacement.",
+     "q": "Terraform plan apply explained"
+    },
+    {
+     "id": "do-te-state",
+     "kind": "concept",
+     "title": "State: remote storage, locking and secrets",
+     "focus": "What the state file holds, why it needs a shared place, a lock and versions, secrets inside it, who may read it, and recovering from a stuck lock or a lost state.",
+     "q": "Terraform remote state locking"
+    },
+    {
+     "id": "do-te-modules",
+     "kind": "concept",
+     "title": "Modules and environments",
+     "focus": "Inputs, outputs and pinned module versions, one folder per environment versus workspaces, and splitting the state so that one mistake reaches less.",
+     "q": "Terraform modules environments workspaces"
+    },
+    {
+     "id": "do-te-lifecycle",
+     "kind": "concept",
+     "title": "count, for_each and lifecycle rules",
+     "focus": "Why removing an entry from a counted list changes its neighbours, stable keys with for_each, and create_before_destroy, prevent_destroy and ignore_changes with their risks.",
+     "q": "Terraform count vs for_each lifecycle"
+    },
+    {
+     "id": "do-te-drift",
+     "kind": "concept",
+     "title": "Drift, imports and refactoring",
+     "focus": "Finding changes made by hand, import blocks for existing resources, moved blocks for renames, taking a resource out of the state without destroying it, and doing this safely in a team.",
+     "q": "Terraform drift import moved block"
+    }
+   ]
+  },
+  {
+   "id": "do-delivery",
+   "name": "Delivery and configuration",
+   "items": [
+    {
+     "id": "do-de-git",
+     "kind": "concept",
+     "title": "Git: merge, rebase and undoing mistakes",
+     "focus": "What a commit and a branch are, merge versus rebase and why shared history is not rewritten, revert versus reset, getting a lost commit back with the reflog, and finding the commit that broke something with bisect.",
+     "q": "git merge vs rebase revert reset reflog bisect"
+    },
+    {
+     "id": "do-de-pipeline",
+     "kind": "concept",
+     "title": "Pipeline design: build once, promote everywhere",
+     "focus": "Fast checks first, caching and parallel jobs, one versioned artifact for all environments, configuration kept outside it, approvals, and pipelines that people trust.",
+     "q": "CI/CD pipeline best practices build once deploy many"
+    },
+    {
+     "id": "do-de-branching",
+     "kind": "concept",
+     "title": "Trunk-based development and release branches",
+     "focus": "Short-lived branches, feature flags, release tags and hotfixes, long-lived branches and their merge cost, and one repository versus many.",
+     "q": "trunk based development vs gitflow"
+    },
+    {
+     "id": "do-de-iac",
+     "kind": "concept",
+     "title": "Infrastructure as code and configuration management",
+     "focus": "Declarative versus imperative tools, why a second run must change nothing, finding drift, and testing a change before production. Changing running servers with a tool such as Ansible versus replacing them with a new image, and patching a large fleet.",
+     "q": "infrastructure as code configuration management immutable infrastructure"
+    },
+    {
+     "id": "do-de-gitops",
+     "kind": "concept",
+     "title": "GitOps: Git as the source of truth",
+     "focus": "A controller in the cluster that pulls and corrects, compared with a pipeline that pushes, separate repositories for code and configuration, rollback by revert, and handling secrets.",
+     "q": "GitOps explained"
+    },
+    {
+     "id": "do-de-supply-chain",
+     "kind": "concept",
+     "title": "Securing the software supply chain",
+     "focus": "Pinned dependencies, scanning and which findings to fix first, a software bill of materials, signed images with proof of origin, isolated builds, and the first hour after a package turns out to be malicious."
+    }
+   ]
+  },
+  {
+   "id": "do-operations",
+   "name": "Monitoring and incidents",
+   "items": [
+    {
+     "id": "do-op-golden-signals",
+     "kind": "concept",
+     "title": "Golden signals, RED and USE",
+     "focus": "Latency, traffic, errors and saturation, rate, errors and duration for services, utilisation, saturation and errors for resources, and which to look at first.",
+     "q": "four golden signals RED USE method"
+    },
+    {
+     "id": "do-op-percentiles",
+     "kind": "concept",
+     "title": "Metric types, percentiles and cardinality",
+     "focus": "Counters, gauges and histograms, why averages hide slow requests, why percentiles of several servers cannot be averaged, and how one label can multiply the number of series.",
+     "q": "metrics percentiles histogram cardinality"
+    },
+    {
+     "id": "do-op-paging",
+     "kind": "concept",
+     "title": "Paging alerts, on-call load and toil",
+     "focus": "Paging on symptoms that users feel and filing tickets for the rest, runbooks, alert fatigue, a fair rotation, measuring repeated manual work, and choosing what to automate first.",
+     "q": "SRE alerting on-call toil"
+    },
+    {
+     "id": "do-op-scenario",
+     "kind": "concept",
+     "title": "Working through an outage aloud",
+     "focus": "The troubleshooting round: ask what users see, look for recent changes, halve the request path, test one idea at a time, stop the damage before finding the cause, and say each step aloud.",
+     "q": "SRE troubleshooting interview"
+    },
+    {
+     "id": "do-op-incident",
+     "kind": "concept",
+     "title": "Running an incident",
+     "focus": "Severity levels, the roles of commander, communication and operations, reducing the damage first, updates at a fixed rhythm, handing over, and closing the incident.",
+     "q": "incident management incident commander"
+    },
+    {
+     "id": "do-op-postmortem",
+     "kind": "concept",
+     "title": "Blameless postmortems",
+     "focus": "A timeline, several contributing causes instead of one culprit, what went well, actions with an owner and a date, and how blame hides information."
+    },
+    {
+     "id": "do-op-outage-story",
+     "kind": "concept",
+     "title": "Tell me about an outage you handled",
+     "focus": "Choosing a real incident, your own part in it, the timeline in two minutes, impact in numbers, what changed afterwards, and honest answers about your own mistake.",
+     "q": "tell me about an outage SRE interview"
+    }
+   ]
+  },
+  {
+   "id": "do-prometheus",
+   "name": "Prometheus and Grafana",
+   "technologies": [
+    "Prometheus",
+    "Grafana",
+    "PromQL",
+    "Alertmanager"
+   ],
+   "items": [
+    {
+     "id": "do-pr-pull",
+     "kind": "concept",
+     "title": "Scraping, exporters and service discovery",
+     "focus": "The pull model and its limits, the metrics endpoint, exporters for systems you did not write, finding targets, the up metric, and the Pushgateway for short batch jobs.",
+     "q": "Prometheus architecture exporters service discovery"
+    },
+    {
+     "id": "do-pr-promql",
+     "kind": "concept",
+     "title": "PromQL: rate, sum and by",
+     "focus": "Instant and range vectors, rate versus increase, counter resets, taking the rate before the sum, a window of at least four scrape intervals, and writing an error ratio.",
+     "q": "PromQL rate sum by tutorial"
+    },
+    {
+     "id": "do-pr-histograms",
+     "kind": "concept",
+     "title": "Histograms and percentiles in PromQL",
+     "focus": "Buckets, histogram_quantile over summed buckets, the error that wide buckets cause, summaries versus histograms, and what native histograms change.",
+     "q": "Prometheus histogram_quantile explained"
+    },
+    {
+     "id": "do-pr-alerting",
+     "kind": "concept",
+     "title": "Recording rules, alerts and Alertmanager",
+     "focus": "Precomputed queries, the for clause, labels and routes, grouping, inhibition and silences, and an alert that always fires to prove that alerting works.",
+     "q": "Prometheus alerting rules Alertmanager"
+    },
+    {
+     "id": "do-pr-scaling",
+     "kind": "concept",
+     "title": "Scaling Prometheus: cardinality and long-term storage",
+     "focus": "Finding and dropping expensive labels, two identical servers for availability, federation, remote write, and long-term storage with a system such as Thanos or Mimir.",
+     "q": "scaling Prometheus Thanos Mimir cardinality"
+    },
+    {
+     "id": "do-pr-dashboards",
+     "kind": "concept",
+     "title": "Grafana dashboards that answer a question",
+     "focus": "From the symptoms users feel at the top to causes below, variables, comparing with last week, marking deployments, keeping dashboards in Git, and avoiding a wall of graphs.",
+     "q": "Grafana dashboard best practices"
+    }
+   ]
+  }
+ ]
+}

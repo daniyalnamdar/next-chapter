@@ -1,0 +1,19 @@
+{
+  "English": ["developer", "engineer", "programmer", "architect", "analyst", "scientist", "specialist", "consultant", "lead", "head"],
+  "Turkish": ["geliştirici", "geliştiricisi", "yazılımcı", "programcı", "mühendis", "mühendisi", "uzman", "uzmanı", "mimar", "mimarı",
+              "analist", "analisti", "danışman", "danışmanı", "lider", "lideri"],
+  "German": ["entwickler", "entwicklerin", "softwareentwickler", "softwareentwicklerin", "programmierer", "programmiererin",
+             "ingenieur", "ingenieurin", "architekt", "architektin", "analyst", "analystin", "wissenschaftler", "wissenschaftlerin",
+             "spezialist", "spezialistin", "berater", "beraterin", "leiter", "leiterin"],
+  "French": ["développeur", "développeuse", "programmeur", "programmeuse", "ingénieur", "ingénieure", "architecte", "analyste",
+             "spécialiste", "consultant", "consultante", "responsable"],
+  "Spanish": ["desarrollador", "desarrolladora", "programador", "programadora", "ingeniero", "ingeniera", "arquitecto", "arquitecta",
+              "analista", "científico", "científica", "especialista", "consultor", "consultora", "líder", "responsable"],
+  "Portuguese": ["desenvolvedor", "desenvolvedora", "programador", "programadora", "engenheiro", "engenheira", "arquiteto", "arquiteta",
+                 "analista", "cientista", "especialista", "consultor", "consultora", "líder", "responsável"],
+  "Italian": ["sviluppatore", "sviluppatrice", "programmatore", "programmatrice", "ingegnere", "architetto", "analista", "specialista",
+              "consulente", "responsabile"],
+  "Dutch": ["ontwikkelaar", "softwareontwikkelaar", "programmeur", "ingenieur", "architect", "analist", "specialist", "consultant"],
+  "Polish": ["programista", "programistka", "deweloper", "deweloperka", "inżynier", "architekt", "analityk", "analityczka",
+             "specjalista", "specjalistka", "konsultant", "konsultantka", "lider", "liderka"]
+}

@@ -1,0 +1,850 @@
+{
+ "roles": {
+  "frontend": [
+   "frontend-coding",
+   "frontend-design",
+   "frontend-craft"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "frontend-coding",
+   "name": "Frontend coding",
+   "blurb": "JavaScript helpers and components built from scratch, plus the problem patterns that frontend rounds use.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "fe-js-tasks",
+    "arrays-hashing",
+    "fe-ui-tasks",
+    "two-pointers",
+    "sliding-window",
+    "stack",
+    "binary-search",
+    "trees",
+    "graphs"
+   ]
+  },
+  {
+   "id": "frontend-design",
+   "name": "Frontend system design",
+   "blurb": "How large web apps are built, then full design questions about pages and components.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "fe-architecture",
+    "fe-designs"
+   ]
+  },
+  {
+   "id": "frontend-craft",
+   "name": "Frontend craft",
+   "blurb": "Interview basics, HTML and CSS, JavaScript, TypeScript, your framework, the browser, web, accessibility and testing.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "interview-basics",
+    "fe-html-css",
+    "fe-javascript",
+    "fe-typescript",
+    "fe-react",
+    "fe-angular",
+    "fe-vue",
+    "fe-svelte",
+    "fe-browser",
+    "web",
+    "fe-accessibility",
+    "testing",
+    "fe-testing"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "fe-js-tasks",
+   "name": "JavaScript building blocks",
+   "items": [
+    {
+     "id": "fe-highlight-matches",
+     "kind": "coding",
+     "title": "Highlight search matches",
+     "difficulty": "Easy",
+     "focus": "Write highlight(text, query), which returns the text as a list of parts in order, each an object with the fields text and match, where match is true or false. Every non-overlapping occurrence of query is a match, found from left to right and ignoring case, and a part keeps the original letters. The parts joined together give the text back and no part is empty. An empty text gives an empty list, and an empty query gives one part that is no match. A dot or a bracket in query is a plain character, not a pattern.",
+     "language": "JavaScript",
+     "q": "JavaScript highlight search text"
+    },
+    {
+     "id": "fe-promise-all",
+     "kind": "coding",
+     "title": "Promise.all from scratch",
+     "difficulty": "Medium",
+     "focus": "Write promiseAll(values) without Promise.all, allSettled, any or race. values is any iterable of promises, other objects with a then method, and plain values. The returned promise resolves to an array of the results in the order of values, whatever the order in which they arrive. It rejects with the reason of the first one that rejects, does not wait for the rest, and later rejections cause no unhandled rejection. An empty iterable resolves to an empty array.",
+     "language": "JavaScript",
+     "q": "implement Promise.all JavaScript"
+    },
+    {
+     "id": "fe-debounce",
+     "kind": "coding",
+     "title": "Debounce and throttle",
+     "difficulty": "Medium",
+     "focus": "Write debounce(fn, wait) and throttle(fn, wait) with only setTimeout and clearTimeout. Both return a function that passes its this value and its arguments on to fn. The debounced function calls fn once, wait milliseconds after the last call, with the arguments of that call. Its cancel() drops a waiting call, and its flush() makes a waiting call at once and returns the result, or returns undefined without calling fn when nothing waits. The throttled function calls fn at once and then starts a pause of wait milliseconds. Calls during the pause do not run, but the last of them runs when the pause ends and starts a new pause. After a pause without calls, the next call runs at once again.",
+     "language": "JavaScript",
+     "q": "JavaScript debounce throttle from scratch"
+    },
+    {
+     "id": "fe-deep-clone",
+     "kind": "coding",
+     "title": "Deep clone with cycles",
+     "difficulty": "Medium",
+     "focus": "Write deepClone(value) without structuredClone and without JSON. Copy plain objects, arrays, Date, Map and Set at any depth, including the keys of a Map, and return primitives and functions as they are. An object that appears twice in the input, or that points back to itself, becomes one shared copy in the result. Copy only own enumerable string keys, and throw a TypeError for any other kind of object, such as a class instance.",
+     "language": "JavaScript",
+     "q": "JavaScript deep clone circular references"
+    },
+    {
+     "id": "fe-map-limit",
+     "kind": "coding",
+     "title": "Map with a concurrency limit",
+     "difficulty": "Medium",
+     "focus": "Write mapLimit(items, limit, worker), where worker(item, index) returns a promise. At most limit workers run at the same time, the next one starts as soon as one finishes, and the returned promise resolves to the results in the order of items. On the first rejection it rejects with that error and starts no further worker. An empty list resolves to an empty list, and limit is a whole number of at least 1.",
+     "language": "JavaScript",
+     "q": "JavaScript limit concurrent promises"
+    },
+    {
+     "id": "fe-take-latest",
+     "kind": "coding",
+     "title": "Latest request wins",
+     "difficulty": "Medium",
+     "focus": "Write takeLatest(task), where task(signal, ...args) returns a promise and signal is an AbortSignal. The returned function starts task at once and aborts the signal of the previous call if that call has not settled yet. Only the newest call may settle with the outcome of its task. A replaced call rejects with an error named AbortError as soon as it is replaced, even when its task ignores the signal.",
+     "language": "JavaScript",
+     "q": "JavaScript AbortController race condition fetch"
+    },
+    {
+     "id": "fe-observable-store",
+     "kind": "coding",
+     "title": "Observable store with selectors",
+     "difficulty": "Medium",
+     "focus": "Write createStore(initialState) with getState(), setState(update) and subscribe(selector, listener). update is an object, or a function from the current state to an object, and its keys are merged one level deep into a new state object. After setState a round of listeners runs in the order they subscribed: a listener is called only when the value of its selector changed by Object.is, and it gets the new and the previous value. setState inside a listener changes the state at once, but its round starts only after the current round has ended: when the first of two listeners answers a change from 0 to 1 by setting 2, the second one gets 0 to 1 and then 1 to 2. subscribe returns a function that unsubscribes. A listener that was unsubscribed during a round is not called any more, and no other listener is skipped.",
+     "language": "JavaScript",
+     "q": "build a state management store JavaScript"
+    },
+    {
+     "id": "fe-typed-emitter",
+     "kind": "coding",
+     "title": "Event emitter with typed events",
+     "difficulty": "Medium",
+     "focus": "Write a class Emitter<Events>, where Events maps each event name to the type of its payload. on(name, listener) returns a function that removes the listener, once(name, listener) removes the listener before its first call, and emit(name, payload) calls the listeners in the order they were added. A listener added during an emit is first called at the next one, and a listener removed during an emit before its turn is not called. An unknown event name or a wrong payload type is a compile error, and the code uses no any.",
+     "language": "TypeScript",
+     "q": "TypeScript typed event emitter"
+    }
+   ]
+  },
+  {
+   "id": "fe-ui-tasks",
+   "name": "Components from scratch",
+   "items": [
+    {
+     "id": "fe-card-grid",
+     "kind": "coding",
+     "title": "Responsive card grid",
+     "difficulty": "Easy",
+     "focus": "Write the CSS for a list with the class grid, in which each item holds an image, a heading, a paragraph and a link. Columns are at least 16rem wide and share the free space, so their number follows the width of the container without a media query. Cards in one row have the same height and the link sits at the bottom of its card. The image fills the width of the card at a ratio of 16 to 9 without distortion. At a width of 320 pixels the page does not scroll sideways.",
+     "language": "CSS",
+     "q": "CSS grid auto-fit minmax cards"
+    },
+    {
+     "id": "fe-tabs",
+     "kind": "coding",
+     "title": "Tabs with keyboard support",
+     "difficulty": "Medium",
+     "focus": "In plain JavaScript and DOM, write createTabs(container, tabs), where a tab has an id, a label and a text. It shows a row of tab buttons and the panel of the selected tab, and starts with the first one. The left and right arrow keys select the neighbouring tab and wrap at the ends, and Home and End select the first and the last. Only the selected tab button is in the Tab key order. Use the roles tablist, tab and tabpanel, and link each tab to its panel.",
+     "language": "JavaScript",
+     "q": "accessible tabs JavaScript"
+    },
+    {
+     "id": "fe-modal",
+     "kind": "coding",
+     "title": "Modal dialog with a focus trap",
+     "difficulty": "Medium",
+     "focus": "In plain JavaScript and DOM, and without the dialog element, write openModal(title, content), where content is an element. The dialog has a close button, takes its accessible name from the title and lies above a backdrop, and the page behind it does not scroll. Focus moves to the first focusable element of the dialog, and Tab and Shift+Tab stay inside it. Escape, the close button and a click on the backdrop close it. Afterwards everything it added is gone and focus is back on the element that had it before.",
+     "language": "JavaScript",
+     "q": "modal focus trap JavaScript"
+    },
+    {
+     "id": "fe-nested-checkboxes",
+     "kind": "coding",
+     "title": "Nested checkboxes",
+     "difficulty": "Medium",
+     "focus": "In plain JavaScript and DOM, write createTree(container, nodes, onChange), where a node has an id, a label and an optional list of children, at any depth. Everything starts unticked. A click on a parent gives everything below it the new value of the parent, and a click on an indeterminate parent ticks everything below it. A parent is ticked when all leaves below it are ticked, and indeterminate when only some are. After each click onChange is called once with the ids of the ticked leaves in the order of the tree.",
+     "language": "JavaScript",
+     "q": "nested checkboxes indeterminate JavaScript"
+    },
+    {
+     "id": "fe-data-table",
+     "kind": "coding",
+     "title": "Table with sorting, filter and pages",
+     "difficulty": "Medium",
+     "focus": "In plain JavaScript and DOM, write createTable(container, columns, rows), where a column has a key and a label, and all values of a column are strings or all are numbers. A click on a column header sorts ascending and the next click descending, with numbers compared by value and strings with localeCompare. Equal rows keep their original order, and aria-sort marks the sorted column. A text box keeps the rows in which any value contains its text, ignoring case. The table shows 10 rows per page with Previous and Next buttons, which are disabled at the ends. Sorting and filtering go back to the first page, an empty result shows \"No results\", and rows is never changed.",
+     "language": "JavaScript",
+     "q": "JavaScript table sort filter pagination"
+    },
+    {
+     "id": "fe-autocomplete-box",
+     "kind": "coding",
+     "title": "Autocomplete box",
+     "difficulty": "Hard",
+     "focus": "In plain JavaScript and DOM, write createAutocomplete(input, search, onSelect), where search(text, signal) returns a promise of up to 8 strings. It searches 250 milliseconds after the last keystroke when the text has at least 2 characters, and never shows an answer to an older text. The up and down arrow keys move through the list and wrap, Enter or a click selects, and Escape closes the list. A selection fills the input, closes the list and calls onSelect once. While it waits it shows \"Searching\", then the list, \"No results\" or \"Search failed\". Follow the ARIA combobox pattern: focus stays in the input and aria-activedescendant names the active option.",
+     "language": "JavaScript",
+     "q": "build autocomplete component JavaScript"
+    },
+    {
+     "id": "fe-virtual-list",
+     "kind": "coding",
+     "title": "Virtual list",
+     "difficulty": "Hard",
+     "focus": "In plain JavaScript and DOM, write createVirtualList(container, options) with count, rowHeight in pixels, and renderRow(index), which returns an element. The container has a fixed height, and its scrollbar behaves as if all rows were in the page, for up to 100,000 rows. The DOM holds only the visible rows plus at most 5 more above and 5 more below, and a row that stays in this range keeps its element while scrolling. The work runs at most once per animation frame. Rows of different heights are out of scope.",
+     "language": "JavaScript",
+     "q": "virtualized list from scratch"
+    }
+   ]
+  },
+  {
+   "id": "fe-architecture",
+   "name": "Frontend architecture",
+   "items": [
+    {
+     "id": "fe-rendering-strategies",
+     "kind": "concept",
+     "title": "Rendering strategies: CSR, SSR, SSG and streaming",
+     "focus": "HTML made in the browser, on the server for each request, or at build time. What hydration costs, how streaming helps, and how to choose for a shop page, a blog and a dashboard.",
+     "q": "CSR vs SSR vs SSG"
+    },
+    {
+     "id": "fe-state",
+     "kind": "concept",
+     "title": "State: local, shared, server and URL",
+     "focus": "The four kinds of state and where each one belongs. When a store helps, why copied state goes out of step, and why filters and tabs belong in the URL.",
+     "q": "frontend state management"
+    },
+    {
+     "id": "fe-data-fetching",
+     "kind": "concept",
+     "title": "Fetching and caching server data",
+     "focus": "Request deduplication, stale-while-revalidate, cache keys and invalidation, request waterfalls, optimistic updates with rollback, and cursor pages in a client cache.",
+     "q": "stale while revalidate data fetching frontend"
+    },
+    {
+     "id": "fe-component-apis",
+     "kind": "concept",
+     "title": "Component APIs and design systems",
+     "focus": "Controlled versus uncontrolled components, composition instead of many props, headless components, design tokens and themes, and how to version and roll out a shared library.",
+     "q": "design system component API"
+    },
+    {
+     "id": "fe-i18n",
+     "kind": "concept",
+     "title": "Internationalisation",
+     "focus": "Messages with plurals and variables, dates and numbers with Intl, right-to-left layouts, text that grows in translation, and loading one language at a time.",
+     "q": "frontend internationalization i18n"
+    },
+    {
+     "id": "fe-csp-third-party",
+     "kind": "concept",
+     "title": "Content Security Policy and third-party scripts",
+     "focus": "What a strict policy with nonces blocks, subresource integrity, sandboxed iframes and postMessage, and what one analytics or chat script costs in speed and risk.",
+     "q": "Content Security Policy explained"
+    },
+    {
+     "id": "fe-micro-frontends",
+     "kind": "concept",
+     "title": "Micro-frontends and monorepos",
+     "focus": "Splitting a large app between teams: packages in one repository versus parts that deploy on their own. Shared dependencies, consistent design, module federation, and when the split is not worth it.",
+     "q": "micro frontends"
+    },
+    {
+     "id": "fe-monitoring-releases",
+     "kind": "concept",
+     "title": "Monitoring and safe releases",
+     "focus": "Error tracking with source maps, speed data from real users, feature flags and gradual rollout, and what happens to open tabs when old files disappear after a deploy.",
+     "q": "frontend monitoring feature flags"
+    }
+   ]
+  },
+  {
+   "id": "fe-designs",
+   "name": "Frontend design questions",
+   "sections": [
+    "Requirements",
+    "Components",
+    "State and data model",
+    "API and data flow",
+    "Performance",
+    "Accessibility and edge cases"
+   ],
+   "items": [
+    {
+     "id": "fe-design-interview",
+     "kind": "concept",
+     "title": "How to run a frontend design interview",
+     "focus": "A repeatable order: requirements, components, state and data, API, performance, accessibility and edge cases. How the round differs from a backend design round and what interviewers score.",
+     "q": "frontend system design interview"
+    },
+    {
+     "id": "fe-design-autocomplete",
+     "kind": "design",
+     "title": "Design an autocomplete search box",
+     "focus": "Debouncing, answers that arrive in the wrong order, a client cache, keyboard and screen-reader use, highlighting, and an API that other teams can reuse.",
+     "q": "frontend system design autocomplete"
+    },
+    {
+     "id": "fe-design-feed",
+     "kind": "design",
+     "title": "Design a news feed page",
+     "focus": "Cursor pages and infinite scroll, a long list that stays fast, optimistic likes, new posts without a jump, image loading, and going back to the same scroll position.",
+     "q": "frontend system design news feed"
+    },
+    {
+     "id": "fe-design-data-grid",
+     "kind": "design",
+     "title": "Design a data grid for 100,000 rows",
+     "focus": "Rows and columns that exist only while visible, sorting and filtering in the browser or on the server, editing cells, selection, fixed columns, and keyboard movement.",
+     "q": "frontend system design data table virtualization"
+    },
+    {
+     "id": "fe-design-checkout-form",
+     "kind": "design",
+     "title": "Design a multi-step checkout form",
+     "focus": "Steps in the URL, validation per field and per step, a saved draft, double submits, errors from the server, hosted card fields, and focus on the first error.",
+     "q": "frontend system design multi step form"
+    },
+    {
+     "id": "fe-design-chat",
+     "kind": "design",
+     "title": "Design a chat window",
+     "focus": "A live connection that comes back after a loss, message states from sending to read, order and duplicates, unread counts, scrolling upwards through history, and drafts.",
+     "q": "frontend system design chat application"
+    },
+    {
+     "id": "fe-design-video-player",
+     "kind": "design",
+     "title": "Design a video player",
+     "focus": "Adaptive streaming in the browser, buffering, player states, custom controls with keyboard support, captions, preview images on the time bar, and measuring stalls.",
+     "q": "frontend system design video player"
+    },
+    {
+     "id": "fe-design-collaborative-editor",
+     "kind": "design",
+     "title": "Design a collaborative document editor",
+     "focus": "The document model, operational transformation versus CRDTs, cursors of other people, undo with several authors, offline edits, and rendering a long document.",
+     "q": "collaborative editor system design CRDT"
+    }
+   ]
+  },
+  {
+   "id": "fe-html-css",
+   "name": "HTML and CSS",
+   "items": [
+    {
+     "id": "fe-semantic-html",
+     "kind": "concept",
+     "title": "Semantic HTML",
+     "focus": "Choosing elements by meaning: landmarks, headings, lists, tables, and buttons versus links. What browsers, search engines and screen readers get from it for free."
+    },
+    {
+     "id": "fe-cascade",
+     "kind": "concept",
+     "title": "Cascade, specificity and layers",
+     "focus": "How the browser picks the winning rule: origin and importance, cascade layers, specificity, then order. Inheritance, :is and :where, and life without !important.",
+     "q": "CSS cascade specificity layers"
+    },
+    {
+     "id": "fe-box-model",
+     "kind": "concept",
+     "title": "Box model, positioning and stacking contexts",
+     "focus": "content-box versus border-box, margin collapse, the position values and their containing blocks, and why an element with a high z-index can still end up behind another.",
+     "q": "CSS box model stacking context"
+    },
+    {
+     "id": "fe-flexbox-grid",
+     "kind": "concept",
+     "title": "Flexbox and Grid",
+     "focus": "One axis versus two, grow, shrink and basis, grid tracks with minmax and auto-fit, subgrid, and which of the two fits a given layout.",
+     "q": "CSS flexbox vs grid"
+    },
+    {
+     "id": "fe-responsive",
+     "kind": "concept",
+     "title": "Responsive design",
+     "focus": "Mobile-first styles, the viewport meta tag, media queries versus container queries, relative units and clamp, and layouts that adapt without a fixed list of devices.",
+     "q": "responsive web design container queries"
+    },
+    {
+     "id": "fe-css-at-scale",
+     "kind": "concept",
+     "title": "Organising CSS in a large app",
+     "focus": "Naming rules, CSS Modules, utility classes, Sass and CSS-in-JS with what each costs. Custom properties for themes, and finding dead styles.",
+     "q": "CSS architecture large applications"
+    }
+   ]
+  },
+  {
+   "id": "fe-javascript",
+   "name": "JavaScript in depth",
+   "items": [
+    {
+     "id": "fe-closures",
+     "kind": "concept",
+     "title": "Scope, closures and hoisting",
+     "focus": "var, let and const, the temporal dead zone, what a closure keeps alive, the classic loop bug, and private state without a class.",
+     "q": "JavaScript closures scope"
+    },
+    {
+     "id": "fe-this-prototypes",
+     "kind": "concept",
+     "title": "this, prototypes and classes",
+     "focus": "The rules that decide this, arrow functions, call, apply and bind, the prototype chain, and what class syntax adds, including private fields.",
+     "q": "JavaScript this keyword prototypes"
+    },
+    {
+     "id": "fe-values-equality",
+     "kind": "concept",
+     "title": "Values, references and equality",
+     "focus": "Primitives versus objects, ==, === and Object.is, coercion surprises and NaN, shallow versus deep copies, and why UI state is replaced instead of changed.",
+     "q": "JavaScript value vs reference equality"
+    },
+    {
+     "id": "fe-event-loop",
+     "kind": "concept",
+     "title": "The event loop",
+     "focus": "Call stack, tasks and microtasks, where rendering fits in, the order in which mixed timers and promises run, and why long work freezes the page.",
+     "q": "JavaScript event loop"
+    },
+    {
+     "id": "fe-promises",
+     "kind": "concept",
+     "title": "Promises and async/await",
+     "focus": "Chaining and errors, Promise.all, allSettled, race and any, awaits in sequence versus in parallel, unhandled rejections, and cancelling with AbortController.",
+     "q": "JavaScript promises async await"
+    },
+    {
+     "id": "fe-dom-events",
+     "kind": "concept",
+     "title": "DOM events and delegation",
+     "focus": "The capture, target and bubble phases, preventDefault versus stopPropagation, delegation, passive listeners, and removing listeners.",
+     "q": "JavaScript event bubbling capturing"
+    },
+    {
+     "id": "fe-memory",
+     "kind": "concept",
+     "title": "Memory and garbage collection",
+     "focus": "Reachability, leaks from listeners, timers, closures and detached DOM nodes, WeakMap and WeakRef, and comparing two heap snapshots.",
+     "q": "JavaScript memory leaks"
+    }
+   ]
+  },
+  {
+   "id": "fe-typescript",
+   "name": "TypeScript",
+   "items": [
+    {
+     "id": "fe-structural-types",
+     "kind": "concept",
+     "title": "Structural typing, any, unknown and never",
+     "focus": "Types compared by shape, excess property checks, interface versus type, why unknown is safer than any, and what never is for.",
+     "q": "TypeScript structural typing unknown never"
+    },
+    {
+     "id": "fe-narrowing",
+     "kind": "concept",
+     "title": "Narrowing and discriminated unions",
+     "focus": "How checks narrow a type, unions with a shared tag, exhaustive switches, and modelling a request so that impossible states cannot be written.",
+     "q": "TypeScript discriminated unions narrowing"
+    },
+    {
+     "id": "fe-generics",
+     "kind": "concept",
+     "title": "Generics and constraints",
+     "focus": "Type parameters and inference, constraints with extends and keyof, default type parameters, typing a reusable function or component, and when a generic is too much.",
+     "q": "TypeScript generics"
+    },
+    {
+     "id": "fe-mapped-types",
+     "kind": "concept",
+     "title": "Mapped, conditional and utility types",
+     "focus": "How Partial, Pick, Omit, Record and ReturnType work, building one yourself, infer, template literal types, and keeping such types readable.",
+     "q": "TypeScript mapped conditional types"
+    },
+    {
+     "id": "fe-types-at-the-edge",
+     "kind": "concept",
+     "title": "Types at the edge of the app",
+     "focus": "Types are gone at run time, so API answers and stored data need a check. Type guards, schema validation, generated types, strict mode, and the risk of type assertions.",
+     "q": "TypeScript runtime validation"
+    }
+   ]
+  },
+  {
+   "id": "fe-react",
+   "name": "React and Next.js",
+   "technologies": [
+    "React",
+    "React.js",
+    "ReactJS",
+    "Next.js",
+    "NextJS"
+   ],
+   "items": [
+    {
+     "id": "fe-react-rendering",
+     "kind": "concept",
+     "title": "Rendering, keys and reconciliation",
+     "focus": "What starts a render, the render and commit phases, how React compares two trees, and how a key keeps or resets the state of a component.",
+     "q": "React reconciliation keys"
+    },
+    {
+     "id": "fe-react-state",
+     "kind": "concept",
+     "title": "State, batching and derived state",
+     "focus": "State as a snapshot, updater functions, automatic batching, lifting state up, useReducer, and values to compute instead of store.",
+     "q": "React state batching"
+    },
+    {
+     "id": "fe-react-effects",
+     "kind": "concept",
+     "title": "Effects, dependencies and cleanup",
+     "focus": "What effects are for and what they are not for, the dependency list, stale closures, cleanup, the extra run in Strict Mode, and races while fetching.",
+     "q": "React useEffect"
+    },
+    {
+     "id": "fe-react-hooks",
+     "kind": "concept",
+     "title": "Custom hooks, refs and context",
+     "focus": "The rules of hooks and the reason behind them, sharing logic in a custom hook, refs versus state, and which components a context change renders again.",
+     "q": "React custom hooks useRef useContext"
+    },
+    {
+     "id": "fe-react-performance",
+     "kind": "concept",
+     "title": "Avoiding needless renders in React",
+     "focus": "Measuring with the Profiler, memo, useMemo and useCallback and when they do nothing, moving state down, and what the React Compiler takes over.",
+     "q": "React performance memo useMemo useCallback"
+    },
+    {
+     "id": "fe-react-suspense",
+     "kind": "concept",
+     "title": "Suspense, transitions and error boundaries",
+     "focus": "Urgent and non-urgent updates, useTransition and useDeferredValue, loading states with Suspense, and which errors a boundary catches and which it does not.",
+     "q": "React Suspense useTransition error boundary"
+    },
+    {
+     "id": "fe-react-actions",
+     "kind": "concept",
+     "title": "Forms and Actions in React 19",
+     "focus": "Controlled versus uncontrolled fields, a function as the action of a form, useActionState for result and pending state, useFormStatus, useOptimistic, and errors from the server.",
+     "q": "React 19 Actions useActionState useOptimistic"
+    },
+    {
+     "id": "fe-react-server",
+     "kind": "concept",
+     "title": "Server Components and Next.js",
+     "focus": "Server versus Client Components, what may pass between them, loading and caching data in the App Router, Server Actions, and hydration errors.",
+     "q": "React Server Components Next.js"
+    }
+   ]
+  },
+  {
+   "id": "fe-angular",
+   "name": "Angular",
+   "technologies": [
+    "Angular",
+    "Angular 2+",
+    "NgRx"
+   ],
+   "items": [
+    {
+     "id": "fe-angular-di",
+     "kind": "concept",
+     "title": "Standalone components and dependency injection",
+     "focus": "Standalone components versus NgModules, the injector hierarchy, providers at root, route and component level, injection tokens and the inject function.",
+     "q": "Angular dependency injection standalone components"
+    },
+    {
+     "id": "fe-angular-change-detection",
+     "kind": "concept",
+     "title": "Change detection and signals",
+     "focus": "What starts a check of the component tree, OnPush as the default since Angular 22 and Eager as the old one, zone.js and zoneless apps, and how signals, computed and effect narrow the work.",
+     "q": "Angular change detection signals"
+    },
+    {
+     "id": "fe-angular-rxjs",
+     "kind": "concept",
+     "title": "RxJS in Angular",
+     "focus": "Observables versus promises, switchMap, mergeMap, concatMap and exhaustMap, the async pipe, ending subscriptions, and moving between observables and signals."
+    },
+    {
+     "id": "fe-angular-forms",
+     "kind": "concept",
+     "title": "Forms and validation in Angular",
+     "focus": "Signal Forms, reactive forms and template-driven forms, and when each one fits. Typed values, custom and async validators, errors on screen, and writing your own form control.",
+     "q": "Angular signal forms vs reactive forms"
+    },
+    {
+     "id": "fe-angular-routing",
+     "kind": "concept",
+     "title": "Routing, lazy loading and server rendering",
+     "focus": "Lazy routes, guards and resolvers, deferred blocks in templates, server rendering with hydration, and keeping the first bundle small.",
+     "q": "Angular lazy loading defer hydration"
+    }
+   ]
+  },
+  {
+   "id": "fe-vue",
+   "name": "Vue and Nuxt",
+   "technologies": [
+    "Vue.js",
+    "Vue",
+    "VueJS",
+    "Vue 3",
+    "Nuxt",
+    "Nuxt.js",
+    "NuxtJS"
+   ],
+   "items": [
+    {
+     "id": "fe-vue-reactivity",
+     "kind": "concept",
+     "title": "Reactivity: ref, reactive and proxies",
+     "focus": "How Vue tracks reads and writes with proxies, ref versus reactive, how a destructured reactive object loses its link, and shallowRef for large data.",
+     "q": "Vue 3 reactivity ref reactive"
+    },
+    {
+     "id": "fe-vue-composables",
+     "kind": "concept",
+     "title": "Composition API and composables",
+     "focus": "script setup, Composition API versus Options API, sharing stateful logic in a composable, lifecycle hooks, cleanup, and rules for good composables.",
+     "q": "Vue composition API composables"
+    },
+    {
+     "id": "fe-vue-watchers",
+     "kind": "concept",
+     "title": "Computed values and watchers",
+     "focus": "Cached computed values versus methods, watch versus watchEffect, when a watcher runs around a DOM update, nextTick, and cancelling old work.",
+     "q": "Vue computed watch watchEffect"
+    },
+    {
+     "id": "fe-vue-components",
+     "kind": "concept",
+     "title": "Props, events, slots and provide/inject",
+     "focus": "One-way data flow, v-model on your own component, named and scoped slots, provide and inject against prop drilling, and keys in lists.",
+     "q": "Vue component communication slots"
+    },
+    {
+     "id": "fe-vue-nuxt",
+     "kind": "concept",
+     "title": "Pinia, routing and Nuxt",
+     "focus": "Stores with Pinia and when to use one, navigation guards and lazy routes, data fetching and server rendering in Nuxt, and state that leaks between requests on the server.",
+     "q": "Pinia Vue Router Nuxt"
+    }
+   ]
+  },
+  {
+   "id": "fe-svelte",
+   "name": "Svelte and SvelteKit",
+   "technologies": [
+    "Svelte",
+    "SvelteKit"
+   ],
+   "items": [
+    {
+     "id": "fe-svelte-runes",
+     "kind": "concept",
+     "title": "Runes: state, derived and effect",
+     "focus": "Reactivity in Svelte 5 with $state, $derived and $effect, deep versus raw state, when an effect is the wrong tool, and how runes replace the older $: syntax.",
+     "q": "Svelte 5 runes"
+    },
+    {
+     "id": "fe-svelte-compiler",
+     "kind": "concept",
+     "title": "What the Svelte compiler does",
+     "focus": "Compiled updates instead of a virtual DOM, what that means for speed and bundle size, keyed each blocks, scoped styles, and transitions.",
+     "q": "how Svelte compiler works"
+    },
+    {
+     "id": "fe-svelte-components",
+     "kind": "concept",
+     "title": "Props, snippets and bindings",
+     "focus": "Typed props with $props, callback props for events, snippets in place of slots, two-way values with $bindable, component lifecycle with onMount, and attachments for elements.",
+     "q": "Svelte 5 props snippets"
+    },
+    {
+     "id": "fe-svelte-shared-state",
+     "kind": "concept",
+     "title": "Sharing state between components",
+     "focus": "Context, reactive state in .svelte.js modules, stores and when they still fit, and why shared module state is unsafe on the server.",
+     "q": "Svelte 5 shared state context stores"
+    },
+    {
+     "id": "fe-svelte-kit",
+     "kind": "concept",
+     "title": "SvelteKit: routes, load functions and form actions",
+     "focus": "File-based routes and layouts, universal versus server load functions, form actions with progressive enhancement, hooks, and choosing prerendering or server rendering per page.",
+     "q": "SvelteKit load functions form actions"
+    }
+   ]
+  },
+  {
+   "id": "fe-browser",
+   "name": "Browser and performance",
+   "items": [
+    {
+     "id": "fe-critical-path",
+     "kind": "concept",
+     "title": "From URL to first pixel",
+     "focus": "DNS and connection, HTML parsing, the DOM and CSSOM trees, render-blocking styles, scripts with defer, async and type module, preload and preconnect.",
+     "q": "critical rendering path"
+    },
+    {
+     "id": "fe-layout-paint",
+     "kind": "concept",
+     "title": "Layout, paint and compositing",
+     "focus": "What each step costs, which CSS changes start which step, layout thrashing from mixed reads and writes, and smooth animations with transform and opacity.",
+     "q": "browser layout paint composite"
+    },
+    {
+     "id": "fe-web-vitals",
+     "kind": "concept",
+     "title": "Core Web Vitals",
+     "focus": "What LCP, INP and CLS measure, the limits for a good score, the usual causes and fixes, and lab tests versus data from real users."
+    },
+    {
+     "id": "fe-bundles",
+     "kind": "concept",
+     "title": "Bundlers, tree shaking and code splitting",
+     "focus": "What Vite and webpack do, why tree shaking needs ES modules, splitting by route and by component, hashed file names, and finding what makes a bundle large.",
+     "q": "tree shaking code splitting Vite webpack"
+    },
+    {
+     "id": "fe-images-fonts",
+     "kind": "concept",
+     "title": "Images and fonts",
+     "focus": "Image formats, srcset and sizes, lazy loading and fetch priority, space reserved before loading, font subsets and font-display.",
+     "q": "web performance image font optimization"
+    },
+    {
+     "id": "fe-main-thread",
+     "kind": "concept",
+     "title": "Keeping the main thread free",
+     "focus": "Long tasks, splitting work and yielding, requestAnimationFrame, Web Workers and what they cannot touch, and drawing only the visible part of long lists.",
+     "q": "long tasks main thread web workers"
+    },
+    {
+     "id": "fe-storage-service-workers",
+     "kind": "concept",
+     "title": "Browser storage and service workers",
+     "focus": "Cookies, local and session storage, IndexedDB and their limits. The life of a service worker, cache-first versus network-first, and getting out of a bad cached version.",
+     "q": "service worker caching strategies IndexedDB"
+    },
+    {
+     "id": "fe-devtools",
+     "kind": "concept",
+     "title": "Finding a slow page with DevTools",
+     "focus": "A repeatable search: reproduce with a slower network and CPU, read the network waterfall and a performance recording, change one thing, measure again, and set a budget.",
+     "q": "Chrome DevTools performance panel"
+    }
+   ]
+  },
+  {
+   "id": "fe-accessibility",
+   "name": "Accessibility",
+   "items": [
+    {
+     "id": "fe-accessible-names",
+     "kind": "concept",
+     "title": "Accessible names, roles and ARIA",
+     "focus": "The accessibility tree, where the name of a control comes from, native elements before ARIA, live regions, and ARIA that makes things worse.",
+     "q": "ARIA accessible name role"
+    },
+    {
+     "id": "fe-keyboard-focus",
+     "kind": "concept",
+     "title": "Keyboard use and focus",
+     "focus": "Focus order, visible focus, tabindex 0 and -1, roving tabindex, skip links, and where focus goes after a dialog or a route change.",
+     "q": "web accessibility keyboard focus management"
+    },
+    {
+     "id": "fe-accessible-forms",
+     "kind": "concept",
+     "title": "Accessible forms and errors",
+     "focus": "Labels, groups and hints, required fields, errors linked to their field and announced, autocomplete attributes, and why a placeholder is not a label.",
+     "q": "accessible forms error messages"
+    },
+    {
+     "id": "fe-contrast-motion",
+     "kind": "concept",
+     "title": "Contrast, zoom and motion",
+     "focus": "Contrast ratios for text and controls, meaning that does not depend on colour alone, text at 200 percent, reflow on narrow screens, touch target size, and reduced motion.",
+     "q": "WCAG color contrast reduced motion"
+    },
+    {
+     "id": "fe-accessibility-checks",
+     "kind": "concept",
+     "title": "WCAG and testing accessibility",
+     "focus": "The A, AA and AAA levels, what automated checks find and miss, a short manual test with the keyboard and a screen reader, and keeping a team at the level.",
+     "q": "accessibility testing screen reader axe"
+    }
+   ]
+  },
+  {
+   "id": "fe-testing",
+   "name": "Frontend testing",
+   "items": [
+    {
+     "id": "fe-what-to-test",
+     "kind": "concept",
+     "title": "What to test in a user interface",
+     "focus": "Behaviour a user can see versus details inside a component, which logic deserves a plain unit test, what types already cover, and why coverage numbers mislead.",
+     "q": "frontend testing strategy"
+    },
+    {
+     "id": "fe-component-tests",
+     "kind": "concept",
+     "title": "Component tests with Testing Library",
+     "focus": "Queries by role and label, user events, waiting for async results, custom render functions with providers, and the limits of a simulated DOM.",
+     "q": "React Testing Library"
+    },
+    {
+     "id": "fe-network-mocks",
+     "kind": "concept",
+     "title": "Faking the network in tests",
+     "focus": "Answering at the network level versus replacing the API module, loading, empty and error cases, fake timers, and keeping fakes true to the real API.",
+     "q": "mock service worker testing"
+    },
+    {
+     "id": "fe-end-to-end-tests",
+     "kind": "concept",
+     "title": "Stable end-to-end tests with Playwright or Cypress",
+     "focus": "Which journeys deserve one, locators that last, waiting without sleeps, test data and sign-in, running in parallel, and finding the cause of a flaky test.",
+     "q": "Playwright flaky tests"
+    },
+    {
+     "id": "fe-visual-tests",
+     "kind": "concept",
+     "title": "Visual regression tests and Storybook",
+     "focus": "Components shown alone in every state, screenshot comparison, false alarms from fonts and animation, and who approves a visual change.",
+     "q": "visual regression testing Storybook"
+    }
+   ]
+  }
+ ]
+}

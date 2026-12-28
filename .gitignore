@@ -1,0 +1,17 @@
+# Everything that belongs to one user lives in data/ and never goes into the repository.
+data/
+
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.DS_Store
+node_modules/
+
+# Older places for personal files, beside the app. Ignored so they can never be committed by accident.
+calendar-data.json
+calendar-export.json
+ai-providers.json
+ai-providers.json.bak
+search-criteria.json
+search-criteria.json.bak

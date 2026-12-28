@@ -1,0 +1,131 @@
+{
+ "intervals": [
+  1,
+  3,
+  7,
+  14,
+  30
+ ],
+ "languages": {
+  "coding": [
+   "Python",
+   "JavaScript",
+   "PHP"
+  ],
+  "sql": [
+   "PostgreSQL",
+   "MySQL"
+  ],
+  "frameworks": {
+   "React": "JavaScript",
+   "Laravel": "PHP"
+  },
+  "tools": {
+   "Composer": "PHP"
+  },
+  "roles": {
+   "mobile": "JavaScript"
+  }
+ },
+ "groups": [
+  {
+   "id": "arrays-hashing",
+   "name": "Arrays and hashing",
+   "items": [
+    {
+     "id": "lc-two-sum",
+     "kind": "coding",
+     "title": "Two Sum",
+     "difficulty": "Easy",
+     "leetcode": "two-sum"
+    },
+    {
+     "id": "lc-contains-duplicate",
+     "kind": "coding",
+     "title": "Contains Duplicate",
+     "difficulty": "Easy",
+     "leetcode": "contains-duplicate"
+    },
+    {
+     "id": "lc-valid-anagram",
+     "kind": "coding",
+     "title": "Valid Anagram",
+     "difficulty": "Easy",
+     "leetcode": "valid-anagram"
+    },
+    {
+     "id": "lc-group-anagrams",
+     "kind": "coding",
+     "title": "Group Anagrams",
+     "difficulty": "Easy",
+     "leetcode": "group-anagrams"
+    }
+   ]
+  },
+  {
+   "id": "foundations",
+   "name": "Foundations",
+   "items": [
+    {
+     "id": "sd-system-design-interview-framework",
+     "kind": "concept",
+     "title": "How to run a system design interview",
+     "focus": "A repeatable order for the answer.",
+     "q": "system design interview framework"
+    },
+    {
+     "id": "sd-design-a-url-shortener",
+     "kind": "design",
+     "title": "Design a URL shortener",
+     "focus": "Key generation, redirects, caching."
+    }
+   ]
+  },
+  {
+   "id": "aws",
+   "name": "AWS",
+   "technologies": [
+    "AWS"
+   ],
+   "items": [
+    {
+     "id": "sd-aws-vpc",
+     "kind": "concept",
+     "title": "Cloud networking",
+     "focus": "Subnets and routing."
+    }
+   ]
+  }
+ ],
+ "tracks": [
+  {
+   "id": "coding",
+   "name": "Coding patterns",
+   "blurb": "Problems by pattern.",
+   "watch": [
+    {
+     "label": "NeetCode",
+     "url": "https://www.youtube.com/@NeetCode/search?query={q}"
+    }
+   ],
+   "groups": [
+    "arrays-hashing"
+   ]
+  },
+  {
+   "id": "design",
+   "name": "System design",
+   "blurb": "Foundations and designs.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "foundations",
+    "aws"
+   ]
+  }
+ ]
+}

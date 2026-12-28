@@ -1,0 +1,185 @@
+{
+ "roles": {
+  "fullstack": [
+   "coding",
+   "design",
+   "fullstack-craft"
+  ]
+ },
+ "tracks": [
+  {
+   "id": "fullstack-craft",
+   "name": "Full-stack craft",
+   "blurb": "Interview basics, work across both sides, the browser side, the server side, SQL and testing.",
+   "watch": [
+    {
+     "label": "YouTube",
+     "url": "https://www.youtube.com/results?search_query={q}"
+    }
+   ],
+   "groups": [
+    "interview-basics",
+    "fs-across",
+    "web",
+    "fe-javascript",
+    "fe-typescript",
+    "fe-html-css",
+    "fe-react",
+    "fe-angular",
+    "fe-vue",
+    "fe-architecture",
+    "fe-browser",
+    "fe-accessibility",
+    "fe-testing",
+    "fs-node",
+    "php",
+    "symfony",
+    "sql",
+    "sql-practice",
+    "testing"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "fs-across",
+   "name": "Across both sides",
+   "items": [
+    {
+     "id": "fs-form-to-database",
+     "kind": "concept",
+     "title": "One feature from the form to the database",
+     "focus": "Following one save from the click to the stored row and back: what each layer does, what may fail at each step, and where a business rule belongs.",
+     "q": "full stack request lifecycle"
+    },
+    {
+     "id": "fs-api-contracts",
+     "kind": "concept",
+     "title": "API contracts and shared types",
+     "focus": "One description of the API for both sides: OpenAPI, a GraphQL schema or shared TypeScript types. Generated clients, and catching a breaking change before release.",
+     "q": "OpenAPI generated client contract first"
+    },
+    {
+     "id": "fs-validation",
+     "kind": "concept",
+     "title": "Validation on both sides",
+     "focus": "Checks in the browser for speed and on the server for trust, sharing one set of rules, limits in the database as the last guard, and checks that only the server can do.",
+     "q": "client side vs server side validation"
+    },
+    {
+     "id": "fs-errors",
+     "kind": "concept",
+     "title": "Errors from the server to the screen",
+     "focus": "One error format with a code and field messages, which errors to retry, what the user reads and what goes to the log, and never leaking internal details.",
+     "q": "API error handling best practices"
+    },
+    {
+     "id": "fs-permissions",
+     "kind": "concept",
+     "title": "Permissions in the interface and on the server",
+     "focus": "Hiding a button is not protection. Roles versus rules per record, checking every request, giving the client what it needs to draw the screen, and access to records of other users.",
+     "q": "authorization RBAC frontend backend"
+    },
+    {
+     "id": "fs-edit-conflicts",
+     "kind": "concept",
+     "title": "Edit conflicts between two users",
+     "focus": "The lost update problem on one form: version numbers or ETag with If-Match, a 409 or 412 answer, and what the screen offers: reload, overwrite or merge.",
+     "q": "optimistic concurrency control ETag If-Match"
+    },
+    {
+     "id": "fs-long-running-work",
+     "kind": "concept",
+     "title": "Long-running work with progress on screen",
+     "focus": "Starting an export or import with a 202 answer, a job record with a status, polling versus pushed updates, cancelling, and a page that is closed and opened again.",
+     "q": "async API long running task 202 polling"
+    },
+    {
+     "id": "fs-compatible-releases",
+     "kind": "concept",
+     "title": "Releasing client and server changes together",
+     "focus": "Why both versions run at the same time, additive changes first, the safe order of deploys, old tabs that stay open, and removing a field without breaking anyone.",
+     "q": "backward compatible API changes deployment"
+    },
+    {
+     "id": "fs-tracing-a-problem",
+     "kind": "concept",
+     "title": "Tracing a problem from the screen to the query",
+     "focus": "From a vague report to the cause: the network tab, a request id through the logs, a trace, the query. Telling a slow server from a slow browser.",
+     "q": "debugging full stack request id tracing"
+    },
+    {
+     "id": "fs-vertical-slices",
+     "kind": "concept",
+     "title": "Slicing a feature into small releases",
+     "focus": "Splitting work by what a user can do instead of by layer, a first slice through all layers, hiding unfinished parts, estimating, and explaining the plan to others.",
+     "q": "vertical slicing user stories"
+    }
+   ]
+  },
+  {
+   "id": "fs-node",
+   "name": "Node.js",
+   "technologies": [
+    "Node.js",
+    "Node",
+    "NodeJS",
+    "Express",
+    "Express.js",
+    "NestJS",
+    "Nest.js",
+    "Fastify"
+   ],
+   "items": [
+    {
+     "id": "fs-node-event-loop",
+     "kind": "concept",
+     "title": "The Node.js event loop and thread pool",
+     "focus": "The phases of the loop, process.nextTick versus setImmediate, which calls use the thread pool, and what blocks every request at once."
+    },
+    {
+     "id": "fs-node-http",
+     "kind": "concept",
+     "title": "Middleware and request handling",
+     "focus": "The middleware chain in Express, plugins in Fastify and modules in NestJS, the order of checks, passing on errors, and keeping business logic out of handlers.",
+     "q": "Node.js Express middleware NestJS"
+    },
+    {
+     "id": "fs-node-errors-shutdown",
+     "kind": "concept",
+     "title": "Async errors and clean shutdown",
+     "focus": "Errors in promises, callbacks and event emitters, unhandled rejections, when to let the process end, and finishing open requests after SIGTERM.",
+     "q": "Node.js error handling graceful shutdown"
+    },
+    {
+     "id": "fs-node-streams",
+     "kind": "concept",
+     "title": "Streams and backpressure",
+     "focus": "Readable, writable and transform streams, pipeline, what backpressure protects, and sending a large file or export without filling the memory.",
+     "q": "Node.js streams backpressure"
+    },
+    {
+     "id": "fs-node-database",
+     "kind": "concept",
+     "title": "Database access from Node.js",
+     "focus": "Connection pools and their size, parameters against SQL injection, a query builder versus an ORM, transactions across async calls, and N+1 queries.",
+     "q": "Node.js database connection pool ORM"
+    },
+    {
+     "id": "fs-node-cpu",
+     "kind": "concept",
+     "title": "CPU-heavy work and several cores",
+     "focus": "Worker threads, child processes and cluster, when a queue with separate workers is better, and measuring event loop delay.",
+     "q": "Node.js worker threads cluster"
+    },
+    {
+     "id": "fs-node-modules",
+     "kind": "concept",
+     "title": "Modules, packages and lockfiles",
+     "focus": "CommonJS versus ES modules, how a package is resolved, version ranges and lockfiles, install scripts, and lowering the risk of a bad dependency.",
+     "q": "Node.js CommonJS vs ES modules npm lockfile"
+    }
+   ]
+  }
+ ]
+}
